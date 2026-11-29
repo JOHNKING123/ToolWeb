@@ -37,6 +37,11 @@
  * 余 84 个不隐藏、导航图标目前显示为字面文本，属改前既存状态；本轮
  * 口径只做 PM 定稿的 203 模板，不擅自扩围，留待 PM 另议是否下轮补
  * 引用（84 页名单见本测试运行输出）。
+ * 体验打磨第 22 轮（2026-11-29）收尾：上列 84 个模板全部补 1 行本地
+ * 样式表引用（位置与 21 轮一致：style.css／tools.css 行后，缩进与各
+ * 模板行文一致；nav.html 片段本体不动）；含本地引用的模板 201→285；
+ * 余下 56 个主动隐藏导航图标的模板仍无引用（有意隐藏，补引用无意义），
+ * 第 6 节预期值随之更新为含 nav 无引用 56、其中不隐藏 0。
  * 另：6 个字面图标名（database／folder_managed／gauge／regex／robot／
  * table）与 14 个 categories.go Icon 值不在字体 ligature 集内——与
  * Google Fonts 当日下发的 v145 文件逐条比对，两者缺失集合完全相同，
@@ -157,7 +162,7 @@ eq(tplFontFace.length, 0, "模板内无 @font-face 规则体（" + tplFontFace.j
 function withLocal(f) { return TPLS[f].indexOf(LOCAL_HREF) !== -1; }
 function localCount(f) { return count(TPLS[f], "/tools/static/css/material-icons\\.css"); }
 var localFiles = NAMES.filter(withLocal);
-eq(localFiles.length, 201, "含本地引用的模板 201 个（183 替换＋17 新增＋gcode_viewer 补 1）");
+eq(localFiles.length, 285, "含本地引用的模板 285 个（21 轮 201 个＋22 轮补 84 个）");
 var doubled = localFiles.filter(function (f) { return localCount(f) !== 1; });
 eq(doubled.length, 0, "本地引用每模板恰 1 处（重复：" + doubled.join("、") + "）");
 var iconI = NAMES.filter(function (f) { return TPLS[f].indexOf('<i class="material-icons">') !== -1; });
@@ -196,15 +201,15 @@ ok(index.indexOf("preload") === -1 || index.indexOf("fonts.googleapis") === -1,
   "index 无 Google Fonts preload");
 ok(index.indexOf("<noscript><link") === -1, "index 无 noscript 字体回退行");
 
-/* ---------- 6. 140 个含 nav 无引用模板（有意未改，留待 PM 另议） ---------- */
+/* ---------- 6. 含 nav 无引用模板（22 轮后仅剩 56 个主动隐藏） ---------- */
 var navHosts = NAMES.filter(function (f) { return TPLS[f].indexOf('{{template "nav"') !== -1; });
 var navNoRef = navHosts.filter(function (f) { return !withLocal(f); });
-eq(navNoRef.length, 140, "含 nav 且无本地引用的模板 140 个（改前 141，gcode_viewer 已补）");
+eq(navNoRef.length, 56, "含 nav 且无本地引用的模板 56 个（22 轮前 140，84 个已补引用）");
 var hideRule = navNoRef.filter(function (f) { return /\.navbar \.material-icons/.test(TPLS[f]); });
 eq(hideRule.length, 56, "其中主动隐藏导航图标 56 个");
-eq(navNoRef.length - hideRule.length, 84, "其中不隐藏、导航图标现为字面文本 84 个");
-console.log("记录：84 个不隐藏导航图标的无引用模板（留待 PM 另议）：" +
-  navNoRef.filter(function (f) { return /\.navbar \.material-icons/.test(TPLS[f]) === false; }).join("、"));
+eq(navNoRef.length - hideRule.length, 0, "其中不隐藏、导航图标现为字面文本 0 个（22 轮已清零）");
+console.log("记录：56 个主动隐藏导航图标的无引用模板（有意隐藏，不补引用）：" +
+  hideRule.join("、"));
 
 /* ---------- 7. Path 总数 328 不变 ---------- */
 var categories = fs.readFileSync(path.join(ROOT, "tools", "categories.go"), "utf8");
