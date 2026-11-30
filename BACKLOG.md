@@ -1,3 +1,79 @@
+## 今日任务（2026-11-30 09:00 · PM 选定轮，接巡检候选）
+
+**选定：15 个字体外图标名全站显示字面文本，首页卡片最长 256px** — 本轮唯一任务（体验打磨第 23 轮，非新工具）。
+
+**顺位**：巡检 Top3 中 PM 行使定序权，选定本项。方向（2026-11-07 用户决定：停新工具、只做页面编排与体验完善）下本项合规：改的是既有工具卡片与页眉的图标名（换成字体内已验证的等价名），不新增工具、不改 Path 总数。硬依据如下：
+1. **顺位递进链轮到本项**：11-29 轮 PM 已指定本项为下轮优先候选第一位；22 轮（2d02901）刚收完同族缺陷的导航栏部分（84 页补本地引用），23 轮收首页卡片＋页眉是「图标字面文本」族内收尾，逻辑连贯、无推迟理由。
+2. **影响面为 Top3 中最大、且是全站门面**：首页 15 张工具卡片＋「所有工具」下拉＋模板内 5 处字面图标，桌面端与移动端同病；巡检真浏览器实测首页 390px 与 1919px 下 14 个名字全部字面文本（auto_fix／binary_info 宽 256px、database 192px、gauge／regex／robot／table_edit／watermark 160px）。候选 2 只涉单页移动端预览窗、候选 3 只涉首页每次加载多 2 个无意义外站请求，均不及本项。
+3. **PM 代码级验真（巡检数字全部复核无误，并修正巡检一处表述）**：① fontTools 正确解码本地 woff2（反向 cmap 还原 ligature 文本）得 ligature **2234 条**，与 21 轮锚点一致；14 个 Icon 值（article_notes／auto_fix／binary_info／code_blocks／database／gauge／plug／regex／robot／shield-check／table／table_edit／type／watermark）**全部不在集内**；② categories.go 中 14 值逐行定位（code_blocks:101、database:110、regex:470、plug:668、binary_info:704、article_notes:1064、table_edit:1394、table:1421、watermark:1456、auto_fix:1776、gauge:2364、shield-check:2391 与 2792 两处、robot:2783、type:2979），对应 **15 个工具条目**（shield-check 用于 CRC 校验和计算器与 robots.txt 校验与测试器两页）；③ 下列 16 个候选替换名**全部在 ligature 集内**：storage／dataset／speed／rule／smart_toy／table_chart／code／auto_fix_high／shield／verified_user／power／text_fields／article／memory／dns／image；④ index.html 以 `{{.Icon}}` 渲染卡片与下拉图标（:136／142／214／238／257），改 categories.go 即改首页卡片与下拉，无需动 index.html；⑤ 模板内 5 处字面图标逐行定位：password_strength_checker.html:57 H1 gauge、robots_txt_generator.html:68 H1 robot、paste_table_to_csv.html:81 H1 table、sql_formatter.html:277 SQL方言 label database、boolean_search_builder.html:135 regex-tester 链接 regex——**修正巡检表述**：sql-formatter 的 H1（:262）已是 `storage` 并非 database，boolean-search-builder 的 H1（:60）已是 `search` 并非 regex；真正 H1 字面图标为 gauge／robot／table 三处，另两处为页内图标，修复范围仍为 5 处不变，sql-formatter 390px 下 1px 溢出（database 字面图标所致）附带修复口径不变。
+4. **一日可高质量完成**：改 14 个 Icon 值（15 处）＋模板内 5 处同名替换，替换名由本轮 PM 终选（见下表），不动功能逻辑；工作量在逐名核对语义与改后真浏览器复测，不在逐页手工改样式。
+
+**PM 终选替换名**（语义就近、全部经 fontTools 核对在 2234 条 ligature 集内；开发轮按此表执行，不自行另选）：
+| 旧名（不在字体内） | 新名 | 用处 |
+|---|---|---|
+| article_notes | article | llms.txt 生成器 |
+| auto_fix | auto_fix_high | 复古文字特效生成器 |
+| binary_info | memory | 文件十六进制查看器 |
+| code_blocks | code | XML 格式化 |
+| database | storage | SQL 格式化（与 sql_formatter H1 已用的 storage 一致） |
+| gauge | speed | 密码强度检测（模板 H1 同改） |
+| plug | power | Modbus RTU 帧生成与校验器 |
+| regex | rule | 正则表达式测试（模板内 regex-tester 链接同改） |
+| robot | smart_toy | robots.txt 生成器（模板 H1 同改） |
+| shield-check | shield | CRC 校验和计算器、robots.txt 校验与测试器（两处同改；注：连字符名本就不可能是 ligature） |
+| table | table_chart | 网页表格粘贴转 CSV（模板 H1 同改） |
+| table_edit | table_chart | CSV 编辑器 |
+| type | text_fields | 打字练习 |
+| watermark | image | 图片打水印 |
+
+**未选说明**：wedding-seating-chart 移动端预览窗内横向滚动条（**本轮不选，顺延为下轮优先候选第一位**：单页移动端 wart，已三度顺延；390px 下 #seat-preview scrollWidth 1147 vs clientWidth 286、海报右缘超窗约 13px，根因独立于字体（fitPreview scaler 布局宽 1122.5px），修法须核查不裁切打印裁切标记；23 轮按顺位处理）／首页两个占位统计脚本每访白发外站请求、控制台 2 条报错（**本轮不选，顺延为下轮优先候选第二位**：本轮新发现，PM 代码级验真：templates/index.html:337／342／350 的 GA_MEASUREMENT_ID 与 YOUR_BAIDU_ANALYTICS_ID 占位属实、全仓仅 index.html 一处；修法为删占位代码 3 行、或由用户提供真实统计 ID 后接入，终选由 PM 定；一日一任务铁律下本轮不并行）／首页约 895KB、导航「所有工具」下拉直出 328 个工具链接（**本轮不选，留待 PM 另议**：修法为懒加载／按需渲染，难度大、超出「一日一任务」打磨口径）／首页 search.js 间歇性 502（**本轮起维持周检口径**：连续 7 天 5/5 全通，改为每周抽查一次即可，若复现恶化再由 PM 重议）。四项本轮不并行——一日一任务铁律。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：
+  - 只改 tools/categories.go 内 14 个 Icon 值（15 处，shield-check 两处同改），按上表逐名替换；只改 Icon 字符串，不动 Name／Slug／Path／分类结构、不动其余 333 个 Icon 值。
+  - 只改 templates/ 内 5 处同名字面图标（sql_formatter.html:277 database→storage、password_strength_checker.html:57 gauge→speed、boolean_search_builder.html:135 regex→rule、robots_txt_generator.html:68 robot→smart_toy、paste_table_to_csv.html:81 table→table_chart），与 categories.go 替换名一致；不动图标 `<i>` 元素本身与任何其他图标名。
+  - 附带收掉 sql-formatter 390px 下 scrollWidth 391 的 1px 溢出（database 字面图标所致，改名后应自然收敛到 390；若改名后仍为 391，开发轮定位另因、不扩围、不顺手改其他样式）。
+  - 不动：全部工具功能逻辑、main.go／mount.go、static/（woff2 字体文件与 material-icons.css 均不动）、static/js、后端逻辑；不改 Path 总数（328），不改 sitemap 条数（329），不新增依赖、不新增工具；不动 mock_file/index.html 的 Google Fonts 残留（22 轮已记留待 PM 另议，线上 /tool-web/mock 返回 404 不可达）；不改 index.html（其 `{{.Icon}}` 渲染链不动）。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态：fontTools 解码 woff2 ligature 2234 条，改后 14 个新名全部在集内；`grep` categories.go 旧名 14 值命中 **0**（shield-check 命中 0）；模板内 5 处旧名命中 **0**；tests/material_icons_self_hosted.test.js 相关断言按实测更新（旧名锚点改为新名锚点，不放宽不断言）。
+  - 本地构建＋真浏览器（复用巡检轮 Playwright 1.65.1＋chromium-1248）：首页 390px 与 1919px 下 14 个名字全部为字形（实测宽约 24px、computed font-family 含 Material Icons、非字面文本；改前 auto_fix／binary_info 256px、database 192px、gauge／regex／robot／table_edit／watermark 160px）；「所有工具」下拉展开后 code_blocks／database／regex 同标准复测；5 个模板页图标同标准复测（gauge／robot／table H1 字形、非 120px 字面文本；sql-formatter SQL方言 label 与 boolean-search-builder regex-tester 链接同理）。
+  - 反向守卫：sql-formatter 390px scrollWidth **391→390**；19／20 轮回归页与 22 轮 84 页 390px 不回归；全量 `GET /tools/<slug>` 200（除 postman 404 已知留档项）；sitemap.xml（`<loc>` 329）不回归；Path 总数 328 不变；其余文件零改动（git status 仅 BACKLOG.md／tools/categories.go／5 个模板／测试文件）。
+- **改动文件**：tools/categories.go（14 个 Icon 值／15 处）／templates/ 内 5 个模板（sql_formatter.html、password_strength_checker.html、boolean_search_builder.html、robots_txt_generator.html、paste_table_to_csv.html）／tests/material_icons_self_hosted.test.js（相关断言按实测更新）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（224 个文件，按实测更新总数）③ go build／go vet 通过 ④ 本地实测 /tool-web/ 抽查页 200 且首页卡片与 5 处页内图标均为字形非字面文本、390px 下 sql-formatter scrollWidth = 390 且其余页不回归 ⑤ 浏览器手工验证：抽查页移动端与桌面端图标外观与改前（Google Fonts 加载成功时）一致、控制台无新增报错（测试轮在真浏览器核查，开发轮记录本地实测）。
+- **品类归位**：非新工具，无类目注册；Path 总数 328、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：15 个字体外图标名全站字面文本、首页卡片最长 256px→本轮交付（巡检 Top1；11-29 轮 PM 指定下轮优先候选第一位，22 轮收完同族导航栏部分后族内收尾；PM 代码级验真：fontTools 解码 2234 条 ligature，categories.go 14 值 15 处逐行定位，16 个候选替换名全部在集内，模板 5 处逐行定位并修正巡检「5 个页眉」表述；修法为 PM 终选替换名逐名改，附带修 sql-formatter 1px 溢出）／wedding-seating-chart 移动端预览窗内横向滚动条→下轮优先候选第一位（第 20 轮遗留小 wart，已三度顺延；390px 下 #seat-preview scrollWidth 1147 vs clientWidth 286、海报右缘超窗约 13px，根因为 fitPreview scaler 布局宽 1122.5px；修法须核查不裁切打印裁切标记）／首页两个占位统计脚本每访白发外站请求、控制台 2 条报错→下轮优先候选第二位（本轮新发现；templates/index.html:337／342／350 占位 ID GA_MEASUREMENT_ID／YOUR_BAIDU_ANALYTICS_ID，全仓仅 index.html 一处；修法为删占位代码 3 行、或由用户提供真实统计 ID 后接入）／首页约 895KB、导航下拉直出 328 个工具链接→性能类留待 PM 另议（懒加载／按需渲染，难度大、超出「一日一任务」打磨口径）／首页 search.js 间歇性 502→维持周检（连续 7 天 5/5 全通，改为每周抽查一次，不再每日记录；复现恶化再重议）／84 个工具页导航栏图标字面文本→已交付划出（2d02901，体验打磨第 22 轮；84 个模板各补 1 行本地引用，含本地引用的模板 201→285）／Material Icons 改为本地自托管→已交付划出（51a1cdd，体验打磨第 21 轮；woff2 与 Google Fonts v145 字节一致，Google Fonts 引用清零，全量 tests 224 个文件全绿）／第二批 15 个工具页 390px 移动端横向溢出→已交付划出（c427ea2，体验打磨第 20 轮）／第一批 6 个工具页 390px 移动端横向溢出→已交付划出（8cbdd9e，体验打磨第 19 轮）／json-parser 页两个本地 Bootstrap 404→已交付划出（a142aa2，体验打磨第 18 轮）／首页横向溢出→已交付划出（0e86e48，体验打磨第 17 轮）／搜索结果页不显示查询词与结果数→已交付划出（c289e1e，体验打磨第 16 轮）／/tool-web/search 返回 404→已交付划出（e34309f，体验打磨第 15 轮）／首页页脚「意见反馈」「联系我们」href="#" 死链→已交付划出（e1ef1dc，体验打磨第 14 轮）／script.js 在 cron-parser／regex-tester 抛 TypeError→已交付划出（9b5cb12，体验打磨第 13 轮；缓存修复 7291a05，第 13 轮续）／二维码工具页缺文档壳→已交付划出（3f0d92b，体验打磨第 12 轮）／首页搜索一打字就藏起全部分类→已交付划出（15a691e，体验打磨第 11 轮）／HEAD 请求全站返回 404→已交付划出（6518055，体验打磨第 10 轮）／Shell 危险检测 fork-bomb 正则误报→已交付划出（5417fbd，体验打磨第 9 轮）／Shell 词典扫尾 11 条→已交付划出（a906236，体验打磨第 8 轮）／Shell ls --time-style 与 curl --max-time→已交付划出（b310df9，体验打磨第 7 轮）／百分比计算器首屏红错→已交付划出（e39de8f，体验打磨第 6 轮）／GB/T 7714 双句点→已交付划出（41022b9，体验打磨第 5 轮）／色盲 undefined→已交付划出（3ad1c95，体验打磨第 4 轮）／Shell grep --include/--exclude＋--flag=value→已交付划出（a4bcd23，体验打磨第 3 轮）／音乐可视化器换文件旧播放／旧录制不停→已交付划出（574d513，体验打磨第 2 轮）／sitemap.xml／robots.txt 200 空 body→已交付划出（acac1c8，体验打磨第 1 轮；`<loc>` 实测 329 条非 330，postman 注册被注释致 GetCategories() 只返 327）／在线 Postman 恢复注册→书面留档不恢复（查因到头：a0799eb 全文仅「add postman 工具，不放开」，原因未记录；安全裁定：tools/postman.go:110–166 SendRequest 服务端代发任意 URL、无 SSRF 防护且 InsecureSkipVerify: true，恢复须先补防护、非一日打磨任务；方向：恢复即 Path 328→329，须用户明确表态再立项；本轮起不再每轮重复查因）／批量版与单文件版纯逻辑复制分叉→整理候选（四函数逐字节相同、尚未分叉；零用户可见变化且无 pdf／ocr 测试文件兜底，留待有测试覆盖后再抽共享模块）／社媒/证件照尺寸速查表→首席顺位留池（P3；数据鲜度维护负担；PM 已四十三度跳过）／数独游戏→P3 观察维持／G-code 预览器→已交付划出（5003edb，328 Path，215 tests；Icon layers e53b）／图片物体消除／Wordle 求解器／和弦/音阶查询器／视频压缩器／图片智能抠图／X 视频转 GIF／英文反向词典／视频转 SRT／短链逐跳跳转链追踪→P3 弱观察维持／二维码传文件／LaTeX 公式编辑器→弱观察维持。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD 2d02901 与远端同步（初次 fetch 未带该变量曾报 Permission denied (publickey)，按铁律补环境变量后恢复）；`git status` 仅 BACKLOG.md 被本轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：fontTools 反向 cmap 还原 ligature 2234 条，14 个旧名全部缺失、16 个候选新名全部在集内；categories.go 14 值 15 处逐行定位并按工具名核对语义；index.html `{{.Icon}}` 渲染链确认改 categories.go 即改首页卡片与下拉；模板 5 处逐行定位并修正巡检「5 个页眉」表述为 3 处 H1＋2 处页内图标；占位统计脚本核实 templates/index.html:337／342／350、全仓仅 index.html 一处；wedding #seat-preview overflow:auto 核实 templates/wedding_seating_chart.html:78；search.js 连续 7 天 5/5 全通，PM 裁定维持周检；首页 895KB 懒加载改造超出「一日一任务」口径，留待 PM 另议；wedding 顺延为下轮优先候选第一位、占位统计脚本顺延为第二位）；本轮仅 BACKLOG.md 顶部追加（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+**开发轮交付（2026-11-30，体验打磨第 23 轮，待测试轮验收）**：15 个字体外图标名全站显示字面文本收完。改动：tools/categories.go 内 14 个 Icon 值（15 处，shield-check 两处同改）按 PM 终选替换名逐名替换（article_notes→article、auto_fix→auto_fix_high、binary_info→memory、code_blocks→code、database→storage、gauge→speed、plug→power、regex→rule、robot→smart_toy、shield-check→shield、table→table_chart、table_edit→table_chart、type→text_fields、watermark→image）；templates/ 内 5 处同名图标同步替换（sql_formatter.html:277 database→storage、password_strength_checker.html:57 gauge→speed、boolean_search_builder.html:135 regex→rule、robots_txt_generator.html:68 robot→smart_toy、paste_table_to_csv.html:81 table→table_chart）；tests/material_icons_self_hosted.test.js 断言按实测更新（KNOWN_MISSING 缩为仅 folder_managed、sql-formatter 390px 断言 391→390、新增第 7b 节静态锚定唯一剩余缺失名、文件头补 23 轮实测记录）；另 8 个工具测试文件内旧 Icon 名断言同步更新（csv_editor／hex_viewer／llms_txt_generator／password_strength_checker／paste_table_to_csv／retro_text_fx／robots_txt_validator／typing_practice，含唯一性计数按改后实测值调整：table_chart 3 处、speed 2 处、text_fields 9 处、auto_fix_high 1 处；paste_table_to_csv.test.js 另有模板 H1 图标断言 `>table<`→`>table_chart<`）。未动：全部工具功能逻辑、main.go／mount.go、static/（woff2 与 material-icons.css 均不动）、static/js、index.html 渲染链；Path 328、sitemap `<loc>` 329 不变。静态锚点：fontTools 反向 cmap 解码 woff2 得 ligature 2234 条（与 21 轮锚点一致），14 个旧名全部缺失、13 个新名（table_chart 复用两处）全部在集内；categories.go 与 5 个模板内旧名命中 0；全站 431 个字面图标名逐个核对 ligature 集，仅剩 folder_managed 缺失（personal_files.html H1 与 personal_tools.go 注册，个人文件页；其页 /tools/personal/files 需登录 302，真浏览器无法在未登录态采样，属本轮范围外、留待 PM 另议）；全量 tests/*.test.js 224 个文件全绿（含 material_icons 探针模式 706 通过、0 失败）；`go build`／`go vet` 通过。本地实测（127.0.0.1:18099 新构建，Playwright-core 1.65.1＋chromium-1248，探针 mi_verify23.js）：首页 390px 与 1919px 下 14 个新名全部为字形——卡片图标宽 32px＝字号 32px、H1／页内图标宽 24px＝字号 24px、下拉图标宽 20px＝字号 20px，computed font-family 含 Material Icons（208 个图标样本 0 异常，全站字面图标扫描 0 处；改前 auto_fix／binary_info 256px、database 192px、gauge／regex／robot／table_edit／watermark 160px）；「所有工具」下拉展开后 code／rule／storage 同标准复测；5 个模板页图标同标准复测；390px 下 9 页 scrollWidth 全部 = 390（sql-formatter 由 391 收敛到 390，1px 溢出随改名自然收掉，未另动样式）；19／20 轮回归 4 页 390px 均 = 390；全量 GET /tools/<slug> 328 页全部 200（sitemap 内 328 个 slug；postman 404 为已知留档项，不在 sitemap 内，另行 curl 核对 404）；sitemap.xml 200、`<loc>` 329；woff2 200（font/woff2）、CSS 200；全量 328 页 HTML 内 fonts.googleapis.com 出现 0、抽查页 Playwright 网络日志 googleapis 请求 0 条；控制台无新增报错（首页 2 条占位统计请求失败 googletagmanager／hm.baidu 为已知既存，候选 3、范围外，已按失败请求 URL 分类记录）。未做：真浏览器手工验证（移动端与桌面端图标外观与改前 Google Fonts 加载成功时一致、控制台无新增报错，留待测试轮在真浏览器核查）；部署留待测试轮后统一执行（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）。
+
+---
+
+# 体验巡检（2026-11-30 09:00 · 巡检轮）
+
+## 已知缺陷清单复核（BACKLOG 顶部＋近期轮次）
+- 22 轮 84 个工具页导航栏图标字面文本（2d02901）**已上线**：线上 base-converter 正文含本地 `material-icons.css` 引用 1 处、`fonts.googleapis.com` 命中 0；本地构建 HEAD 2d02901 真浏览器复测 base-converter／unit-converter 在 390px 与 1919px 下导航栏 `arrow_back` 宽 20px、`apps`／`expand_more` 宽 24px，均为字形（改前 103.4／34.7／97.8px），修复无回归；线上 index 200（894,772B）、sitemap `<loc>` 329、woff2 200（128352B）不变。
+- search.js 周检：线上抽查 5/5 均为 200（search.js／script.js／style.css／base-converter／percentage-calc），连续 7 天全通（11-24～11-30），维持周检口径。
+- 本轮本地构建 HEAD 2d02901（127.0.0.1:18099，Playwright-core 1.65.1＋chromium-1248）真浏览器复测：13 页 390px 中仅 sql-formatter scrollWidth 391（database 字面图标所致，测试锚定值，不回归）；其余 12 页均 = 390；1919px 下 index／base-converter／sql-formatter／password-strength-checker 均无溢出；19／20 轮回归抽查 4 页（percentage-calc／url-codec／bmr-tdee-calc／colorblind-simulator）390px 均 = 390、无回归。
+
+## 今日 Top3 候选（全部真浏览器／线上实测验真，不提议新工具）
+1. **15 个字体外图标名全站显示字面文本，首页卡片最长 256px**（11-29 轮 PM 已指定为下轮优先候选第一位，本轮复测仍存）：tools/categories.go 14 个 Icon 值仍不在本地 woff2 的 2234 条 ligature 内（article_notes／auto_fix／binary_info／code_blocks／database／gauge／plug／regex／robot／shield-check／table／table_edit／type／watermark），对应 15 张工具卡片（shield-check 用于两页）；模板内同款字面图标 5 处（database→sql-formatter H1 144px、gauge→password-strength-checker H1 120px、regex→boolean-search-builder 120px、robot→robots-txt-generator 120px、table→paste-table-to-csv 72px）；线上 index 正文中 14 个名字均以 `<i class="material-icons">` 元素出现（各 2～6 处）；本轮真浏览器复测首页 390px 与 1919px 下 14 个名字全部字面文本（auto_fix／binary_info 宽 256px、database 192px、gauge／regex／robot／table_edit／watermark 160px、shield-check 75.1px）。影响面：首页（全站门面）15 张卡片＋「所有工具」下拉＋5 个工具页眉，桌面端与移动端同病；难度小（改名为字体内已验证的等价名：database→storage／dataset、gauge→speed、regex→rule、robot→smart_toy、table→table_chart、code_blocks→code、auto_fix→auto_fix_high、shield-check→shield／verified_user、plug→power、type→text_fields、table_edit→table_chart、article_notes→article、binary_info→memory／dns、watermark→image，终选由 PM 定；附带收掉 sql-formatter 390px 下 1px 溢出，改后该页 = 390）。
+2. **wedding-seating-chart 移动端预览窗内横向滚动条、海报右缘超窗**（11-29 轮顺延为下轮优先候选第二位，本轮复测仍存）：390px 下页 scrollWidth 已 = 390，但 `#seat-preview`（templates/wedding_seating_chart.html:78，`overflow:auto`）scrollWidth 1147 vs clientWidth 286，窗内最宽元素右缘 350.9px、海报右缘 346.2px（previewRight 337.8px），超可视右缘约 13px；根因为 fitPreview 的 scaler 布局宽 1122.5px（transform scale 0.251 不改变布局宽），与 11-28／11-29 两轮实测值逐项一致。影响面：单页移动端访客；难度小（只动该页预览缩放／padding 规则，不动 @media print 块与桌面端布局，须核查不裁切打印裁切标记）。
+3. **首页两个占位统计脚本每访白发外站请求、控制台 2 条报错**（本轮新发现）：templates/index.html:337／342／350 的 Google Analytics 与百度统计仍用占位 ID（`GA_MEASUREMENT_ID`、`YOUR_BAIDU_ANALYTICS_ID`），从未配置真实 ID；全仓仅 index.html 一处含此二占位，线上 index 正文中同样存在；本轮真浏览器探针首页 390px 与 1919px 下控制台均 2 条报错，失败请求逐条定位为 `googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID` 与 `hm.baidu.com/hm.js?YOUR_BAIDU_ANALYTICS_ID`（VM 下 ERR_TUNNEL_CONNECTION_FAILED；真实网络下请求同样无统计意义，失败形态随网络而异）。影响面：首页每次加载（全站最高频页）多 2 个无意义外站请求＋控制台报错；难度小（删占位代码 3 行／或由用户提供真实统计 ID 后接入，终选由 PM 定；只动 index.html 一处，不动其他页与功能逻辑）。
+
+## 本轮线上走查（curl --resolve 直连 VPS Caddy；本地构建 HEAD 2d02901）
+- 线上：`/tool-web/` 302 到 `/tool-web/index`（预期跳转）；index 200（894,772B）；wedding-seating-chart／sql-formatter／password-strength-checker 均 200；sitemap.xml 200、`<loc>` 329；search.js 抽查 5/5 均为 200（连续 7 天全通）。
+- 390px 横向溢出：13 页探针中仅 sql-formatter scrollWidth 391（database 字面图标 144px 所致，属候选 1 附带修复）；其余 12 页均 = 390；1919px 下 4 页均无溢出。
+- 控制台报错：除首页 2 条占位统计请求失败（候选 3）外，其余 12 页探针 0 条；无真实 404 资源。
+- 首页约 895KB、导航下拉直出 328 个工具链接：仍为性能类留待 PM 另议（懒加载／按需渲染，难度大、超出「一日一任务」打磨口径），本轮不立项、只重申候选。mock_file/index.html 的 Google Fonts preload＋noscript 残留（22 轮已记留待 PM 另议）：线上 `/tool-web/mock` 返回 404、该 mock 页不可达，影响面约零，本轮不入候选。
+
+## 本轮状态
+本地分支 muse/dev-20260929，HEAD 2d02901，与远端同步（git fetch 带 GIT_SSH_COMMAND 密钥＋StrictHostKeyChecking=no 成功；初次 fetch 未带该变量曾报 Host key verification failed，按铁律补环境变量后恢复）；`git status` 仅 BACKLOG.md 被本轮修改（未提交不推送，随开发轮次提交，沿用研究轮惯例）；Path 总数 328、sitemap `<loc>` 329、tests/*.test.js 224 个文件不变；本轮测量脚本与结果在 workflow workdir（probe30.js／probe30.json／failurls30.js），本地构建服务已停（数字 PID kill 4226，端口 18099 已释放）、临时二进制已删，无残留进程。
+
+---
+
 # 体验巡检（2026-11-29 09:00 · 巡检轮）
 
 ## 已知缺陷清单复核（BACKLOG 顶部＋近期轮次）

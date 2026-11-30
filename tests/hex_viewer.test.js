@@ -116,7 +116,7 @@ ok(/Name:\s*"文件十六进制查看器"/.test(GO_SRC), "categories.go 注册 N
 ok(/Path:\s*"\/tools\/hex-viewer"/.test(GO_SRC), "categories.go 注册 Path /tools/hex-viewer");
 ok(/ID:\s*"hex_viewer"[\s\S]{0,2000}?Category:\s*"开发工具"/.test(GO_SRC), "hex_viewer 归属开发工具品类");
 ok(/ID:\s*"hex_viewer"[\s\S]{0,2000}?New:\s*true/.test(GO_SRC), "hex_viewer New:true");
-ok(/ID:\s*"hex_viewer"[\s\S]{0,2000}?Icon:\s*"binary_info"/.test(GO_SRC), "hex_viewer Icon:binary_info");
+ok(/ID:\s*"hex_viewer"[\s\S]{0,2000}?Icon:\s*"memory"/.test(GO_SRC), "hex_viewer Icon:memory（23 轮：binary_info→memory，字体内等价名）");
 var regBlock = GO_SRC.split('"hex_viewer"')[1].split("},")[0];
 ok(/Hex viewer/i.test(regBlock), "Description 中英文双语（含英文）");
 ok(regBlock.indexOf("零上传") !== -1, "Description 含零上传声明");

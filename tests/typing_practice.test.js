@@ -171,15 +171,15 @@ has(JS_SRC, "window.TypingPractice", "JS 挂载 window.TypingPractice");
 var tpIdx = GO_SRC.indexOf('"typing_practice"');
 ok(tpIdx >= 0, "注册 ID typing_practice");
 ok(GO_SRC.indexOf('"/tools/typing-practice"') >= 0, "注册 Path /tools/typing-practice");
-ok(GO_SRC.slice(tpIdx, tpIdx + 1200).indexOf('Icon:        "type"') >= 0, "注册 Icon type");
+ok(GO_SRC.slice(tpIdx, tpIdx + 1200).indexOf('Icon:        "text_fields"') >= 0, "注册 Icon text_fields（23 轮：type→text_fields，字体内等价名）");
 ok(GO_SRC.slice(tpIdx, tpIdx + 1200).indexOf("New:         true") >= 0, "注册 New 为 true");
 ok(GO_SRC.slice(tpIdx, tpIdx + 1200).indexOf('Category:    "学习工具"') >= 0, "注册 Category 为学习工具");
 var tpDesc = GO_SRC.slice(tpIdx, tpIdx + 1600);
 has(tpDesc, "打字练习", "Description 含「打字练习」");
 has(tpDesc, "打字速度测试", "Description 含「打字速度测试」");
 has(tpDesc, "typing practice", "Description 含「typing practice」");
-var typeIconHits = (GO_SRC.match(/Icon:\s*"type"/g) || []).length;
-eq(typeIconHits, 1, "Icon type 全库唯一（精确值复测锁定）");
+var typeIconHits = (GO_SRC.match(/Icon:\s*"text_fields"/g) || []).length;
+eq(typeIconHits, 9, "Icon text_fields 全库 9 处（typing-practice＋既有 8 处）");
 var pathRe = /"\/tools\/[^"]+"/g, seen = {}, m, pathCount = 0;
 while ((m = pathRe.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = true; pathCount++; } }
 eq(pathCount, 328, "注册 Path 总数 297→298");

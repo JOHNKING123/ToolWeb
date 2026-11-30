@@ -7,7 +7,7 @@
  * classifyStrength 五级边界精确值（0–19／20–39／40–59／60–79／80–100）、
  * scorePassword 组合分／等级精确值（弱模式扣分＋常见密码封顶 10 分）、
  * buildSuggestions 逐项建议、非法参数抛错 err.field、
- * categories.go 注册（Path 总数 303→304、Icon gauge 全库唯一、New/类目）、
+ * categories.go 注册（Path 总数 303→304、Icon speed 全库 2 处、New/类目）、
  * 模板（SEO 四关键词、真限制四条、密码输入框隐私属性、弱密码互链生成器与泄露查询、零外部资源静态检查）。
  */
 "use strict";
@@ -272,8 +272,8 @@ var pathCount = (GO_SRC.match(/"\/tools\/[^"]+"/g) || []).filter(function (v, i,
 eq(pathCount, 328, "注册 Path 总数 303→304");
 has(GO_SRC, 'ID:          "password_strength_checker"', "注册：ID password_strength_checker");
 has(GO_SRC, 'Path:        "/tools/password-strength-checker"', "注册：Path /tools/password-strength-checker");
-has(GO_SRC, 'Icon:        "gauge"', "注册：Icon gauge");
-eq((GO_SRC.match(/Icon:\s*"gauge"/g) || []).length, 1, "Icon gauge 全库唯一");
+has(GO_SRC, 'Icon:        "speed"', "注册：Icon speed（23 轮：gauge→speed，字体内等价名）");
+eq((GO_SRC.match(/Icon:\s*"speed"/g) || []).length, 2, "Icon speed 全库 2 处（password-strength-checker＋既有 1 处）");
 var entryBlock = GO_SRC.slice(GO_SRC.indexOf('ID:          "password_strength_checker"') - 60,
   GO_SRC.indexOf('ID:          "password_strength_checker"') + 1400);
 has(entryBlock, "New:         true", "注册：New: true");

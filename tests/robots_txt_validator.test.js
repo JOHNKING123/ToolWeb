@@ -112,7 +112,7 @@ ok(M.EXAMPLES.typical.indexOf("Sitemap: https://example.com/sitemap.xml") >= 0, 
 ok(M.EXAMPLES.aiBlock.indexOf("User-agent: GPTBot") >= 0 && M.EXAMPLES.aiBlock.indexOf("User-agent: ClaudeBot") >= 0, "示例二含 GPTBot 与 ClaudeBot 组");
 ok(GO_SRC.indexOf('"robots_txt_validator"') >= 0, "categories.go 注册 ID");
 ok(GO_SRC.indexOf('"/tools/robots-txt-validator"') >= 0, "categories.go 注册 Path");
-ok(GO_SRC.indexOf('Icon:        "shield-check"') >= 0, "注册 Icon shield-check");
+ok(GO_SRC.indexOf('Icon:        "shield"') >= 0, "注册 Icon shield（23 轮：shield-check→shield，字体内等价名）");
 var genIdx = GO_SRC.indexOf('"robots_txt_generator"');
 var valIdx = GO_SRC.indexOf('"robots_txt_validator"');
 ok(genIdx >= 0 && valIdx > genIdx, "注册紧邻 robots_txt_generator 之后");

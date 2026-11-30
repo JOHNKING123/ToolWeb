@@ -149,9 +149,9 @@ ok(GO_SRC.indexOf('"/tools/retro-text-fx"') !== -1, "categories.go 注册 Path")
 var regBlock = GO_SRC.split('"retro_text_fx"')[1].split("},")[0];
 ok(regBlock.indexOf('Category:    "图片处理"') !== -1, "categories.go 注册 Category 图片处理");
 ok(regBlock.indexOf("New:         true") !== -1, "categories.go 注册 New true");
-ok(regBlock.indexOf('Icon:        "auto_fix"') !== -1, "categories.go 注册 Icon auto_fix");
-var iconHits = (GO_SRC.match(/Icon:\s+"auto_fix"/g) || []).length;
-eq(iconHits, 1, "Icon auto_fix 精确值复测锁定：全库唯一 1 处");
+ok(regBlock.indexOf('Icon:        "auto_fix_high"') !== -1, "categories.go 注册 Icon auto_fix_high（23 轮：auto_fix→auto_fix_high，字体内等价名）");
+var iconHits = (GO_SRC.match(/Icon:\s+"auto_fix_high"/g) || []).length;
+eq(iconHits, 1, "Icon auto_fix_high 精确值复测锁定：全库唯一 1 处");
 var pathCount = {};
 GO_SRC.replace(/"(\/tools\/[^"]+)"/g, function (_, p) { pathCount[p] = 1; return p; });
 eq(Object.keys(pathCount).length, 328, "注册总数 291→295 Path");

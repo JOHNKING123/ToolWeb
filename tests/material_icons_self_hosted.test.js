@@ -42,11 +42,19 @@
  * 模板行文一致；nav.html 片段本体不动）；含本地引用的模板 201→285；
  * 余下 56 个主动隐藏导航图标的模板仍无引用（有意隐藏，补引用无意义），
  * 第 6 节预期值随之更新为含 nav 无引用 56、其中不隐藏 0。
- * 另：6 个字面图标名（database／folder_managed／gauge／regex／robot／
- * table）与 14 个 categories.go Icon 值不在字体 ligature 集内——与
- * Google Fonts 当日下发的 v145 文件逐条比对，两者缺失集合完全相同，
- * 属改前即坏（即使走 CDN 也显示字面文本），非本轮回归；本测试以
- * woff2 SHA-256 锚定文件字节，文件不变则覆盖不变。
+ * 体验打磨第 23 轮（2026-11-30）收尾：上列 14 个 categories.go Icon
+ * 值（article_notes／auto_fix／binary_info／code_blocks／database／
+ * gauge／plug／regex／robot／shield-check／table／table_edit／type／
+ * watermark）与模板内 5 处同名字面图标（sql-formatter 的 database、
+ * password-strength-checker 的 gauge、boolean-search-builder 的
+ * regex、robots-txt-generator 的 robot、paste-table-to-csv 的 table）
+ * 已按 PM 终选替换为字体内等价名（article／auto_fix_high／memory／
+ * code／storage／speed／power／rule／smart_toy／shield／table_chart／
+ * text_fields／image；fontTools 反向 cmap 解码 ligature 2234 条逐名
+ * 核对全部在集内）；仅剩 folder_managed（personal_files.html H1
+ * 与 personal_tools.go 注册，个人文件页）仍不在 ligature 集内，属
+ * 23 轮范围外、留待 PM 另议；本测试以 woff2 SHA-256 锚定文件字节，
+ * 文件不变则覆盖不变。
  *
  * 运行：node tests/material_icons_self_hosted.test.js
  * 两种模式（自动选择，启动时打印）：
@@ -70,6 +78,18 @@
  * 字面文本 144px 所致，仅隐藏它即 390，见测试内注释）；桌面端 1919px
  * 抽查图标外观与改前一致；控制台无新增报错；sitemap <loc> 329、Path 328；
  * go build／go vet 通过。
+ * 开发轮本地实测（2026-11-30，23 轮，本地构建 127.0.0.1:18099，
+ * Playwright 1.65.1＋chromium-1248，探针 mi_verify23.js）：首页 390px
+ * 与 1919px 下 14 个新名全部为字形（卡片图标宽 32px＝字号 32px、
+ * H1／页内图标宽 24px＝字号 24px、下拉图标宽 20px＝字号 20px，
+ * computed font-family 含 Material Icons；208 个图标样本 0 异常，
+ * 全站字面图标扫描 0 处）；「所有工具」下拉展开后 code／rule／
+ * storage 同标准复测；5 个模板页图标同标准复测；390px 下 9 页
+ * scrollWidth 全部 = 390（sql-formatter 由 391 收敛到 390）；
+ * 19／20 轮回归 4 页 390px 均 = 390；全量 GET /tools/<slug> 328 页
+ * 全部 200（postman 404 为已知留档项，不在 sitemap 内）；sitemap
+ * <loc> 329、Path 328；控制台无新增报错（首页 2 条占位统计请求失败
+ * 为已知既存，候选 3、范围外）；go build／go vet 通过。
  */
 "use strict";
 var fs = require("fs");
@@ -215,6 +235,15 @@ console.log("记录：56 个主动隐藏导航图标的无引用模板（有意�
 var categories = fs.readFileSync(path.join(ROOT, "tools", "categories.go"), "utf8");
 eq(count(categories, '"/tools/[^"]+"'), 328, "Path 总数 328 不变");
 
+/* ---------- 7b. 23 轮后唯一仍不在 ligature 集内的字面图标名 ---------- */
+/* fontTools 反向 cmap 解码 ligature 2234 条：全站 431 个字面图标名中仅
+ * folder_managed 缺失（personal_files.html H1 与 personal_tools.go
+ * 注册，个人文件页）；该页 /tools/personal/files 需登录（302），真
+ * 浏览器探针无法在未登录态采样，故此处静态锚定其存在、留待 PM 另议，
+ * 不放宽断言。 */
+ok(TPLS["personal_files.html"].indexOf("folder_managed") !== -1,
+  "唯一剩余缺失名 folder_managed 仍在 personal_files.html（23 轮范围外）");
+
 /* ---------- 8. 真实页面模式（环境变量提供实测数据时） ---------- */
 var probePath = process.env.MATERIAL_ICONS_PROBE_JSON;
 if (probePath) {
@@ -232,30 +261,31 @@ if (probePath) {
       "图标 computed font-family 含 Material Icons：" + s.page + "（" + s.fontFamily + "）");
     ok(s.isGlyph === true, "图标为字形非字面文本：" + s.page + "（文本 " + JSON.stringify(s.text) + "）");
   });
-  /* 跳过的破损图标名必须全在已知缺失集内（与 Google Fonts v145 相同） */
-  var KNOWN_MISSING = ["database", "folder_managed", "gauge", "regex", "robot", "table"];
+  /* 跳过的破损图标名必须全在已知缺失集内（23 轮后仅剩 folder_managed，
+   * 个人文件页，范围外；其余 5 个模板字面名与 14 个 categories.go 旧名
+   * 均已替换为字体内等价名，不应再被跳过） */
+  var KNOWN_MISSING = ["folder_managed"];
   (probe.skippedBrokenIcons || []).forEach(function (b) {
     ok(KNOWN_MISSING.indexOf(b.icon) !== -1,
       "跳过的破损图标在已知缺失集内：" + b.page + "／" + b.icon);
   });
   var skippedNames = (probe.skippedBrokenIcons || []).map(function (b) { return b.icon; });
-  ok(skippedNames.indexOf("gauge") !== -1, "抽查中跳过 gauge（password-strength-checker，字体内无此名）");
+  ok(skippedNames.indexOf("gauge") === -1, "抽查中不再跳过 gauge（23 轮已改 speed，字体内有此名）");
+  ok(skippedNames.indexOf("database") === -1, "抽查中不再跳过 database（23 轮已改 storage，字体内有此名）");
+  /* folder_managed 不在抽查采样集内：其页 /tools/personal/files 需
+   * 登录（302），真浏览器探针无法在未登录态采样；该名的缺失性由
+   * fontTools ligature 解码锚定，并在第 7b 节静态锚定其存在。 */
   /* database 不在 20 个抽查页的采样集内（只在 sql-formatter 的 390px
-   * 断言注释中记录：该图标字面文本 144px 是 sql-formatter 391 的根因；
-   * 其缺失性由 woff2 SHA-256 锚定——文件与 Google Fonts v145 字节相同） */
+   * 断言中记录：23 轮改名 storage 后该页 scrollWidth 已收敛到 390；
+   * 其在字体内的存在性由 woff2 SHA-256 锚定——文件与 Google Fonts
+   * v145 字节相同——与 fontTools ligature 解码 2234 条双重锚定） */
   var overflow9 = ["xml-formatter", "compose-to-k8s", "jwt-parser", "sql-formatter",
     "bulk-image-resizer", "img-resize", "pdf-manage", "qr-scanner", "text-diff"];
   overflow9.forEach(function (slug) {
     var p = (probe.scroll390 || {})[slug];
-    if (slug === "sql-formatter") {
-      /* sql-formatter 391 非本轮回归：根因为图标名 database 不在字体
-       * ligature 集内（与 Google Fonts v145 缺失集相同），渲染为 144px
-       * 字面文本，仅隐藏它即收敛到 390（diag_sql2.js 实测）；改名须 PM
-       * 定（规格禁动图标名），故此处如实锚定 391，不放宽断言。*/
-      eq(p, 391, "390px scrollWidth=391（已知原因）：sql-formatter（实测 " + p + "）");
-    } else {
-      eq(p, 390, "390px scrollWidth=390：" + slug + "（实测 " + p + "）");
-    }
+    /* sql-formatter 390px：23 轮改名 database→storage 后由 391 收敛到
+     * 390（改前字面图标 144px 宽是 1px 溢出的根因）；其余 8 页同为 390。*/
+    eq(p, 390, "390px scrollWidth=390：" + slug + "（实测 " + p + "）");
   });
   eq((probe.consoleErrorsNew || []).length, 0,
     "控制台无新增报错（" + JSON.stringify(probe.consoleErrorsNew || []) + "）");

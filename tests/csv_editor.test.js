@@ -4,7 +4,7 @@
 * stringifyCSV 包裹与转义精确值／非法参数抛错、stringify↔parse 往返一致、
 * setCell 不可变更新／越界抛错／value 归一化、insertRow／deleteRow／insertCol／deleteCol 边界与抛错、
 * deleteCol 删至 0 列保留 1 空列、truncateGrid 截断精确值与标志、sanitizeFileName 清理与回退、
-* 注册（295→296 Path）与 Icon table_edit 唯一、零网络请求、模板真限制文案与双向互链。 */
+* 注册（295→296 Path）与 Icon table_chart 全库 3 处、零网络请求、模板真限制文案与双向互链。 */
 "use strict";
 var fs = require("fs");
 var path = require("path");
@@ -145,8 +145,8 @@ has(GO_SRC, '"csv_editor"', "注册：ID csv_editor");
 has(GO_SRC, '"/tools/csv-editor"', "注册：Path /tools/csv-editor");
 var pathCount = (GO_SRC.match(/"\/tools\/[^"]+"/g) || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).length;
 eq(pathCount, 328, "注册：Path 总数 295→296");
-has(GO_SRC, '"table_edit"', "注册：Icon table_edit");
-eq((GO_SRC.match(/Icon:\s*"table_edit"/g) || []).length, 1, "注册：Icon table_edit 全库唯一");
+has(GO_SRC, '"table_chart"', "注册：Icon table_chart（23 轮：table_edit→table_chart，字体内等价名）");
+eq((GO_SRC.match(/Icon:\s*"table_chart"/g) || []).length, 3, "注册：Icon table_chart 全库 3 处（csv-editor＋paste-table-to-csv＋既有 1 处）");
 has(GO_SRC, '"格式转换"', "注册：类目 格式转换");
 notHas(JS_SRC, "fetch(", "零网络：JS 无 fetch");
 notHas(JS_SRC, "XMLHttpRequest", "零网络：JS 无 XHR");

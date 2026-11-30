@@ -86,7 +86,7 @@ ok(GO_SRC.indexOf('"/tools/llms-txt-generator"') !== -1, "categories.go 注册 P
 var regBlock = GO_SRC.split('"llms_txt_generator"')[1].split("},")[0];
 ok(regBlock.indexOf('Category:    "开发工具"') !== -1, "categories.go 注册 Category 开发工具");
 ok(regBlock.indexOf("New:         true") !== -1, "categories.go 注册 New true");
-ok(regBlock.indexOf('Icon:        "article_notes"') !== -1, "categories.go 注册 Icon article_notes");
+ok(regBlock.indexOf('Icon:        "article"') !== -1, "categories.go 注册 Icon article（23 轮：article_notes→article，字体内等价名）");
 var pathCount = {};
 GO_SRC.replace(/"(\/tools\/[^"]+)"/g, function (_, p) { pathCount[p] = 1; return p; });
 eq(Object.keys(pathCount).length, 328, "注册 Path 总数 309→310");

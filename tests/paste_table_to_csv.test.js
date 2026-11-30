@@ -123,8 +123,8 @@ function throwsField(fn, field, name) {
     var m = blockRe.exec(GO_SRC);
     ok(m !== null, "categories.go 含 paste_table_to_csv 注册块");
     contains(GO_SRC, 'Path:        "/tools/paste-table-to-csv"', "注册 Path 为 /tools/paste-table-to-csv");
-    contains(GO_SRC, 'Icon:        "table"', "注册 Icon 为 table");
-    eq((GO_SRC.match(/"table"/g) || []).length, 1, "table 全库仅本工具使用（0 占用→1）");
+    contains(GO_SRC, 'Icon:        "table_chart"', "注册 Icon 为 table_chart（23 轮：table→table_chart，字体内等价名）");
+    eq((GO_SRC.match(/"table_chart"/g) || []).length, 3, "table_chart 全库 3 处（本工具＋csv-editor＋既有 1 处）");
     eq(m ? m[1] : "", "格式转换", "注册 Category 为 格式转换");
     contains(GO_SRC, 'Name:        "网页表格粘贴转 CSV"', "注册 Name 为 网页表格粘贴转 CSV");
     ok(/ID:\s*"paste_table_to_csv"[\s\S]{0,2000}?New:\s*true/.test(GO_SRC), "注册 New: true");
@@ -166,7 +166,7 @@ function throwsField(fn, field, name) {
     contains(tpl, 'property="og:title"', "SEO：OG title");
     contains(tpl, "application/ld+json", "SEO：JSON-LD");
     contains(tpl, "https://www.johnkingzcq123.xyz/tools/paste-table-to-csv", "SEO：canonical/OG URL 为新 Path");
-    contains(tpl, ">table<", "标题图标 table");
+    contains(tpl, ">table_chart<", "标题图标 table_chart（23 轮：table→table_chart，字体内等价名）");
     /* 真限制三条（页面明示） */
     contains(tpl, "不直接解析 HTML DOM 表格复制", "真限制①：不直接解析 HTML DOM 表格复制");
     contains(tpl, "浏览器复制行为差异", "真限制①：浏览器复制行为差异");
