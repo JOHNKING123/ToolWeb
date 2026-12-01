@@ -1,3 +1,83 @@
+# 开发轮（2026-12-01 · 体验打磨第 24 轮：wedding-seating-chart 预览窗横向滚动条修复）
+
+## 修法与实测结论
+- **改动**：只改 `static/js/wedding_seating_chart.js` 的 `fitPreview`（新增纯函数 `previewLayout` 并导出）＋`tests/wedding_seating_chart.test.js` 新增第 5 节 51 条断言；**模板零改动**（`@media print` 块一字未动，`#seat-preview`／`#seat-poster-scaler`／`#seat-poster` 容器规则未动）。
+- **根因复核**：旧 `fitPreview` 以 `wrap.clientWidth`（含左右 padding 12px×2）算 `s=(avail-4)/pxW`，且 scaler 布局宽恒为整幅 pxW（A3 1122.5），只靠 `transform scale` 缩放，transform 不改变布局宽 → 390px 下 scrollWidth 1147 vs clientWidth 286（已在隔离页复现 1147）。
+- **修法**：新增 `previewLayout(contentW, pxW, pxH)`——s 改按内容盒宽（clientWidth 减实测左右 padding）计算，并把 3mm 出血裁切标记向海报外延的 5mm（`PREVIEW_BLEED_PX = 5×96/25.4 ≈ 18.9px`）计入有效宽（`pxW + 2×BLEED`）再留 4px 余量；scaler 布局宽／高改为缩放后尺寸（`pxW*s`／`pxH*s`），`wrap.style.height` 仍为 `ceil(pxH*s)+24`。resize 监听与尺寸切换重渲染路径不变。
+- **与 PM 首选方案 A 的一处有据偏离（已实测论证）**：`scale(s)` 未移到 `#seat-poster` 上、仍保留在 scaler 上。隔离实验（Chromium 1248，overflow-exp2.js）证明两种放法在屏幕侧的 scrollWidth／海报右缘／裁切标记位置逐像素一致（24 组组合全同）；而字面方案 A 在 print 媒体下海报缩为 258×365（内联 `scale(s)` 无 print 复位规则），须改 `@media print` 块才能修——与「print 块一字不动」冲突。保留在 scaler 上则 print 块现有 `#seat-poster-scaler{transform:none!important;width:auto!important}` 复位规则直接生效，打印海报仍为整幅 1122.5×1587.4。PM 终选目标「scaler 布局盒与缩放后可视尺寸一致」已达成（scaler 布局盒 = 海报可视尺寸）。
+- **s 公式选型**：内容盒宽直接算 s 在桌面 A3 下最宽元素右缘距预览右缘仅 0.5px（裁切标记贴边）；计入出血的 s 使四预设在两视口下最宽元素右缘统一距右缘 14px，留足余量，海报仅缩小约 3%，外观无感知差异。
+
+## 真浏览器实测（本地构建 127.0.0.1:18099，Playwright＋Chromium 1248，40 人示例名单已分桌态）
+- **390px**：4 预设全部 PASS——`#seat-preview` scrollWidth **286 = clientWidth 286**（改前 1147），海报右缘 319.8／321／321.9／321.5 ≤ previewRight 337.8（改前 346.2），窗内最宽元素右缘 324 ≤ 337.8（改前 350.9），8 个裁切标记全部在预览窗内，页 scrollWidth = 390，预览窗高与缩放后海报高一致（A3 377px＝ceil(352.97)+24）。
+- **1919px**：4 预设全部 PASS——scrollWidth **574 = clientWidth 574**，海报右缘 1468.2～1472.6 ≤ previewRight 1491.3，最宽元素右缘 1477.1，页 scrollWidth = 1919，控制台 0 报错。
+- **resize**：390→500→390 重算同标准（500px 下 scrollWidth 396 = clientWidth 396；回 390 后恢复 286 = 286）。
+- **打印**：print 媒体下 A3 海报 1122.5×1587.4 整幅，scaler `transform:none`、`width:auto` 复位规则生效（390／1919 双视口均验）。
+- **反向守卫**：19／20 轮回归 4 页（percentage-calc／url-codec／bmr-tdee-calc／colorblind-simulator）390px 下 scrollWidth 均 = 390；婚礼页两视口控制台 0 报错；首页控制台仍 2 条 `ERR_TUNNEL_CONNECTION_FAILED`（占位统计脚本已知问题，下轮任务，本轮未动）。
+- **全量**：`tests/*.test.js` 224 个文件全绿（wedding 单文件 66→117 条断言）；`go build`／`go vet` 通过；sitemap `<loc>` 329、Path 328 不变；全量 GET 扫查 329 条 200／302、非 200 为 0（首轮扫查全 000 系脚本把本地完整 URL 又拼一次 base 致地址畸形，属探针 bug，已修正重扫；postman 未注册故不在 sitemap 内，与已知留档一致）。
+- **实测脚本**：workflow workdir（overflow-exp.js／overflow-exp2.js／probe-dev24.js／probe-dev24.json）；本地构建服务已停（数字 PID kill 4076，端口 18099 已释放）、临时二进制已删，无残留进程。
+
+---
+
+# 体验巡检（2026-12-01 09:00 · 巡检轮）
+
+## 已知缺陷清单复核（BACKLOG 顶部＋近期轮次）
+- 23 轮 15 个字体外图标名全站字面文本（4e151c9）**已上线且复测通过**：线上 index 正文中 14 个旧名 `>name<` 命中 0、新名齐全（auto_fix_high 3 处等），index 200（893,846B，较 11-30 的 894,772B 收缩）；本地构建 HEAD 4e151c9 真浏览器复测：首页 390px 与 1919px 下 13 个新名 82 个可见样本全部为字形（卡片 32px、H1／页内 24px、computed font-family 含 Material Icons、fontCheck 全 true），旧名元素 0；sql-formatter 390px scrollWidth **391→390**（1px 溢出随改名自然收掉）；5 个模板页图标同标准复测；84 页导航栏复测 base-converter 390px／1919px 下 arrow_back 20px、apps／expand_more 24px，均为字形，无回归。
+- search.js 抽查：线上 5/5 均为 200（search.js／script.js／style.css／base-converter／percentage-calc；11-24～12-01 连续 8 天全通，本轮为周检口径外的顺手抽查，不重置周检 cadence）。
+- 19／20 轮回归抽查 4 页（percentage-calc／url-codec／bmr-tdee-calc／colorblind-simulator）390px 下 scrollWidth 均 = 390，无回归（colorblind 的 TABLE.cb-table 右缘 430.5 见下，属页内有意横向滚动，非回归）。
+
+## 今日 Top3 候选（全部真浏览器／线上实测验真，不提议新工具）
+1. **wedding-seating-chart 移动端预览窗内横向滚动条、海报右缘超窗**（PM 已三度指定顺延、本轮顺位递进链轮到第一位，本轮复测仍存、数值与 11-28／11-29／11-30 三轮逐项一致）：390px 下页 scrollWidth 已 = 390，但 `#seat-preview`（templates/wedding_seating_chart.html:78，`overflow:auto`）scrollWidth 1147 vs clientWidth 286，窗内最宽元素右缘 350.9px、海报右缘 346.2px（previewRight 337.8px），超可视右缘约 13px；根因为 fitPreview 的 scaler 布局宽 1122.5px（transform scale 0.251 不改变布局宽），1919px 下同理（scaler 布局宽同为 1122.5px、scale 0.508，死滚动空间同在）；与新抽查 4 页的页内滚动有本质区别：那 4 页的 scrollWidth≈内容宽（无死空间，滚动即见全部内容），wedding 的 1147 宽滚动区中约 865px 为死空间且海报右缘被裁切。影响面：单页移动端访客；难度小（只动该页预览缩放／padding 规则，不动 @media print 块与桌面端布局，须核查不裁切打印裁切标记）。
+2. **首页两个占位统计脚本每访白发外站请求、控制台 2 条报错**（11-30 轮顺延为下轮优先候选第二位，本轮复测仍存）：templates/index.html:337／342／350 的 Google Analytics 与百度统计仍用占位 ID（`GA_MEASUREMENT_ID`、`YOUR_BAIDU_ANALYTICS_ID`），从未配置真实 ID；全仓仅 index.html 一处含此二占位，线上 index 正文中同样存在（GA 2 处、百度 1 处）；本轮真浏览器探针首页 390px 与 1919px 下控制台均 2 条报错，失败请求逐条定位为 `googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID` 与 `hm.baidu.com/hm.js?YOUR_BAIDU_ANALYTICS_ID`（VM 下 ERR_TUNNEL_CONNECTION_FAILED；真实网络下请求同样无统计意义，失败形态随网络而异）。影响面：首页每次加载（全站最高频页）多 2 个无意义外站请求＋控制台报错；难度小（删占位代码 3 行／或由用户提供真实统计 ID 后接入，终选由 PM 定；只动 index.html 一处，不动其他页与功能逻辑）。
+3. **最后一处字体外图标名 folder_managed，个人文件页 H1 显示字面文本**（本轮新发现；23 轮族内收尾后的唯一残留）：fontTools 解码本地 woff2（glyph 名 `underscore` 还原为 `_` 后归一化，计 2233 条，与 23 轮锚点 2234 差 1 条为计数口径差、成员结论一致）：全站字面图标名逐个核对仅剩 `folder_managed` 不在集内；替换名 `folder`／`folder_open`／`folder_shared` 均在集内；两处定位：tools/personal_tools.go:19（Icon 注册）与 templates/personal_files.html:80（H1 `<i class="material-icons">folder_managed</i>`）；该页为登录后 /tools/personal/files（未登录 302），真浏览器无法在未登录态采样，属静态验真＋代码定位。影响面：仅登录后个人文件页（单页、登录态访客）；难度小（改 1 个 Icon 值＋模板 H1 同改，终选替换名由 PM 定；附带更新 tests/material_icons_self_hosted.test.js 的 KNOWN_MISSING 锚点）。
+
+## 本轮线上走查（curl --resolve 直连 VPS Caddy；本地构建 HEAD 4e151c9）
+- 线上：`/tool-web/` 302 到 `/tool-web/index`（预期跳转）；index 200（893,846B）；wedding-seating-chart 200（331,284B，正文含 seat-preview／fitPreview 7 处）；sitemap.xml 200、`<loc>` 329；search.js 抽查 5/5 均为 200。
+- 390px 横向溢出：22 页探针中页 scrollWidth 全部 = 390，真实溢出 0 页；新抽查 10 页（21 轮 19 个曾无引用页中抽 10 页）控制台报错 0 条。
+- 新抽查 4 页宽元素判定（续探 probe02.js，均为页内有意横向滚动、非缺陷）：colorblind-simulator TABLE.cb-table 右缘 430.5（父级 DIV.cb-scroll-x overflow:auto，scrollWidth 378＝内容宽）、moodboard DIV.mb-canvas-wrap 右缘 869.2（父级 DIV.mb-board-scroll overflow:auto，800px 画布）、er-diagram-generator TABLE.ed-coltable 右缘 443.8（父级 DIV.ed-table-block overflow:auto，scrollWidth 392＝内容宽）、printer-test-page CANVAS 右缘 868.9（父级 DIV.ptp-preview overflow:auto，794px 画布）；四者 elementFromPoint 右缘均不可见于视口、但均在各自 overflow:auto 容器内可滚动到达，无死空间，与 wedding 的死空间＋裁切海报右缘不同，不入候选。
+- 控制台报错：除首页 2 条占位统计请求失败（候选 2）外，其余 21 页探针 0 条；无真实 404 资源。
+- 首页约 895KB、导航下拉直出 328 个工具链接：仍为性能类留待 PM 另议（懒加载／按需渲染，难度大、超出「一日一任务」打磨口径），本轮不立项、只重申候选。mock_file/index.html 的 Google Fonts preload＋noscript 残留（22 轮已记留待 PM 另议）：线上 `/tool-web/mock` 返回 404、该 mock 页不可达，影响面约零，本轮不入候选。
+
+## 本轮状态
+本地分支 muse/dev-20260929，HEAD 4e151c9，与远端同步（git fetch 带 GIT_SSH_COMMAND 密钥＋StrictHostKeyChecking=no 成功）；`git status` 仅 BACKLOG.md 被本轮修改（未提交不推送，随开发轮次提交，沿用研究轮惯例）；Path 总数 328、sitemap `<loc>` 329、tests/*.test.js 224 个文件不变；本轮测量脚本与结果在 workflow workdir（probe01.js／probe01.json／probe02.js／probe02.json），本地构建服务已停（数字 PID kill 2944，端口 18099 已释放）、临时二进制已删，无残留进程。
+
+---
+
+## 今日任务（2026-12-01 09:00 · PM 选定轮，接巡检候选）
+
+**选定：wedding-seating-chart 移动端预览窗内横向滚动条、海报右缘超窗** — 本轮唯一任务（体验打磨第 24 轮，非新工具）。
+
+**顺位**：巡检 Top3 中 PM 行使定序权，选定本项。方向（2026-11-07 用户决定：停新工具、只做页面编排与体验完善）下本项合规：修的是既有工具页海报预览窗的缩放布局，不新增工具、不改 Path 总数。硬依据如下：
+1. **顺位递进链轮到本项，已三度顺延、再顺延即第四度**：11-30 轮 PM 已指定本项为下轮优先候选第一位；11-28／11-29／11-30 三轮均因更高顺位项先行而顺延，本轮 12-01 巡检复测数值与前三轮逐项一致、无推迟理由。
+2. **缺陷真实且可视、根因已定位到行**：390px 下页 scrollWidth 已 = 390，但 `#seat-preview` 内 scrollWidth 1147 vs clientWidth 286，窗内最宽元素右缘 350.9px、海报右缘 346.2px（previewRight 337.8px），超可视右缘约 13px；1147 宽滚动区中约 865px 为死空间且海报右缘被裁切——与巡检新抽查 4 页的页内有意横向滚动有本质区别（那 4 页 scrollWidth≈内容宽、无死空间），不是「可滚动即正常」。
+3. **PM 代码级验真（巡检数字全部复核无误，并修正巡检一处表述）**：① `fitPreview` 不在模板内，在 **static/js/wedding_seating_chart.js:399-410**（修正巡检「fitPreview 的 scaler」未注明文件位置的表述）：`scaler.style.width = size.pxW + "px"`、`scaler.style.height = size.pxH + "px"`，再以 `transform = "scale(" + s + ")"` 缩放——transform 不改变布局宽，scaler 布局宽恒为整幅宽；② 默认尺寸 A3 的 pxW **1122.5**（TABLE_SIZES，wedding_seating_chart.js:172；A2 1587.4、60×90cm 2267.7、16:9 1920），390px 下 s = (286−4)/1122.5 ≈ 0.251，与巡检 scale 0.251 一致；③ `#seat-preview` 为 `overflow:auto`（templates/wedding_seating_chart.html:78，`padding:12px`），`#seat-poster-scaler` 容器在模板 :211，`#seat-poster` 本身在 renderPoster（:361-362）亦按 pxW／pxH 定宽高；④ 1919px 下 scaler 布局宽同为 1122.5、scale 0.508，死滚动空间同在；⑤ `@media print` 块（模板 :118-122）已把 scaler `transform:none!important;width:auto!important`，修法不得动该块。
+4. **一日可高质量完成**：只动该页预览缩放规则，不动分桌／拖拽／打印逻辑与桌面端布局；工作量在缩放修法选型与四种尺寸预设逐一复测，不在逐页手工改样式。
+
+**PM 终选修法原则**（开发轮按此执行，具体实现二选一、不自行另扩）：
+- 目标：scaler 的**布局盒**与缩放后可视尺寸一致，`#seat-preview` 横向滚动条消失、海报右缘不超窗。
+- 方案 A（首选）：scaler 宽／高改为缩放后尺寸（`pxW*s`／`pxH*s`），把 `scale(s)` 移到内层 `#seat-poster` 上（scaler 只做定位容器）；方案 B：保持 scaler 全尺寸，但包一层按缩放尺寸定宽高的外层容器并令 `#seat-preview` 不再横向滚动——B 须核查 3mm 出血裁切标记（`.cm`，海报外 −5mm）在预览中不被裁切。
+- 不论哪种：`wrap.style.height` 已按缩放高设置（:408）的逻辑保留或等效重算；`resize` 监听（:494）与尺寸切换重渲染路径不变；`@media print` 块一字不动（打印仍输出整幅海报含 3mm 出血裁切标记）；不改尺寸预设表、不改分桌／拖拽／localStorage／打印逻辑。
+
+**未选说明**：首页两个占位统计脚本每访白发外站请求、控制台 2 条报错（**本轮不选，顺延为下轮优先候选第一位**：PM 代码级验真：templates/index.html:337／342／350 的 `GA_MEASUREMENT_ID` 与 `YOUR_BAIDU_ANALYTICS_ID` 占位属实、全仓仅 index.html 一处；修法为删占位代码 3 行、或由用户提供真实统计 ID 后接入——后一分支需用户表态，PM 本轮不定，留待下轮；一日一任务铁律下本轮不并行）／最后一处字体外图标名 folder_managed，个人文件页 H1 显示字面文本（**本轮不选，顺延为下轮优先候选第二位**：PM 代码级验真：tools/personal_tools.go:19 与 templates/personal_files.html:80 两处属实，替换名 folder／folder_open／folder_shared 均在集内；但该页为登录后 /tools/personal/files（未登录 302），未登录态无法真浏览器采样、属静态验真，且影响面仅登录态单页、为 Top3 中最窄；tests/material_icons_self_hosted.test.js 已锚定 `KNOWN_MISSING = ["folder_managed"]`（:267），族内收尾价值低于前两项）／首页约 895KB、导航「所有工具」下拉直出 328 个工具链接（**本轮不选，留待 PM 另议**：修法为懒加载／按需渲染，难度大、超出「一日一任务」打磨口径）／首页 search.js 间歇性 502（**维持周检口径**：11-24～12-01 连续 8 天 5/5 全通，改为每周抽查一次即可，若复现恶化再由 PM 重议）。四项本轮不并行——一日一任务铁律。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：
+  - 只动 static/js/wedding_seating_chart.js 的 `fitPreview`（:399-410）及为实现修法所必需的配套调整（仅限 `#seat-preview`／`#seat-poster-scaler`／`#seat-poster` 相关规则，如需动模板 CSS 或容器结构，只动该页这一处）。
+  - 不动：`@media print` 块（模板 :118-122）、尺寸预设表 TABLE_SIZES（:172-175）、分桌／拖拽／localStorage／打印逻辑、其他工具页与功能逻辑、main.go／mount.go、static 其余文件；不改 Path 总数（328），不改 sitemap 条数（329），不新增依赖、不新增工具；不动 mock_file/index.html 的 Google Fonts 残留（22 轮已记留待 PM 另议，线上 /tool-web/mock 返回 404 不可达）；不动 index.html 占位统计脚本（下轮任务）。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 本地构建＋真浏览器（复用巡检轮 Playwright 1.65.1＋chromium-1248，默认 A3 预设、40 人示例名单已分桌态）：390px 下 `#seat-preview` scrollWidth **1147→= clientWidth**（≈286，等于容器可视宽，无横向滚动条）、窗内最宽元素右缘与海报右缘均 **≤ previewRight**（337.8px，可视右缘内，海报右缘不再被裁切）；1919px 下同标准（scaler 布局宽 1122.5 的死空间消除，scrollWidth = clientWidth）。
+  - 四种尺寸预设逐一复测（A3 默认／A2／竖版海报 60×90cm／16:9 电子屏）：切换后均无横向滚动条、海报完整可见、预览窗高度与缩放后海报高一致（无大面积空白或裁切）；resize 后重算同标准。
+  - 反向守卫：页 scrollWidth 仍 = 390（390px）且 1919px 下无溢出；19／20 轮回归 4 页与 22 轮 84 页 390px 不回归；打印：`@media print` 下 scaler `transform:none`／`width:auto` 不变，打印预览仍为整幅海报含 3mm 出血裁切标记（开发轮记录核查方式，测试轮真浏览器核查）；全量 `GET /tools/<slug>` 200（除 postman 404 已知留档项）；sitemap.xml（`<loc>` 329）不回归；Path 总数 328 不变；其余文件零改动（git status 仅 BACKLOG.md／wedding 相关文件／测试文件）。
+- **改动文件**：static/js/wedding_seating_chart.js（`fitPreview`，首选方案 A）／templates/wedding_seating_chart.html（仅当修法需调容器规则时）／tests/wedding_seating_chart.test.js（`fitPreview` 相关断言按实测新增／更新）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（224 个文件，按实测更新总数）③ go build／go vet 通过 ④ 本地实测 /tool-web/ 抽查页 200 且 wedding 页 390px／1919px 下预览窗无横向滚动条、海报完整 ⑤ 浏览器手工验证：抽查页移动端与桌面端海报外观与改前一致（仅滚动条与裁切消失）、控制台无新增报错（测试轮在真浏览器核查，开发轮记录本地实测）。
+- **品类归位**：非新工具，无类目注册；Path 总数 328、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：wedding-seating-chart 移动端预览窗内横向滚动条、海报右缘超窗→本轮交付（巡检 Top1；11-30 轮 PM 指定下轮优先候选第一位，已三度顺延；PM 代码级验真：fitPreview 在 static/js/wedding_seating_chart.js:399-410，scaler 布局宽恒为整幅 pxW、transform scale 不改变布局宽，修正巡检未注明文件位置的表述；修法为 PM 终选原则：scaler 布局盒与缩放后可视尺寸一致，首选方案 A，不动 @media print 块）／首页两个占位统计脚本每访白发外站请求、控制台 2 条报错→下轮优先候选第一位（11-30 轮顺延为第二位，本轮递进为第一位；templates/index.html:337／342／350 占位 ID GA_MEASUREMENT_ID／YOUR_BAIDU_ANALYTICS_ID，全仓仅 index.html 一处；修法为删占位代码 3 行、或由用户提供真实统计 ID 后接入，后一分支需用户表态）／最后一处字体外图标名 folder_managed，个人文件页 H1 显示字面文本→下轮优先候选第二位（本轮新发现；tools/personal_tools.go:19 与 templates/personal_files.html:80，替换名 folder／folder_open／folder_shared 均在集内；该页为登录后 /tools/personal/files，未登录态无法真浏览器采样；tests/material_icons_self_hosted.test.js 已锚定 KNOWN_MISSING）／首页约 895KB、导航下拉直出 328 个工具链接→性能类留待 PM 另议（懒加载／按需渲染，难度大、超出「一日一任务」打磨口径）／首页 search.js 间歇性 502→维持周检（连续 8 天 5/5 全通，改为每周抽查一次，不再每日记录；复现恶化再重议）／15 个字体外图标名全站显示字面文本、首页卡片最长 256px→已交付划出（4e151c9，体验打磨第 23 轮；14 个 Icon 值 15 处＋模板 5 处按 PM 终选替换名改完，全站仅剩 folder_managed）／84 个工具页导航栏图标字面文本→已交付划出（2d02901，体验打磨第 22 轮；84 个模板各补 1 行本地引用，含本地引用的模板 201→285）／Material Icons 改为本地自托管→已交付划出（51a1cdd，体验打磨第 21 轮；woff2 与 Google Fonts v145 字节一致，Google Fonts 引用清零，全量 tests 224 个文件全绿）／第二批 15 个工具页 390px 移动端横向溢出→已交付划出（c427ea2，体验打磨第 20 轮）／第一批 6 个工具页 390px 移动端横向溢出→已交付划出（8cbdd9e，体验打磨第 19 轮）／json-parser 页两个本地 Bootstrap 404→已交付划出（a142aa2，体验打磨第 18 轮）／首页横向溢出→已交付划出（0e86e48，体验打磨第 17 轮）／搜索结果页不显示查询词与结果数→已交付划出（c289e1e，体验打磨第 16 轮）／/tool-web/search 返回 404→已交付划出（e34309f，体验打磨第 15 轮）／首页页脚「意见反馈」「联系我们」href="#" 死链→已交付划出（e1ef1dc，体验打磨第 14 轮）／script.js 在 cron-parser／regex-tester 抛 TypeError→已交付划出（9b5cb12，体验打磨第 13 轮；缓存修复 7291a05，第 13 轮续）／二维码工具页缺文档壳→已交付划出（3f0d92b，体验打磨第 12 轮）／首页搜索一打字就藏起全部分类→已交付划出（15a691e，体验打磨第 11 轮）／HEAD 请求全站返回 404→已交付划出（6518055，体验打磨第 10 轮）／Shell 危险检测 fork-bomb 正则误报→已交付划出（5417fbd，体验打磨第 9 轮）／Shell 词典扫尾 11 条→已交付划出（a906236，体验打磨第 8 轮）／Shell ls --time-style 与 curl --max-time→已交付划出（b310df9，体验打磨第 7 轮）／百分比计算器首屏红错→已交付划出（e39de8f，体验打磨第 6 轮）／GB/T 7714 双句点→已交付划出（41022b9，体验打磨第 5 轮）／色盲 undefined→已交付划出（3ad1c95，体验打磨第 4 轮）／Shell grep --include/--exclude＋--flag=value→已交付划出（a4bcd23，体验打磨第 3 轮）／音乐可视化器换文件旧播放／旧录制不停→已交付划出（574d513，体验打磨第 2 轮）／sitemap.xml／robots.txt 200 空 body→已交付划出（acac1c8，体验打磨第 1 轮；`<loc>` 实测 329 条非 330，postman 注册被注释致 GetCategories() 只返 327）／在线 Postman 恢复注册→书面留档不恢复（查因到头：a0799eb 全文仅「add postman 工具，不放开」，原因未记录；安全裁定：tools/postman.go:110–166 SendRequest 服务端代发任意 URL、无 SSRF 防护且 InsecureSkipVerify: true，恢复须先补防护、非一日打磨任务；方向：恢复即 Path 328→329，须用户明确表态再立项；本轮起不再每轮重复查因）／批量版与单文件版纯逻辑复制分叉→整理候选（四函数逐字节相同、尚未分叉；零用户可见变化且无 pdf／ocr 测试文件兜底，留待有测试覆盖后再抽共享模块）／社媒/证件照尺寸速查表→首席顺位留池（P3；数据鲜度维护负担；PM 已四十三度跳过）／数独游戏→P3 观察维持／G-code 预览器→已交付划出（5003edb，328 Path，215 tests；Icon layers e53b）／图片物体消除／Wordle 求解器／和弦/音阶查询器／视频压缩器／图片智能抠图／X 视频转 GIF／英文反向词典／视频转 SRT／短链逐跳跳转链追踪→P3 弱观察维持／二维码传文件／LaTeX 公式编辑器→弱观察维持。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD 4e151c9 与远端同步；`git status` 仅 BACKLOG.md 被本轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：fitPreview 在 static/js/wedding_seating_chart.js:399-410，scaler 布局宽恒为整幅 pxW、transform scale 不改变布局宽，默认 A3 pxW 1122.5、390px 下 scale 0.251 与巡检一致，@media print 块在模板 :118-122；占位统计脚本核实 templates/index.html:337／342／350、全仓仅 index.html 一处；folder_managed 核实 tools/personal_tools.go:19 与 templates/personal_files.html:80，替换名均在集内；search.js 连续 8 天 5/5 全通，PM 裁定维持周检；首页 895KB 懒加载改造超出「一日一任务」口径，留待 PM 另议；wedding 本轮选定、占位统计顺延为下轮优先候选第一位、folder_managed 顺延为第二位）；本轮仅 BACKLOG.md 顶部追加（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 ## 今日任务（2026-11-30 09:00 · PM 选定轮，接巡检候选）
 
 **选定：15 个字体外图标名全站显示字面文本，首页卡片最长 256px** — 本轮唯一任务（体验打磨第 23 轮，非新工具）。

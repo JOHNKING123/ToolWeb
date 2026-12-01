@@ -4,6 +4,7 @@
 * 2. 自动分桌（组别聚类/容量钳制/主桌预留/蛇形均衡/超额溢出/空名单）
 * 3. 拖拽调桌 moveGuest（成功/满桌拒绝/主桌容量/异常）
 * 4. 尺寸预设与基础函数
+* 5. 预览缩放 previewLayout（第 24 轮：scaler 布局盒 = 缩放后尺寸，含 5mm 出血标记）
 */
 "use strict";
 var M = require("../static/js/wedding_seating_chart.js");
@@ -170,6 +171,60 @@ eq(ds.tables, 8, "默认 8 桌");
 eq(ds.perTable, 10, "默认每桌 10 人");
 eq(ds.reserved, 2, "默认主桌预留 2 席");
 eq(ds.sizePreset, "a3", "默认 A3");
+
+/* ---------- 5. 预览缩放 previewLayout（第 24 轮：预览窗横向滚动条修复） ---------- */
+/* 390px 下 #seat-preview clientWidth 286、内容盒宽 262；1919px 下内容盒宽约 808。
+ * 旧 fitPreview：scaler 布局宽恒为整幅 pxW（A3 1122.5），只靠 transform scale 缩放，
+ * transform 不改变布局宽 → scrollWidth 1147 vs clientWidth 286，海报右缘超窗。
+ * 新 previewLayout：scaler 布局盒 = 缩放后尺寸，且 s 按「海报宽＋双侧 5mm 出血标记」
+ * 计有效宽并留 4px 余量 → 海报＋裁切标记恒在内容盒内，scrollWidth = clientWidth。 */
+function r2(x) { return Math.round(x * 100) / 100; }
+function r5(x) { return Math.round(x * 100000) / 100000; }
+eq(r2(M.PREVIEW_BLEED_PX), 18.9, "出血标记外延 5mm ≈ 18.9px");
+
+var layA3m = M.previewLayout(262, 1122.5, 1587.4);
+eq(r5(layA3m.s), 0.22236, "390px A3 缩放比 s≈0.2224（出血计入有效宽）");
+eq(r2(layA3m.scalerW), 249.6, "390px A3 scaler 布局宽 249.6（≤内容盒 262）");
+eq(r2(layA3m.scalerH), 352.97, "390px A3 scaler 布局高 352.97");
+eq(layA3m.wrapH, 377, "390px A3 预览窗高 = ceil(352.97)+24");
+ok(layA3m.scalerW < 262, "390px A3 scaler 布局盒小于内容盒（无横向滚动条）");
+ok(Math.abs((layA3m.scalerW + 2 * M.PREVIEW_BLEED_PX * layA3m.s) - 258) < 0.01,
+  "390px A3 海报＋双侧裁切标记恰占内容盒宽减 4px 余量");
+
+var layA3d = M.previewLayout(808, 1122.5, 1587.4);
+eq(r5(layA3d.s), 0.69293, "1919px A3 缩放比 s≈0.6929");
+eq(r2(layA3d.scalerW), 777.81, "1919px A3 scaler 布局宽 777.81");
+eq(layA3d.wrapH, 1124, "1919px A3 预览窗高 1124");
+
+/* 四种尺寸预设 × 两种视口：布局盒恒 ≤ 内容盒，标记恒在盒内，窗高恒与缩放高一致 */
+M.TABLE_SIZES.forEach(function (sz) {
+  [262, 808].forEach(function (cw) {
+    var lay = M.previewLayout(cw, sz.pxW, sz.pxH);
+    ok(lay.s > 0 && lay.s <= 1, sz.id + " 内容宽 " + cw + "：s 在 (0,1]");
+    ok(lay.scalerW <= cw, sz.id + " 内容宽 " + cw + "：scaler 布局宽 ≤ 内容盒宽");
+    ok(lay.scalerW + 2 * M.PREVIEW_BLEED_PX * lay.s <= cw - 4 + 0.01,
+      sz.id + " 内容宽 " + cw + "：海报＋双侧裁切标记 ≤ 内容盒宽减 4px");
+    eq(lay.wrapH, Math.ceil(lay.scalerH) + 24, sz.id + " 内容宽 " + cw + "：预览窗高与缩放后海报高一致");
+  });
+});
+var layA2m = M.previewLayout(262, 1587.4, 2245.3);
+eq(r2(layA2m.scalerW), 252, "390px A2 scaler 布局宽 252");
+var lay60m = M.previewLayout(262, 2267.7, 3401.6);
+eq(r2(lay60m.scalerW), 253.77, "390px 60×90cm scaler 布局宽 253.77");
+var lay169m = M.previewLayout(262, 1920, 1080);
+eq(r2(lay169m.scalerW), 253.02, "390px 16:9 scaler 布局宽 253.02");
+eq(lay169m.wrapH, 167, "390px 16:9 预览窗高 167");
+
+/* 宽屏不放大：内容盒远大于海报时 s 钳制为 1 */
+var layWide = M.previewLayout(3000, 1122.5, 1587.4);
+eq(layWide.s, 1, "内容盒 3000 时 s 钳制为 1（不放大）");
+eq(layWide.scalerW, 1122.5, "内容盒 3000 时 scaler 宽 = 整幅 pxW");
+eq(layWide.wrapH, 1612, "内容盒 3000 时预览窗高 = ceil(1587.4)+24");
+
+/* 边界：内容盒宽 0 时不抛错、不出负尺寸 */
+var layZero = M.previewLayout(0, 1122.5, 1587.4);
+eq(layZero.s, 0, "内容盒宽 0 时 s=0");
+eq(layZero.scalerW, 0, "内容盒宽 0 时 scaler 宽 0");
 
 console.log("通过 " + pass + " / 失败 " + fail);
 process.exit(fail === 0 ? 0 : 1);

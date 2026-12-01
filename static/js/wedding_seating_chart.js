@@ -396,16 +396,42 @@ function renderPoster() {
   fitPreview();
 }
 
+/* 预览缩放（纯函数）：contentW 为 #seat-preview 内容盒宽（clientWidth 减左右 padding）。
+*  3mm 出血裁切标记（.cm）向海报四边外延 5mm（≈18.9px），缩放时把这部分也计入
+*  有效宽（pxW + 2*BLEED），并留 4px 余量；scaler 布局盒即缩放后海报尺寸
+*  （scalerW = pxW*s ≤ 内容盒宽），transform 只做视觉缩放不改变布局宽，
+*  故预览窗 scrollWidth 恒等于 clientWidth、无横向滚动条，裁切标记也不被裁切。
+*  scale 保留在 scaler 上（不移到 #seat-poster）：@media print 已有
+*  #seat-poster-scaler{transform:none!important;width:auto!important} 的复位规则；
+*  若把 scale 移到 poster 上，打印时海报仍带内联 scale(s)（print 块无 poster 复位），
+*  实测 print 媒体下海报缩为 258×365，必须改 print 块才能修；
+*  两种放法在屏幕侧的 scrollWidth／海报右缘／裁切标记位置逐像素一致（Chromium 实测）。
+*  返回 {s, scalerW, scalerH, wrapH}（wrapH 含预览窗上下 padding 各 12px）。*/
+var PREVIEW_BLEED_PX = 5 * 96 / 25.4; /* 5mm ≈ 18.9px（96dpi） */
+function previewLayout(contentW, pxW, pxH) {
+  var avail = Math.max(0, contentW - 4);
+  var s = Math.min(1, avail / (pxW + 2 * PREVIEW_BLEED_PX));
+  var w = pxW * s, h = pxH * s;
+  return {s: s, scalerW: w, scalerH: h, wrapH: Math.ceil(h) + 24};
+}
+
 function fitPreview() {
   var size = getSize(state.sizePreset);
   var wrap = $("seat-preview");
   var scaler = $("seat-poster-scaler");
   var avail = wrap.clientWidth || 600;
-  var s = Math.min(1, (avail - 4) / size.pxW);
-  scaler.style.transform = "scale(" + s + ")";
-  scaler.style.width = size.pxW + "px";
-  scaler.style.height = size.pxH + "px";
-  wrap.style.height = Math.ceil(size.pxH * s) + 24 + "px";
+  var padX = 24; /* #seat-preview 左右 padding 各 12px（模板 :78） */
+  if (typeof getComputedStyle !== "undefined") {
+    try {
+      var cs = getComputedStyle(wrap);
+      padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    } catch (e) {}
+  }
+  var lay = previewLayout(avail - padX, size.pxW, size.pxH);
+  scaler.style.transform = "scale(" + lay.s + ")";
+  scaler.style.width = lay.scalerW + "px";
+  scaler.style.height = lay.scalerH + "px";
+  wrap.style.height = lay.wrapH + "px";
 }
 
 function updatePageSize() {
@@ -505,7 +531,8 @@ if (typeof module !== "undefined" && module.exports) {
     parseGuests: parseGuests, countByGroup: countByGroup,
     autoSeat: autoSeat, moveGuest: moveGuest,
     TABLE_SIZES: TABLE_SIZES, getSize: getSize,
-    defaultSettings: defaultSettings, LS_KEY: LS_KEY
+    defaultSettings: defaultSettings, LS_KEY: LS_KEY,
+    PREVIEW_BLEED_PX: PREVIEW_BLEED_PX, previewLayout: previewLayout
   };
 }
 })();
