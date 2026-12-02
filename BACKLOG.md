@@ -1,3 +1,79 @@
+# 开发轮（2026-12-02 · 体验打磨第 25 轮：首页占位统计脚本删除）
+
+## 修法与实测结论
+- **改动**：整块删除 `templates/index.html` 原 :335-354 统计块（「网站统计」注释、Google Analytics 块、百度统计块共 20 行），删后 :333 tools-dropdown.js 引用经原 :334 空行直接接 `</body>`；新增 `tests/homepage_no_placeholder_analytics.test.js`（24 条断言：四占位串在 index 与业务代码范围命中 0、统计调用标识与统计注释残留 0、index 无外站脚本引用、两本地引用各恰 1 处且顺序未动、引用与 `</body>` 之间仅空白、文档尾结构完整、服务端访客计数未动）。**未接入真实统计 ID**（用户未提供，不虚构，日后提供另立任务）；index 其他行（含 `{{.TodayVisitors}}`）、其他模板／static／tools／main.go／mount.go 一字未动，json_parser 的 cdnjs 与 calendar 的 jsdelivr、folder_managed 两处均未动（下轮／下下轮候选）。
+- **删除前核查**：全仓 grep 统计函数名／数据层变量名／百度队列变量名（排除 static/vendor 压缩噪声）：index.html 之外仅 `tests/homepage_overflow.test.js:39` 一处环境注释提及（非调用方）、static/vendor/opentype.min.js 内同名前缀为字体 `_hmtxTableData` 表字段（噪声，已逐处验真）；业务调用方 0，故按 PM 终选整块删除，未停手、未扩围改其他文件。
+- **静态归零**：`*.html`／`*.go`／`*.js` 范围（templates／tools／static／tests／根目录 Go 文件，排除 static/vendor）四占位串（GA 占位 ID／百度占位 ID／Google 统计域名／百度统计域名）命中均为 **0**（新测试以拼接构造占位串，测试文件自身亦不成为命中源；BACKLOG.md 历史记录不在业务代码口径内）；index.html 中 search.js／tools-dropdown.js 两引用仍在（:332-333），`</body></html>{{end}}` 结构完整。
+- **回退验证**：临时恢复改前 index.html 后新测试 16 条断言失败（pass=8 fail=16），恢复修复后 24 条全过，确认测试能区分回归。
+
+## 真浏览器实测（本地构建 127.0.0.1:18099，Playwright＋Chromium 1248）
+- **首页双视口**：390px 与 1919px 均 200，控制台报错 **2→0**（console error 与 pageerror 均空），失败请求 0，网络请求主机仅本地 127.0.0.1:18099（7 条），Google／百度两统计主机请求 **0**；渲染后正文四占位串命中 0；页 scrollWidth 390px 下 = **390**、1919px 下 = **1919**，无溢出；卡片 630、页脚与「今日访客」计数渲染正常。
+- **交互回归**：390px 搜索输入 json 后可见卡片 **57／630**、搜索值保留（与巡检基线一致）；「所有工具」下拉点击展开正常（active、**327** 个链接）；交互全程控制台 0 报错、统计主机请求 0。
+- **反向守卫**：19／20 轮回归 4 页（percentage-calc／url-codec／bmr-tdee-calc／colorblind-simulator）390px 下均 200、scrollWidth = 390、控制台 0 报错；sitemap.xml 200、`<loc>` **329**，全量 GET sitemap 329 条全部 **200**（首轮无间隔扫查 90 条 429 系服务端限流伪影，加间隔重扫全 200；postman 404 为已知留档项、不在 sitemap 内）；Path 总数 **328** 不变（全量测试内 Path 断言全过）。
+- **全量**：`tests/*.test.js` **225** 个文件全绿（224 基线＋本轮新增 1）；`go build`／`go vet` 通过；本地服务首页 200、正文四占位串 0。
+- **实测脚本**：workflow workdir（probe-dev25.js／probe-dev25.json／dev25-precheck.txt）；本地构建服务已停（数字 PID kill 9054，端口 18099 已释放）、临时二进制已删，无残留进程。
+
+---
+
+# 体验巡检（2026-12-02 09:00 · 巡检轮）
+
+## 已知缺陷清单复核（BACKLOG 顶部＋近期轮次）
+- 24 轮 wedding-seating-chart 预览窗横向滚动条（3d6d324）**已上线且复测通过**：线上 wedding 页 200（331,284B）、线上 static/js/wedding_seating_chart.js 含 previewLayout 3 处；本地构建 HEAD 3d6d324 真浏览器 390px 下页 scrollWidth = 390、控制台 0 报错；19／20 轮回归 4 页（percentage-calc／url-codec／bmr-tdee-calc／colorblind-simulator）390px 下 scrollWidth 均 = 390，无回归。
+- 历史缺陷（音乐可视化器旧播放、sitemap 空 body、色盲 undefined、GPA 文案、percentage_calc 首屏红错、Shell --include、GB/T 7714 双句点等）均已在 1–24 轮交付划出，本轮全量扫查未复现（见下）。
+- search.js 抽查：线上 200（2,715B），周检口径内顺手抽查，不重置 cadence。
+
+## 今日 Top3 候选（全部真浏览器／线上实测验真，不提议新工具）
+1. **首页两个占位统计脚本每访白发外站请求、控制台 2 条报错**（12-01 轮 PM 指定下轮优先候选第一位，本轮复测仍存）：templates/index.html:337／342／350 的 Google Analytics 与百度统计仍用占位 ID（`GA_MEASUREMENT_ID`、`YOUR_BAIDU_ANALYTICS_ID`），从未配置真实 ID；全仓仅 index.html 一处；线上 index 正文同含占位（GA 2 处、百度 1 处，index 200、895,207B）；本轮真浏览器首页 390px 与 1919px 下控制台均 2 条报错，失败请求逐条定位为 `googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID` 与 `hm.baidu.com/hm.js?YOUR_BAIDU_ANALYTICS_ID`。影响面：首页每次加载（全站最高频页）多 2 个无意义外站请求＋控制台报错；难度小（删占位代码块、或由用户提供真实统计 ID 后接入，终选由 PM 定；只动 index.html 一处）。
+2. **json-parser 依赖 cdnjs 的 JSONEditor 且无兜底，CDN 不可达时全页按钮失效**（本轮新发现，确定性复现）：templates/json_parser.html:50／:400 从 cdnjs 加载 jsoneditor 9.10.2 的 CSS／JS，:477 在 DOMContentLoaded 内无守卫 `new JSONEditor(...)`，且 5 个按钮监听绑定（:480-484）在其后；本轮以 Playwright 路由阻断 cdnjs 确定性复现：抛 `ReferenceError: JSONEditor is not defined` 后处理中断，格式化／示例按钮点击无任何响应（输入框内容不变、结果区为空、树视图容器 0 子元素）；全量 327 页扫查中本页为唯一 pageerror 页；线上 json-parser 正文同含 cdnjs 引用 2 处与 `new JSONEditor` 1 处。影响面：该工具全部访客在 cdnjs 不可达／缓慢时（大陆网络常见）核心功能全灭，且报错无任何用户可见提示；难度中（按 21 轮 Material Icons 与 static/vendor 既有先例自托管 jsoneditor 的 JS／CSS 及其图标资源，并给初始化加守卫使按钮绑定不被编辑器失败连带中断；只动该页模板＋vendor 资产＋测试）。
+3. **最后一处字体外图标名 folder_managed，个人文件页 H1 显示字面文本**（12-01 轮顺延为下轮优先候选第二位，本轮复测仍存）：tools/personal_tools.go:19（Icon 注册）与 templates/personal_files.html:80（H1 `<i class="material-icons">folder_managed</i>`）两处仍在，替换名 folder／folder_open／folder_shared 均在字体集内（23 轮已核）；该页为登录后 /tools/personal/files（未登录 302），属静态验真＋代码定位；tests/material_icons_self_hosted.test.js:267 仍锚定 `KNOWN_MISSING = ["folder_managed"]`。影响面：仅登录后个人文件页（单页、登录态访客），但为 21–23 轮图标族收尾的唯一残留；难度小（改 1 个 Icon 值＋模板 H1 同改＋更新测试锚点，终选替换名由 PM 定）。
+
+## 本轮走查（curl --resolve 直连 VPS Caddy＋本地构建 HEAD 3d6d324 真浏览器 Playwright＋Chromium 1248）
+- 线上：index 200（895,207B）；sitemap.xml 200、`<loc>` 329；wedding-seating-chart 200；json-parser 200（335,571B）；calendar 200（316,789B）；search.js 200。
+- 全量扫查 327 页（390px）：页 scrollWidth 全部 = 390，横向溢出 0 页；pageerror 仅 json-parser 1 页（候选 2）；HTTP ≥400 为 0；正文 undefined 命中 0 页；失败请求主机仅 cdnjs（2，json-parser）／jsdelivr（2，calendar 的 Bootstrap CSS／JS）／timor.tech（1，calendar 节假日 API，该调用有 try/catch 兜底返空）。
+- 首页交互（390px）：搜索输入 json 后可见卡片 57／630、搜索值保留正常；「所有工具」下拉点击展开正常（327 个链接）；页脚与分类区无异常；控制台除候选 1 的 2 条外无报错。首页约 895KB、导航下拉直出 327 个链接仍为性能类留待 PM 另议（难度大、超出「一日一任务」口径），本轮不立项。
+- 交互抽查：base64 输入实时编码正常（hello toolweb → aGVsbG8gdG9vbHdlYg==）；url-codec 点编码按钮输出正常（a b&c=中文 → a+b%26c%3D%E4%B8%AD%E6%96%87）；negative-film-restorer 下载锚点初始态 pointer-events:none 禁用、点击无跳转，非缺陷；screen-recorder 下载锚点初始隐藏，非缺陷。
+- calendar 阻断 jsdelivr 复测：42 天格子照常渲染、页 scrollWidth = 390，按钮仍有本地样式，唯 .card 背景／边框为 Bootstrap 样式丢失（视觉降级轻微）；可与候选 2 同族（外部 CDN 自托管）由 PM 决定是否并入同一任务。
+- 附记（未入 Top3，留 PM 排期参考）：① 全站每页控制台刷屏：static/js/tools-dropdown.js 有 4 处 console.log（每页加载打 2 条、点下拉再打），calendar.js 2 处、text-diff 同步滚动 2 处亦同类，属生产日志清理，难度小、用户不可见；② my-test-app 与 app_detail 两页页脚「意见反馈／联系我们」仍为 href="#" 死链（templates/my_test_app.html:393-394、templates/app_detail.html:557-558，与 14 轮首页修复同族），但 my-test-app 未入 sitemap、首页无入口链接，影响面近零；③ ebook 精选区两张卡片下载按钮 href="#" 死按钮（templates/ebook_index.html:299／315，/ebook 为登录墙内且不在 /tool-web 工具面内），影响面限登录态。
+
+## 本轮状态
+本地分支 muse/dev-20260929，HEAD 3d6d324，与远端同步（git fetch 带 GIT_SSH_COMMAND 密钥＋StrictHostKeyChecking=no 成功）；`git status` 仅 BACKLOG.md 被本轮修改（未提交不推送，随开发轮次提交，沿用研究轮惯例）；Path 总数 328、sitemap `<loc>` 329 不变；本轮测量脚本与结果在 workflow workdir（probe01–probe04 及对应 json/out），本地构建服务已停、临时二进制已删，无残留进程。
+
+## 今日任务（2026-12-02 09:00 · PM 选定轮，接巡检候选）
+
+**选定：首页两个占位统计脚本每访白发外站请求、控制台 2 条报错** — 本轮唯一任务（体验打磨第 25 轮，非新工具）。
+
+**顺位**：巡检 Top3 中 PM 行使定序权，选定本项。方向（2026-11-07 用户决定：停新工具、只做页面编排与体验完善）下本项合规：删的是首页从未生效的占位统计代码，不新增工具、不改 Path 总数、不动任何工具功能。硬依据如下：
+1. **顺位递进链轮到本项，无推迟理由**：12-01 轮 PM 已指定本项为下轮优先候选第一位（11-30 轮为第二位、12-01 递进为第一位）；本轮 12-02 巡检复测仍存（线上 index 正文 GA 2 处、百度 1 处占位，390px 与 1919px 控制台均 2 条报错），链上已无更高顺位项。
+2. **影响面为全站最高频页、每访必中**：首页每次加载多发 2 个无意义外站请求（`googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID`、`hm.baidu.com/hm.js?YOUR_BAIDU_ANALYTICS_ID`）＋控制台 2 条报错；占位 ID 从未配置真实值，请求不产生任何统计收益，却把每位访客的请求送往 Google／百度两家第三方。删之同时收掉性能浪费、第三方请求与控制台噪音——首页控制台归零后，后续巡检的新报错才不再被这 2 条常驻噪音掩盖。
+3. **PM 代码级验真（巡检定位全部复核无误）**：① templates/index.html:335-354 为完整统计块——:335「网站统计」注释、:336-343 Google Analytics 块（:337 gtag 脚本、:342 `gtag('config', 'GA_MEASUREMENT_ID')`）、:345-354 百度统计块（:350 `hm.src = "https://hm.baidu.com/hm.js?YOUR_BAIDU_ANALYTICS_ID"`）；② 全仓（*.html／*.go／*.js）占位 ID 与两统计域名命中仅 index.html 这 3 处，其他页面无同类占位、无第二处需同步改；③ 统计块紧随本地脚本 search.js／tools-dropdown.js（:332-333）之后、`</body>`（:355）之前，整块删除不牵动任何结构与本地脚本引用。
+4. **一日可高质量完成、风险最低**：只动 index.html 一处删代码＋补一条回归测试锚点；无新依赖、无资产下载、无逻辑重构，验收可由 grep 归零＋真浏览器控制台归零双重确定性判定。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **整块删除** templates/index.html:335-354（「网站统计」注释、Google Analytics 块、百度统计块一并删），不留含占位 ID 或统计域名的注释残留；:332-333 本地脚本引用与 `</body></html>{{end}}` 结构一字不动。
+- **不接入真实统计**：用户从未提供真实 GA／百度统计 ID，PM 不虚构、不猜测任何 ID；日后用户提供真实 ID 时另立任务接入（届时再定配置方式），本轮只删占位。
+- 删除前开发轮再 grep 一次 `gtag`／`dataLayer`／`_hmt`（排除 static/vendor 压缩库噪声）确认 index.html 外无业务调用方；若发现调用方，先停手回报 PM，不顺手改其他文件。
+
+**未选说明**：json-parser 依赖 cdnjs 的 JSONEditor 且无兜底，CDN 不可达时全页按钮失效（**本轮不选，指定为下轮优先候选第一位**：PM 代码级验真：templates/json_parser.html:50 CSS、:400 JS 引 cdnjs jsoneditor 9.10.2，:477 无守卫 `new JSONEditor` 且 5 个按钮绑定在其后，巡检阻断 cdnjs 确定性复现全页失效属实；本项严重度高、为 Top3 中唯一「核心功能全灭」项，但修法须自托管 jsoneditor JS／CSS 及其图标资产＋初始化守卫改造＋测试，属中等工作量，值得独占一整轮高质量完成；本轮先按链收掉已承诺的首页占位项，下轮本项递进为第一位、独占一轮，calendar 的 jsdelivr Bootstrap 自托管是否并入该轮由下轮 PM 定）／最后一处字体外图标名 folder_managed，个人文件页 H1 显示字面文本（**本轮不选，顺延为下轮优先候选第二位**：PM 代码级验真：tools/personal_tools.go:19 与 templates/personal_files.html:80 两处属实，tests/material_icons_self_hosted.test.js:267 仍锚定 KNOWN_MISSING；但影响面仅登录后单页、为 Top3 最窄，且严重度低于 json-parser 的功能全灭，故排在 json 之后）／全站 console.log 刷屏、my-test-app 与 app_detail 页脚死链、ebook 死按钮（**本轮不选，维持巡检附记留待 PM 另议**：或用户不可见、或影响面近零／限登录墙内，不占一日一任务名额）／首页约 895KB、导航下拉直出 327 个链接（**本轮不选，留待 PM 另议**：懒加载改造难度大、超出「一日一任务」打磨口径）。以上本轮不并行——一日一任务铁律。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：
+  - 只删 templates/index.html:335-354 统计块（335「网站统计」注释至 354 百度统计 `</script>`），删后 :333 tools-dropdown.js 引用直接接 `</body>`；不改 index.html 其他任何行（页脚统计数 `{{.TodayVisitors}}` 等服务端计数与前端统计脚本无关，一字不动）。
+  - 不动：其他全部模板、static/、tools/、main.go／mount.go、后端逻辑；不改 Path 总数（328），不改 sitemap 条数（329），不新增依赖、不新增工具；不动 json_parser.html 的 cdnjs 引用与 calendar 的 jsdelivr 引用（下轮任务）；不动 folder_managed 两处（下下轮候选）；不接入任何真实统计 ID、不留占位注释。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态归零：全仓 grep `GA_MEASUREMENT_ID`／`YOUR_BAIDU_ANALYTICS_ID`／`googletagmanager.com`／`hm.baidu.com` 四串命中均为 **0**；index.html 中 search.js／tools-dropdown.js 两处本地引用仍在、`</body></html>{{end}}` 结构完整。
+  - 本地构建＋真浏览器（复用巡检轮 Playwright＋Chromium 1248）：首页 390px 与 1919px 控制台报错 **2→0**；网络请求中 googletagmanager／hm.baidu 两主机请求 **0**；页 scrollWidth = 390（390px）且 1919px 无溢出；交互回归与巡检基线一致：搜索输入 json 后可见卡片过滤正常、搜索值保留，「所有工具」下拉点击展开正常（327 个链接），页脚与分类区渲染无异常。
+  - 反向守卫：19／20 轮回归 4 页（percentage-calc／url-codec／bmr-tdee-calc／colorblind-simulator）390px 不回归；全量 `GET /tools/<slug>` 200（除 postman 404 已知留档项）；sitemap.xml（`<loc>` 329）不回归；Path 总数 328 不变；其余文件零改动（git status 仅 BACKLOG.md／templates/index.html／测试文件）。
+- **改动文件**：templates/index.html（删 :335-354）／tests/ 新增或扩展首页测试锚点（新增 tests/homepage_no_placeholder_analytics.test.js 或扩展既有 homepage_*.test.js，二选一：断言四占位串命中 0 且两处本地脚本引用保留）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（224 个文件基线，按实测更新总数）③ go build／go vet 通过 ④ 本地实测 /tool-web/ 首页 200、正文无占位串、390px／1919px 控制台 0 报错且无两统计主机请求 ⑤ 浏览器手工验证：首页搜索／下拉／页脚外观与改前一致、控制台无新增报错（测试轮在真浏览器核查，开发轮记录本地实测）；部署后线上 index 同标准复核。
+- **品类归位**：非新工具，无类目注册；Path 总数 328、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：首页两个占位统计脚本每访白发外站请求、控制台 2 条报错→本轮交付（巡检 Top1；12-01 轮 PM 指定下轮优先候选第一位，本轮复测仍存；PM 代码级验真：templates/index.html:335-354 整块、全仓仅此一处 3 命中；终选为整块删除占位代码、不接入真实 ID，用户提供真实 ID 时另立任务）／json-parser 依赖 cdnjs 的 JSONEditor 且无兜底，CDN 不可达时全页按钮失效→下轮优先候选第一位（本轮新发现，巡检 Top2；templates/json_parser.html:50／:400 cdnjs 9.10.2、:477 无守卫 new JSONEditor、5 按钮绑定在其后，阻断 cdnjs 确定性复现全页失效；修法为按 21 轮与 static/vendor 先例自托管 jsoneditor 资产＋初始化守卫，独占一轮；calendar 的 jsdelivr Bootstrap 是否并入由下轮 PM 定）／最后一处字体外图标名 folder_managed，个人文件页 H1 显示字面文本→下轮优先候选第二位（12-01 轮为第二位，本轮因 json 项严重度更高而顺位其后；tools/personal_tools.go:19 与 templates/personal_files.html:80，替换名 folder／folder_open／folder_shared 均在集内，tests/material_icons_self_hosted.test.js:267 锚定 KNOWN_MISSING）／wedding-seating-chart 移动端预览窗内横向滚动条→已交付划出（3d6d324，体验打磨第 24 轮）／15 个字体外图标名全站字面文本→已交付划出（4e151c9，第 23 轮）／84 个工具页导航栏图标字面文本→已交付划出（2d02901，第 22 轮）／Material Icons 改为本地自托管→已交付划出（51a1cdd，第 21 轮）；第 1–20 轮已交付项、search.js 周检、首页 895KB 懒加载留议、Postman 留档及 P3 留池项沿 12-01 链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD 3d6d324 与远端同步；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：templates/index.html:335-354 统计块整块定位、:337／:342 GA 占位与 :350 百度占位、全仓 *.html／*.go／*.js 仅此 3 命中、:332-333 本地脚本与 :355 `</body>` 结构确认；json_parser.html:50／:400／:477 与 5 按钮绑定顺序核实；folder_managed 核实 tools/personal_tools.go:19、templates/personal_files.html:80、tests:267 KNOWN_MISSING；本轮选定占位统计项并终选整块删除、不虚构真实 ID，json 项指定为下轮优先候选第一位、folder_managed 为第二位）；本轮仅 BACKLOG.md 顶部追加（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 开发轮（2026-12-01 · 体验打磨第 24 轮：wedding-seating-chart 预览窗横向滚动条修复）
 
 ## 修法与实测结论
