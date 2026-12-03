@@ -1,3 +1,98 @@
+/* Bootstrap 5.1.3 等价本地规则（体验打磨第 27 轮：原 jsdelivr 外链已删）。
+   以下仅补该页实际用到的 Bootstrap 类与 reboot 差异，数值经
+   Bootstrap fulfilled 对照臂逐项比对计算样式后定稿；本块置于文件
+   顶部，沿用原「Bootstrap 先、本地规则后」的层叠次序。 */
+h1, h3, h4 {
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+button, input, select, textarea {
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+/* 以下三组为 Bootstrap 组件类与本地同名类的碰撞补齐（导航与徽标
+   在改前由 Bootstrap 默默供值，双臂对照实测）： */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+}
+
+.container {
+    width: 100%;
+}
+
+.navbar-brand {
+    padding-top: 0.3125rem;
+    padding-bottom: 0.3125rem;
+    margin-right: 1rem;
+    white-space: nowrap;
+}
+
+.badge {
+    display: inline-block;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: #fff;
+    border-radius: 0.25rem;
+}
+
+.card-body {
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.btn {
+    border: 1px solid transparent;
+    line-height: 1.5;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+}
+
+.btn-primary {
+    border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    border-color: #0a58ca;
+}
+
+.btn-outline-primary {
+    color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-outline-primary:hover {
+    color: #fff;
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.mt-4 {
+    margin-top: 1.5rem !important;
+}
+
+.mb-0 {
+    margin-bottom: 0 !important;
+}
+
 .tool-content .card {
     border: none;
     box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);

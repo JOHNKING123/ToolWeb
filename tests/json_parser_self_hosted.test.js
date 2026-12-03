@@ -194,11 +194,11 @@ var i4 = TPL.indexOf('<option value="4">');
 var iTab = TPL.indexOf('<option value="tab">');
 ok(i2 !== -1 && i4 !== -1 && iTab !== -1 && i2 < i4 && i4 < iTab, "缩进下拉默认 2空格（首项）未动");
 
-/* ---------- 8. 反向守卫：其余外链未顺手改、全仓口径 ---------- */
+/* ---------- 8. 反向守卫：其余外链已收尾、全仓口径（第 27 轮翻转） ---------- */
 var calendar = fs.readFileSync(path.join(ROOT, "templates", "calendar.html"), "utf-8");
 var markdown = fs.readFileSync(path.join(ROOT, "templates", "markdown.html"), "utf-8");
-eq(countIn(calendar, JSDELIVR), 2, "calendar jsdelivr×2 未动（下轮任务）");
-eq(countIn(markdown, CDNJS), 1, "markdown cdnjs×1 未动（下轮任务）");
+eq(countIn(calendar, JSDELIVR), 0, "calendar jsdelivr 归零（第 27 轮）");
+eq(countIn(markdown, CDNJS), 0, "markdown cdnjs 归零（第 27 轮）");
 var extByFile = {};
 fs.readdirSync(path.join(ROOT, "templates")).forEach(function (f) {
   if (!/\.html$/.test(f)) return;
@@ -209,9 +209,7 @@ fs.readdirSync(path.join(ROOT, "templates")).forEach(function (f) {
   }).length;
   if (scripts + styles > 0) { extByFile[f] = scripts + styles; }
 });
-eq(Object.keys(extByFile).length, 2, "全仓模板外部 CSS／JS 仅剩 2 页", JSON.stringify(extByFile));
-eq(extByFile["calendar.html"], 2, "外部引用仅 calendar×2");
-eq(extByFile["markdown.html"], 1, "外部引用仅 markdown×1");
+eq(Object.keys(extByFile).length, 0, "全仓模板外部 CSS／JS 引用 0 页（第 27 轮）", JSON.stringify(extByFile));
 eq(countIn(CATEGORIES, '"/tools/'), 328, "Path 总数 328 不变");
 
 console.log("json_parser_self_hosted: " + pass + " 通过，" + fail + " 失败");
