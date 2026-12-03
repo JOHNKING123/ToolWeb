@@ -1,3 +1,15 @@
+# 安全候选（2026-12-03 晚 · Go 工具链升级，试构建已验真，建议第 28 轮优先）
+
+**问题**：线上部署二进制（go1.25.14，12-03 第 27 轮构建）经 govulncheck -mode=binary 实测有 **14 个可达标准库漏洞**（net/http、crypto/x509、crypto/tls、mime/multipart、html/template、golang.org/x/net）：GO-2026-6859（修于 1.26.11）、GO-2026-6809（修于 1.26.10）、GO-2026-6617/6613/6612/6611/6610/6609/6608/6607/6605/6603/6600/6599（修于 1.26.9，其中 6617/6612/6611/6610/6603 另需 x/net v0.60.0）。公网站点可达面真实存在，严重度高于 manifest 图标（仅首页 PWA 安装失效）。
+
+**试构建已验真（2026-12-03 晚，副本执行，未动工作树与线上二进制）**：GOTOOLCHAIN=go1.26.11 下载可用；go get golang.org/x/net@v0.60.0（连带 x/crypto v0.57.0、x/sys v0.48.0、x/text v0.42.0），go.mod 变为 go 1.26.0 + toolchain go1.26.11；go mod vendor 同步后 build/vet/go test 全过，tests/*.test.js 227/227 全绿；新二进制 govulncheck 可达漏洞 **0**；本地冒烟 /、json-parser、calendar 均 200。证据与新 go.mod/go.sum 留存在 ~/workspace/goals/toolweb-2/hidden_files/go126-trial-2026-12-03/（TRIAL-SUMMARY.md）。
+
+**正式轮次规格**：① muse/dev-20260929 上执行 go get golang.org/x/net@v0.60.0 + go mod edit -toolchain=go1.26.11 + go mod vendor（GOTOOLCHAIN=go1.26.11）；② build/vet/go test 全过、JS 测试 227 基线全绿、govulncheck 可达 0；③ 真浏览器抽查首页/json-parser/calendar（390px+1919px，控制台 0）；④ deploy.sh 部署 /tool-web 并线上复核；⑤ Path 328、sitemap 329 不变，不新增工具。
+
+**排期建议**：第 28 轮先做本项；manifest 图标顺延为其后第一候选，favicon（第二位）、folder_managed（第三位）顺位不变。最终由 PM/用户定序。
+
+---
+
 # 体验巡检（2026-12-03 · 26 轮交付后复巡轮）
 
 ## 已知缺陷清单复核（BACKLOG 顶部＋近期轮次）
