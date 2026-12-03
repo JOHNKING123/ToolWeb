@@ -700,7 +700,7 @@ func main() {
 				return
 			}
 
-			result, err := tools.ParseJSON(req.JSON)
+			result, err := tools.ParseJSON(req.JSON, req.SortKeys, req.Indent)
 			if err != nil {
 				c.JSON(http.StatusBadRequest, gin.H{
 					"success": false,
@@ -737,7 +737,7 @@ func main() {
 				return
 			}
 
-			result, err := tools.CompressJSON(req.JSON)
+			result, err := tools.CompressJSON(req.JSON, req.SortKeys)
 			if err != nil {
 				c.JSON(http.StatusBadRequest, gin.H{
 					"success": false,

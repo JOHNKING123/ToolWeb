@@ -11,7 +11,8 @@
  * .btn-secondary，static/css/style.css:28 定义 .container、:265–281 定义
  * .btn／.btn-primary；全页 0 处 data-bs-*、无任何 Bootstrap JS 组件。
  * 优于换 CDN（不引入新外部依赖）与 vendor 落盘（不增静态资产体积）。
- * JSONEditor 走 cdnjs CDN，与 Bootstrap 无关，本轮一字未动。
+ * JSONEditor 与 Bootstrap 无关；第 26 轮起 JSONEditor 改为本地自托管
+ * （static/vendor/jsoneditor/），本测试第 3 节锚点已同步更新为本地引用。
  *
  * 运行：node tests/json_parser_bootstrap_refs.test.js
  * 两种模式（自动选择，启动时打印）：
@@ -33,7 +34,7 @@
  * 在 390px 下未折叠，.json-panel 宽 554px 撑出文档；只记录、不扩大范围，
  * 留待下轮 6 页溢出任务）；6 按钮均存在、可点、可见；sitemap
  * <loc> 329、Path 328；go build／go vet 通过。
- * 环境说明：VM 代理下 Google Fonts／cdnjs 等外站请求可能失败
+ * 环境说明：VM 代理下外站请求可能失败（JSONEditor 第 26 轮起已本地自托管）
  * （ERR_TUNNEL_CONNECTION_FAILED，改前即有），故真实页面断言只看
  * bootstrap 相关失败请求为 0，其余外站失败请求仅记录、不计入失败；
  * 390px 断言以 docScrollWidth 为准。
@@ -96,16 +97,17 @@ ok(/\.btn-primary\s*\{/.test(CSS), "static/css/style.css 仍定义 .btn-primary"
 ok(TPL.indexOf('class="container"') !== -1, "模板仍使用 class=\"container\"（.container 布局锚点）");
 eq(count(TPL, "data-bs-"), 0, "模板 data-bs-* 出现 0 次（无 Bootstrap JS 组件依赖）");
 
-/* ---------- 3. 6 个按钮与 JSONEditor 引用未动（防误删） ---------- */
+/* ---------- 3. 6 个按钮与 JSONEditor 本地引用（防误删；第 26 轮自托管） ---------- */
 BUTTONS.forEach(function (b) {
   var tag = (TPL.match(new RegExp('<button[^>]*id="' + b[0] + '"[^>]*>')) || [null])[0];
   ok(tag !== null && /class="btn btn-(primary|secondary)"/.test(tag), "按钮存在且带 btn 样式：" + b[0] + "（" + b[2] + "）");
   ok(TPL.indexOf(b[1]) !== -1, "按钮文案仍在：" + b[1] + "（" + b[2] + "）");
 });
 eq(count(TPL, "<button"), 6, "模板 <button> 共 6 个（不多不少）");
-ok(TPL.indexOf("cdnjs.cloudflare.com/ajax/libs/jsoneditor/9.10.2/jsoneditor.min.css") !== -1, "JSONEditor CSS（cdnjs CDN）引用未动");
-ok(TPL.indexOf("cdnjs.cloudflare.com/ajax/libs/jsoneditor/9.10.2/jsoneditor.min.js") !== -1, "JSONEditor JS（cdnjs CDN）引用未动");
-ok(TPL.indexOf("new JSONEditor") !== -1, "JSONEditor 初始化代码未动");
+eq(count(TPL, "cdnjs"), 0, "模板正文 cdnjs 出现 0 次（第 26 轮自托管后归零）");
+ok(TPL.indexOf("/tools/static/vendor/jsoneditor/jsoneditor.min.css?v=1") !== -1, "JSONEditor CSS 本地 vendor 引用在");
+ok(TPL.indexOf("/tools/static/vendor/jsoneditor/jsoneditor.min.js?v=1") !== -1, "JSONEditor JS 本地 vendor 引用在");
+ok(TPL.indexOf("new JSONEditor") !== -1, "JSONEditor 初始化代码在");
 
 /* ---------- 4. 其余样式引用未动 ---------- */
 ok(TPL.indexOf("/tools/static/css/style.css") !== -1, "style.css 引用未动");
