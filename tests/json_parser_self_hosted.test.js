@@ -9,7 +9,9 @@
  * 初始化加 typeof 守卫与 try/catch、失败时可见降级提示且纯文本路径
  * 不依赖编辑器；后端 ParseJSON／CompressJSON 真生效（保序、稳定
  * 排序、数字 lexeme 保精度、无 HTML 转义）；文本视图与复制按当前
- * 控件与当前结果形态归真。
+ * 控件与当前结果形态归真。评审回修（第 2 轮）：降级时 toggleView
+ * 开头加 editorAvailable 守卫停留文本视图，showTreeView 同步回落，
+ * 修复降级点一次切换视图后结果面板空白。
  *
  * 运行：node tests/json_parser_self_hosted.test.js
  * 零依赖：只做源码静态断言。API 与真浏览器数值锚点由开发轮本地实测
@@ -132,6 +134,19 @@ ok(TPL.indexOf("async function renderCurrentFormatted()") !== -1, "按当前控�
 ok(TPL.indexOf("requestRender(source, 'formatted')") !== -1, "文本视图渲染走格式化路径");
 var togSlice = TPL.slice(TPL.indexOf("async function toggleView()"), TPL.indexOf("async function formatJSON()"));
 ok(togSlice.indexOf("renderCurrentFormatted()") !== -1, "toggleView 经格式化渲染切换（非压缩版）");
+/* 评审回修（第 2 轮）：降级时点一次切换视图不得进入空白态——
+ * toggleView 开头须有 editorAvailable 守卫且位于 showTreeView() 之前，
+ * 守卫内停留文本视图；showTreeView 自身亦回落文本视图作兜底。 */
+var togGuardIdx = togSlice.indexOf("if (!editorAvailable)");
+ok(togGuardIdx !== -1 && togGuardIdx < togSlice.indexOf("showTreeView()"),
+  "toggleView 降级守卫存在且位于 showTreeView() 调用之前");
+ok(togGuardIdx !== -1 && togSlice.indexOf("showTextView(); return;", togGuardIdx) !== -1 &&
+   togSlice.indexOf("showTextView(); return;", togGuardIdx) < togSlice.indexOf("showTreeView()"),
+  "toggleView 降级守卫停留文本视图并返回（不进空白态）");
+var treeFnSlice = TPL.slice(TPL.indexOf("function showTreeView()"), TPL.indexOf("// 按当前控件"));
+ok(treeFnSlice.indexOf("if (!editorAvailable) { showTextView(); return; }") !== -1 &&
+   treeFnSlice.indexOf("if (!editorAvailable)") < treeFnSlice.indexOf("isTreeView = true"),
+  "showTreeView 编辑器不可用时回落文本视图（兜底）");
 ok(TPL.indexOf("async function copyResult()") !== -1, "复制收敛为 copyResult()");
 var copySlice = TPL.slice(TPL.indexOf("async function copyResult()"), TPL.indexOf("// 快捷键支持"));
 ok(TPL.indexOf("async function renderCurrentKind()") !== -1, "按当前形态重渲染助手存在");

@@ -558,6 +558,8 @@
         }
 
         function showTreeView() {
+            // 编辑器不可用时回落文本视图，防止编辑器与结果框同时隐藏
+            if (!editorAvailable) { showTextView(); return; }
             isTreeView = true;
             document.getElementById('editor').style.display = editorAvailable ? 'block' : 'none';
             document.getElementById('jsonResult').style.display = 'none';
@@ -654,6 +656,8 @@
         });
 
         async function toggleView() {
+            // 降级时无树视图可切：停留在文本视图，避免结果面板空白
+            if (!editorAvailable) { showTextView(); return; }
             if (isTreeView) {
                 // 切到文本视图：显示按当前控件渲染的格式化文本，永不显示压缩版
                 if (currentKind === 'error' && !editorDirty) {

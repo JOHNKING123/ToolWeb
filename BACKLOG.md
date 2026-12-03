@@ -76,6 +76,13 @@
 - **全量**：`tests/*.test.js` **226** 个文件全绿（225 基线＋本轮新增 1）；`go test ./...` 通过；`go build`／`go vet` 通过；`git status` 仅 BACKLOG.md／templates/json_parser.html／tools/json_parser.go／main.go／static/vendor/jsoneditor/／测试文件（json_parser_test.go＋两 JS 测试）。
 - **实测脚本**：workflow workdir（probe-dev26.js／probe-dev26.json／api-dev26.py／api-dev26.txt）；本地构建服务已停、临时二进制已删，无残留进程。
 
+## 评审回修（第 2 轮 · 降级切换视图空白）
+- **缺陷**（评审唯一须修项）：降级模式下点一次「切换视图」，`showTreeView()` 把 `#editor` 与 `#jsonResult` 同时隐藏，结果面板只剩降级提示、文本结果消失（再点一次或重新格式化才恢复）；首版探针「切换往返」点了两次，掩盖了中间空白态。
+- **修法**：`templates/json_parser.html` 的 `toggleView()` 开头加守卫 `if (!editorAvailable) { showTextView(); return; }`，降级时切换停留在文本视图；`showTreeView()` 同步加回落兜底（`!editorAvailable` 时转 `showTextView()`），防任何调用路径再现双隐藏。后端与 vendor 资产未动。
+- **测试锚点**：`tests/json_parser_self_hosted.test.js` 在 toggleView 切片断言区新增 3 条（守卫存在且位于 `showTreeView()` 调用之前、守卫内停留文本视图并返回、showTreeView 回落兜底），断言总数 107→**110**；回退验证：临时恢复回修前模板后恰此 3 条失败（107 通过／3 失败），恢复后 110 全过。
+- **真浏览器复测**（本地构建 127.0.0.1:18099，Playwright＋Chromium 1248，probe-dev26-r2.js，**40 项全过**）：阻断本地 jsoneditor.min.js 后格式化出排序＋2 空格文本→**只点一次**切换视图→文本结果仍可见且内容不变、降级提示仍可见、`isTreeView=false`、pageerror 0；再点切换、压缩后点切换、示例格式化后点切换均仍可见，复制得当前文本，6 按钮全可用，scrollWidth = 390。正常模式 390px 切换往返不变（树→文本显排序后 2 空格文本、文本→树恢复渲染、树视图复制得格式化文本、压缩后树视图复制得压缩文本、压缩后切文本视图显格式化文本），控制台报错／pageerror／失败请求均 0；1919px 同标准、scrollWidth = 1919。回退对照：回修前模板同探针 4 项失败（均为降级单次切换相关），确认探针能区分该缺陷。
+- **全量**：`tests/*.test.js` **226** 个文件全绿；`go build`／`go vet`／`go test ./...` 通过；API 抽查 sortKeys=true＋indent=2 返回排序＋2 空格无误；sitemap `<loc>` **329**、Path **328** 不变；`git status` 仅 BACKLOG.md／templates/json_parser.html／tests/json_parser_self_hosted.test.js 三文件。
+
 ---
 
 # 开发轮（2026-12-02 · 体验打磨第 25 轮：首页占位统计脚本删除）
