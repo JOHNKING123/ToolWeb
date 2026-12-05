@@ -306,6 +306,18 @@ func main() {
 	// 静态文件服务 - 修改为 /tools/static/
 	router.Static("/tools/static", "./static")
 
+	// favicon 兜底路由：无 rel="icon" 时浏览器默认请求 /favicon.ico，
+	// 挂载形态下 /tool-web/favicon.ico 经 mount 改写为 /tools/favicon.ico；
+	// 两路径均直出 static/favicon.ico，避免 404 与控制台报错。
+	handleFavicon := func(c *gin.Context) {
+		c.Header("Content-Type", "image/x-icon")
+		c.File("./static/favicon.ico")
+	}
+	router.GET("/tools/favicon.ico", handleFavicon)
+	router.HEAD("/tools/favicon.ico", headNoBody(handleFavicon))
+	router.GET("/favicon.ico", handleFavicon)
+	router.HEAD("/favicon.ico", headNoBody(handleFavicon))
+
 	// 模拟展示文件服务
 	router.Static("/tools/mock", "./mock_file")
 

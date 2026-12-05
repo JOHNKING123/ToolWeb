@@ -19,7 +19,7 @@
 *
 * 注意：路由按 Path 段 '-'→'_' 推导模板名，/tools/3d-model-viewer 对应模板名
 * 必须是 3d_model_viewer；模板文件按规格命名为 model_3d_viewer.html，内层
-* define 用路由推导名（站内先例：base642img.html 定义 base64toimg）。
+* define 用路由推导名（站内先例：modbus_frame_tool.html 定义 modbus_frame）。
 */
 "use strict";
 var fs = require("fs");

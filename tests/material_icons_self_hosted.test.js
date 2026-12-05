@@ -26,7 +26,7 @@
  *     另补 gcode_viewer.html：PM 按 <i> 计数时漏计，该页用 <span
  *     class="material-icons">lock</span>（自有可见图标），同样无引用，
  *     同规则补 1 行。改动模板共 202 个（≤ PM 上限 203）。
- *  5) 14 个有引用无 <i> 图标的模板：app_detail／base642img／
+ *  5) 13 个有引用无 <i> 图标的模板：app_detail／
  *     my_test_app／ping／postman 用 <span class="material-icons">、
  *     其余 8 个（dns_lookup／domain_check／ip_lookup／my_ip／
  *     personal_clipboard／port_scan／quicksort／ssl_check）渲染 nav
@@ -55,12 +55,17 @@
  * 与 personal_tools.go 注册，个人文件页）仍不在 ligature 集内，属
  * 23 轮范围外、留待 PM 另议；本测试以 woff2 SHA-256 锚定文件字节，
  * 文件不变则覆盖不变。
+ * 体验打磨第 29 轮（2026-12-05）收尾：重复 define 死文件
+ * templates/base642img.html 已删除（与 base64toimg.html 同 define、
+ * 无路由渲染）；含本地引用的模板 285→284、<span> 图标模板 21→20、
+ * image_preview_modal 宿主清单 6→5，上列 5) 计数 14→13；本测试
+ * 第 4 节预期值随实测更新，folder_managed 锚点不变。
  *
  * 运行：node tests/material_icons_self_hosted.test.js
  * 两种模式（自动选择，启动时打印）：
  *  1) 静态断言模式（零依赖默认）：只读模板与 static 文件，断言上列
  *     全部静态锚点（Google Fonts 引用 0、woff2 字节锚点、单源 @font-face、
- *     189／21 个图标模板引用覆盖、login／index 特例、Path 328）。
+ *     189／20 个图标模板引用覆盖、login／index 特例、Path 328）。
  *  2) 真实页面模式：环境变量 MATERIAL_ICONS_PROBE_JSON 指向 Playwright
  *     实测 JSON（workflow workdir 的 mi_verify.js 生成，本地构建跑
  *     127.0.0.1:18099，Playwright＋chromium-1248），含 woff2／CSS 的
@@ -182,7 +187,7 @@ eq(tplFontFace.length, 0, "模板内无 @font-face 规则体（" + tplFontFace.j
 function withLocal(f) { return TPLS[f].indexOf(LOCAL_HREF) !== -1; }
 function localCount(f) { return count(TPLS[f], "/tools/static/css/material-icons\\.css"); }
 var localFiles = NAMES.filter(withLocal);
-eq(localFiles.length, 285, "含本地引用的模板 285 个（21 轮 201 个＋22 轮补 84 个）");
+eq(localFiles.length, 284, "含本地引用的模板 284 个（21 轮 201 个＋22 轮补 84 个，29 轮删 base642img 死文件后 285→284）");
 var doubled = localFiles.filter(function (f) { return localCount(f) !== 1; });
 eq(doubled.length, 0, "本地引用每模板恰 1 处（重复：" + doubled.join("、") + "）");
 var iconI = NAMES.filter(function (f) { return TPLS[f].indexOf('<i class="material-icons">') !== -1; });
@@ -191,11 +196,11 @@ var iconIMissing = iconI.filter(function (f) { return !withLocal(f); });
 eq(iconIMissing.join(","), "image_preview_modal.html,nav.html",
   "<i> 图标模板中仅 2 个被引用片段无直接引用（其宿主含本地引用）");
 var iconSpan = NAMES.filter(function (f) { return TPLS[f].indexOf('<span class="material-icons">') !== -1; });
-eq(iconSpan.length, 21, "<span class=\"material-icons\"> 模板 21 个");
+eq(iconSpan.length, 20, "<span class=\"material-icons\"> 模板 20 个（29 轮删 base642img 死文件后 21→20）");
 var spanMissing = iconSpan.filter(function (f) { return !withLocal(f); });
 eq(spanMissing.length, 0, "<span> 图标模板全部含本地引用（" + spanMissing.join("、") + "）");
-/* image_preview_modal 的 6 个宿主全部含本地引用 */
-["base642img.html", "base64toimg.html", "img2base64.html",
+/* image_preview_modal 的 5 个宿主全部含本地引用（29 轮删 base642img 死文件后 6→5） */
+["base64toimg.html", "img2base64.html",
  "img_compress.html", "img_convert.html", "watermark.html"].forEach(function (f) {
   ok(withLocal(f), "image_preview_modal 宿主含本地引用：" + f);
 });
