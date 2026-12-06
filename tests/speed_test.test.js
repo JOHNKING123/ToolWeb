@@ -85,7 +85,7 @@ ok(SRC.indexOf("localStorage") !== -1, "JS 用 localStorage 存历史");
 ok(TPL.indexOf("<title>网速测试") === 0 || TPL.indexOf("<title>网速测试") !== -1, "模板含 title");
 ok(TPL.indexOf('name="description"') !== -1, "模板含 meta description");
 ok(TPL.indexOf('name="keywords"') !== -1, "模板含 meta keywords");
-ok(TPL.indexOf('rel="canonical" href="https://www.johnkingzcq123.xyz/tools/speed-test"') !== -1, "canonical 正确");
+ok(TPL.indexOf('rel="canonical" href="https://www.it-tool.eu.cc/tools/speed-test"') !== -1, "canonical 正确");
 ok(TPL.indexOf('og:title') !== -1 && TPL.indexOf('og:description') !== -1 && TPL.indexOf('og:url') !== -1, "OG 三件套");
 ok(TPL.indexOf('application/ld+json') !== -1, "模板含 JSON-LD");
 ok(TPL.indexOf("常见问题") !== -1, "模板含 FAQ");

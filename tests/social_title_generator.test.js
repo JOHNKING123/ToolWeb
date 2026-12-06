@@ -152,8 +152,8 @@ var TPL_SRC = fs.readFileSync(path.join(ROOT, "templates", "social_title_generat
 var JS_SRC = fs.readFileSync(path.join(ROOT, "static", "js", "social-title-generator.js"), "utf8");
 var HG_TPL = fs.readFileSync(path.join(ROOT, "templates", "hashtag_generator.html"), "utf8");
 has(TPL_SRC, "{{define \"social_title_generator\"}}", "模板 define 名与路由 social-title-generator 对应");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/social-title-generator", "模板 canonical 含新 Path");
-has(TPL_SRC, '"url":"https://www.johnkingzcq123.xyz/tools/social-title-generator"', "模板 JSON-LD 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/social-title-generator", "模板 canonical 含新 Path");
+has(TPL_SRC, '"url":"https://www.it-tool.eu.cc/tools/social-title-generator"', "模板 JSON-LD 含新 Path");
 has(TPL_SRC, "社媒标题", "模板 SEO：标题含社媒标题");
 has(TPL_SRC, "social title", "模板 SEO：含英文 social title");
 has(TPL_SRC, "social-title-generator.js", "模板引入 social-title-generator.js");

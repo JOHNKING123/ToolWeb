@@ -166,7 +166,7 @@ eq(pathCount, 328, "注册 Path 总数 288→289");
 
 /* ---------- 10. 模板：SEO/真限制三条/零外部资源 ---------- */
 has(TPL_SRC, '{{define "running_pace_calc"}}', "模板定义 running_pace_calc");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/running-pace-calc", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/running-pace-calc", "模板 canonical 含新 Path");
 has(TPL_SRC, 'id="running-app"', "模板含应用根节点 running-app");
 has(TPL_SRC, 'id="rpc-dist"', "模板含距离输入 rpc-dist");
 has(TPL_SRC, 'id="rpc-time-h"', "模板含时间输入 rpc-time-h");

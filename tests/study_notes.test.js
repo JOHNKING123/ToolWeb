@@ -197,7 +197,7 @@ while ((m = pathRe.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = tru
 eq(pathCount, 328, "注册 Path 总数 275→276");
 
 /* ---------- 12. 模板：SEO/真限制/互链/零网络 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/study-notes", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/study-notes", "模板 canonical 含新 Path");
 has(TPL_SRC, 'id="sn-app"', "模板含应用根节点 sn-app");
 has(TPL_SRC, 'id="sn-search"', "模板含搜索框 sn-search");
 has(TPL_SRC, 'id="sn-list"', "模板含笔记列表 sn-list");

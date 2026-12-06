@@ -119,7 +119,7 @@ ok(/ID:\s*"text_to_pdf"[\s\S]{0,800}?Category:\s*"文本工具"/.test(GO_SRC), "
 ok(/ID:\s*"text_to_pdf"[\s\S]{0,800}?New:\s*true/.test(GO_SRC), "text_to_pdf New:true");
 ok(/ID:\s*"text_to_pdf"[\s\S]{0,800}?Icon:\s*"text_snippet"/.test(GO_SRC), "text_to_pdf Icon text_snippet");
 ok(/{{define "text_to_pdf"}}/.test(TPL_SRC), "模板 define text_to_pdf");
-ok(/https:\/\/www\.johnkingzcq123\.xyz\/tools\/text-to-pdf/.test(TPL_SRC), "模板 canonical");
+ok(/https:\/\/www\.it-tool\.eu\.cc\/tools\/text-to-pdf/.test(TPL_SRC), "模板 canonical");
 var paths = GO_SRC.match(/"\/tools\/[^"]+"/g) || [];
 ok(new Set(paths).size === 328, "全量 Path 数 309→310（历史遗留陈旧断言已同步（实得 " + new Set(paths).size + "）");
 ok(new Set(paths.map(function (p) { return p; })).has('"/tools/text-to-pdf"'), "Path 集合含 /tools/text-to-pdf");

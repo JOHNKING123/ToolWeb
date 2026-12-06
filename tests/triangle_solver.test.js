@@ -249,7 +249,7 @@ eq(pathCount, 328, "注册 Path 总数 285→286");
 
 /* ---------- 12. 模板：SEO/真限制/零外部资源 ---------- */
 has(TPL_SRC, "{{define \"triangle_solver\"}}", "模板定义 triangle_solver");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/triangle-solver", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/triangle-solver", "模板 canonical 含新 Path");
 has(TPL_SRC, 'id="triangle-app"', "模板含应用根节点 triangle-app");
 has(TPL_SRC, 'id="ts-a"', "模板含边输入 ts-a");
 has(TPL_SRC, 'id="ts-C"', "模板含角输入 ts-C");

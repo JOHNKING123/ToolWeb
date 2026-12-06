@@ -122,13 +122,13 @@ while ((m = pathRe.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = tru
 eq(pathCount, 328, "注册 Path 总数 309→310");
 
 /* ---------- 7. 模板：真限制/SEO/互链/零网络 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/photo-collage", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/photo-collage", "模板 canonical 含新 Path");
 has(TPL_SRC, "<title>照片拼图合成器", "SEO：Title 含工具名");
 has(TPL_SRC, 'name="description"', "SEO：Description meta");
 has(TPL_SRC, 'name="keywords"', "SEO：Keywords meta");
 has(TPL_SRC, 'property="og:title"', "SEO：OG title");
 has(TPL_SRC, 'property="og:description"', "SEO：OG description");
-has(TPL_SRC, 'property="og:url" content="https://www.johnkingzcq123.xyz/tools/photo-collage"', "SEO：OG url");
+has(TPL_SRC, 'property="og:url" content="https://www.it-tool.eu.cc/tools/photo-collage"', "SEO：OG url");
 has(TPL_SRC, "输出分辨率受浏览器内存限制", "真限制①：内存限制卡顿");
 has(TPL_SRC, "覆盖裁剪", "真限制②：覆盖裁剪非拉伸");
 has(TPL_SRC, "以布局格为准居中裁剪", "真限制③：居中裁剪");

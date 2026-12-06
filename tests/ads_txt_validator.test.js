@@ -139,7 +139,7 @@ while ((m = pathRe.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = tru
 eq(pathCount, 328, "注册 Path 总数 309→310");
 
 /* ---------- 10. 模板：真限制/互链/零网络 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/ads-txt-validator", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/ads-txt-validator", "模板 canonical 含新 Path");
 has(TPL_SRC, "不验证卖方账号真实性", "真限制①：不验证卖方账号真实性");
 has(TPL_SRC, "旧版字段", "真限制②：旧版字段警告口径");
 has(TPL_SRC, "内容不出浏览器", "真限制③：内容不出浏览器");

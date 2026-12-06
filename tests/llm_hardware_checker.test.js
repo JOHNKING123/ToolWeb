@@ -182,7 +182,7 @@ ok(SRC.indexOf("XMLHttpRequest") === -1, "JS 无 XMLHttpRequest");
 ok(SRC.indexOf("WEBGL_debug_renderer_info") !== -1, "JS 使用 WEBGL_debug_renderer_info 检测");
 
 /* ---------- 11. 模板静态检查 ---------- */
-ok(TPL.indexOf('rel="canonical" href="https://www.johnkingzcq123.xyz/tools/llm-hardware-checker"') !== -1, "canonical 正确");
+ok(TPL.indexOf('rel="canonical" href="https://www.it-tool.eu.cc/tools/llm-hardware-checker"') !== -1, "canonical 正确");
 ok(TPL.indexOf("application/ld+json") !== -1, "JSON-LD 结构化数据");
 ok(TPL.indexOf("/tools/static/js/llm_hardware_checker.js") !== -1, "引用 JS 文件");
 ok(TPL.indexOf('{{define "llm_hardware_checker"}}') !== -1, "模板 define 名称正确");

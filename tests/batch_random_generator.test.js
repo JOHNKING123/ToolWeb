@@ -166,7 +166,7 @@ function seq(arr) { var i = 0; return function () { var v = arr[i % arr.length];
     contains(tpl, 'rel="canonical"', "SEO：canonical");
     contains(tpl, 'property="og:title"', "SEO：OG title");
     contains(tpl, "application/ld+json", "SEO：JSON-LD");
-    contains(tpl, "https://www.johnkingzcq123.xyz/tools/batch-random-generator", "SEO：canonical/OG URL 为新 Path");
+    contains(tpl, "https://www.it-tool.eu.cc/tools/batch-random-generator", "SEO：canonical/OG URL 为新 Path");
     contains(tpl, "numbers", "标题图标 numbers");
     /* 真限制三条（页面明示） */
     contains(tpl, "伪随机", "真限制①：伪随机声明");

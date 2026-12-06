@@ -289,7 +289,7 @@ has(entryBlock, "年假拼假优化器", "注册：名称 年假拼假优化器"
 has(entryBlock, "国办发明电", "注册：描述含数据来源");
 
 /* ---------- 13. 模板：SEO/真限制/控件/假期一览/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/annual-leave-optimizer", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/annual-leave-optimizer", "模板 canonical 含新 Path");
 has(TPL_SRC, "年假拼假优化器", "模板：标题含工具名");
 has(TPL_SRC, "年假拼假", "模板 SEO：关键词 年假拼假");
 has(TPL_SRC, "拼假优化器", "模板 SEO：关键词 拼假优化器");
@@ -323,7 +323,7 @@ notHas(TPL_SRC, "fonts.googleapis", "模板零 CDN：无外部字体");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/annual-leave-optimizer") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/annual-leave-optimizer") !== -1, "模板 http link：仅自家 canonical");
 
 console.log("annual_leave_optimizer: pass=" + pass + " fail=" + fail + "，共 " + (pass + fail) + " 断言");
 if (fail > 0) process.exit(1);

@@ -149,7 +149,7 @@ eq(pathCount, 328, "注册 Path 总数 286→287");
 
 /* ---------- 8. 模板：SEO/真限制三条/零外部资源 ---------- */
 has(TPL_SRC, '{{define "distance_calc"}}', "模板定义 distance_calc");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/distance-calc", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/distance-calc", "模板 canonical 含新 Path");
 has(TPL_SRC, 'id="distance-app"', "模板含应用根节点 distance-app");
 has(TPL_SRC, 'id="dc-lat-a"', "模板含纬度输入 dc-lat-a");
 has(TPL_SRC, 'id="dc-lon-b"', "模板含经度输入 dc-lon-b");

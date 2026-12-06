@@ -160,7 +160,7 @@ ok(linkCount > 0, "互链：模板含站内 /tools/ 链接");
 ok(allDelivered, "互链：所有 /tools/ 链接均已在 categories.go 注册（不链未交付工具）");
 
 /* ---------- 9. 模板 SEO 与关键 DOM ---------- */
-has(TPL, "https://www.johnkingzcq123.xyz/tools/csp-builder", "SEO：模板含 canonical 链接");
+has(TPL, "https://www.it-tool.eu.cc/tools/csp-builder", "SEO：模板含 canonical 链接");
 has(TPL, "csb-dirs", "模板：含指令勾选区");
 has(TPL, "csb-presets", "模板：含一键预设区");
 has(TPL, "csb-report-only", "模板：含 Report-Only 切换");

@@ -162,7 +162,7 @@ ok(SRC.indexOf("createObjectURL") !== -1, "下载走 Blob+ObjectURL");
 ok(SRC.indexOf("getImageData") !== -1, "canvas 本地解码");
 
 /* ---------- 11. 模板静态检查 ---------- */
-ok(TPL.indexOf('rel="canonical" href="https://www.johnkingzcq123.xyz/tools/ascii-art-generator"') !== -1, "canonical 正确");
+ok(TPL.indexOf('rel="canonical" href="https://www.it-tool.eu.cc/tools/ascii-art-generator"') !== -1, "canonical 正确");
 ok(TPL.indexOf("图片只在本机浏览器处理") !== -1, "隐私声明：只在本机浏览器处理");
 ok(TPL.indexOf("不上传") !== -1, "隐私声明：不上传");
 ok(TPL.indexOf('accept="image/png,image/jpeg,image/gif,image/webp"') !== -1, "accept 含 PNG/JPG/GIF/WebP");

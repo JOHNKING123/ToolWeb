@@ -106,7 +106,7 @@ ok(/Path:\s*"\/tools\/hex-c-array"/.test(GO_SRC), "categories.go 注册 Path /to
 ok(/ID:\s*"hex_c_array"[\s\S]{0,800}?Category:\s*"开发工具"/.test(GO_SRC), "hex_c_array 归属开发工具品类");
 ok(/ID:\s*"hex_c_array"[\s\S]{0,800}?New:\s*true/.test(GO_SRC), "hex_c_array New:true");
 ok(/{{define "hex_c_array"}}/.test(TPL_SRC), "模板 define hex_c_array");
-ok(/https:\/\/www\.johnkingzcq123\.xyz\/tools\/hex-c-array/.test(TPL_SRC), "模板 canonical");
+ok(/https:\/\/www\.it-tool\.eu\.cc\/tools\/hex-c-array/.test(TPL_SRC), "模板 canonical");
 var paths = GO_SRC.match(/"\/tools\/[^"]+"/g) || [];
 ok(new Set(paths).size === 328, "全量 Path 数 309→310（历史遗留陈旧断言已同步（实得 " + new Set(paths).size + "）");
 

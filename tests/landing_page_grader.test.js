@@ -324,7 +324,7 @@ function T(id, patch) {
     ok(TPL.indexOf('id="lpg-groups"') >= 0, "规则清单容器");
     ok(TPL.indexOf('id="lpg-report"') >= 0, "报告预览");
     ok(TPL.indexOf('id="lpg-copy-report"') >= 0, "复制报告按钮");
-    ok(TPL.indexOf("https://www.johnkingzcq123.xyz/tools/landing-page-grader") >= 0, "canonical/OG 链接");
+    ok(TPL.indexOf("https://www.it-tool.eu.cc/tools/landing-page-grader") >= 0, "canonical/OG 链接");
     ok(TPL.indexOf("源码不出浏览器") >= 0, "隐私声明文案");
     ok(TPL.indexOf("application/ld+json") >= 0, "JSON-LD 面板");
     ok(TPL.indexOf("/tools/og-card-preview") >= 0, "相关工具链接");

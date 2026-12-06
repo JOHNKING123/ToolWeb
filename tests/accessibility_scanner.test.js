@@ -295,7 +295,7 @@ function badModel() {
     ok(TPL.indexOf('id="asc-groups"') >= 0, "规则清单容器");
     ok(TPL.indexOf('id="asc-report"') >= 0, "报告预览");
     ok(TPL.indexOf('id="asc-copy-report"') >= 0, "复制报告按钮");
-    ok(TPL.indexOf("https://www.johnkingzcq123.xyz/tools/accessibility-scanner") >= 0, "canonical/OG 链接");
+    ok(TPL.indexOf("https://www.it-tool.eu.cc/tools/accessibility-scanner") >= 0, "canonical/OG 链接");
     ok(TPL.indexOf("源码不出浏览器") >= 0, "隐私声明文案");
     ok(TPL.indexOf("application/ld+json") >= 0, "JSON-LD 面板");
     ok(TPL.indexOf("/tools/landing-page-grader") >= 0, "相关工具链接");

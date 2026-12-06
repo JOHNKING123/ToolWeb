@@ -166,7 +166,7 @@ ok(linkCount > 0, "互链：模板含站内 /tools/ 链接");
 ok(allDelivered, "互链：所有 /tools/ 链接均已在 categories.go 注册（不链未交付工具）");
 
 /* ---------- 9. 模板 SEO 与关键 DOM ---------- */
-has(TPL, "https://www.johnkingzcq123.xyz/tools/prompt-builder", "SEO：模板含 canonical 链接");
+has(TPL, "https://www.it-tool.eu.cc/tools/prompt-builder", "SEO：模板含 canonical 链接");
 has(TPL, "pb-role", "模板：含角色输入");
 has(TPL, "pb-task", "模板：含任务输入");
 has(TPL, "pb-context", "模板：含上下文输入");

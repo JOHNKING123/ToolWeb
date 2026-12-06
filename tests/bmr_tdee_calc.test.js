@@ -159,7 +159,7 @@ while ((mm = pathRe.exec(GO_SRC)) !== null) { if (!seen[mm[0]]) { seen[mm[0]] = 
 eq(pathCount, 328, "注册 Path 总数 284→285");
 
 /* ---------- 7. 模板：SEO/真限制/三向互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/bmr-tdee-calc", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/bmr-tdee-calc", "模板 canonical 含新 Path");
 has(TPL_SRC, 'id="bmr-app"', "模板含应用根节点 bmr-app");
 has(TPL_SRC, 'id="bmr-sex-m"', "模板含性别男单选 bmr-sex-m");
 has(TPL_SRC, 'id="bmr-sex-f"', "模板含性别女单选 bmr-sex-f");

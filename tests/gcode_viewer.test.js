@@ -256,7 +256,7 @@ ok(GO_SRC.indexOf("\"gcode_viewer\"") > GO_SRC.indexOf("\"model_3d_viewer\"") &&
 
 /* ---------- 15. 模板：SEO/真限制/控件/互链/零外部资源 ---------- */
 has(TPL_SRC, "{{define \"gcode_viewer\"}}", "模板：define gcode_viewer");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/gcode-viewer", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/gcode-viewer", "模板 canonical 含新 Path");
 has(TPL_SRC, "G-code 预览器", "模板：标题含工具名");
 has(TPL_SRC, "G-code 预览", "模板：SEO 关键词 G-code 预览");
 has(TPL_SRC, "3D 打印刀路", "模板：SEO 关键词 3D 打印刀路");
@@ -296,7 +296,7 @@ notHas(TPL_SRC, "three", "模板零外部静态资源：不引 Three.js");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/gcode-viewer") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/gcode-viewer") !== -1, "模板 http link：仅自家 canonical");
 
 /* ---------- 16. 浏览器绑定源码级检查 ---------- */
 has(JS_SRC, "window.GcodeViewer", "绑定：window.GcodeViewer");

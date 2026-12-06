@@ -257,7 +257,7 @@ ok(GO_SRC.indexOf("\"traditional_simplified_converter\"") > GO_SRC.indexOf("\"en
 
 /* ---------- 12. 模板：SEO/真限制/控件/互链/零外部资源 ---------- */
 has(TPL_SRC, "{{define \"traditional_simplified_converter\"}}", "模板：define traditional_simplified_converter");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/traditional-simplified-converter", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/traditional-simplified-converter", "模板 canonical 含新 Path");
 has(TPL_SRC, "简繁转换", "模板：标题含工具名");
 has(TPL_SRC, "简繁转换", "模板：SEO 关键词 简繁转换");
 has(TPL_SRC, "繁简转换", "模板：SEO 关键词 繁简转换");
@@ -291,7 +291,7 @@ notHas(TPL_SRC, "jsdelivr", "模板零 CDN：无 jsdelivr");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/traditional-simplified-converter") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/traditional-simplified-converter") !== -1, "模板 http link：仅自家 canonical");
 has(TPL_SRC, "/tools/static/js/traditional_simplified_converter.js", "模板：加载本站 JS");
 
 /* ---------- 13. 浏览器绑定源码级检查 ---------- */

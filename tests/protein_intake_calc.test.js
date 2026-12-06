@@ -155,7 +155,7 @@ eq(pathCount, 328, "注册 Path 总数 289→290");
 
 /* ---------- 8. 模板：SEO/真限制两条/零外部资源 ---------- */
 has(TPL_SRC, '{{define "protein_intake_calc"}}', "模板定义 protein_intake_calc");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/protein-intake-calc", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/protein-intake-calc", "模板 canonical 含新 Path");
 has(TPL_SRC, 'id="pic-app"', "模板含应用根节点 pic-app");
 has(TPL_SRC, 'id="pic-weight"', "模板含体重输入 pic-weight");
 has(TPL_SRC, 'name="pic-goal"', "模板含目标三档 pic-goal");

@@ -250,7 +250,7 @@ ok(GO_SRC.indexOf('"vocal_remover"') > GO_SRC.indexOf('"lossless_audio_checker"'
 GO_SRC.indexOf('"vocal_remover"') < GO_SRC.indexOf('"slowed_reverb"'), "注册：紧邻 lossless_audio_checker（在其后、slowed_reverb 之前）");
 
 /* ---------- 10. 模板：SEO/真限制/控件/互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/vocal-remover", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/vocal-remover", "模板 canonical 含新 Path");
 has(TPL_SRC, "人声消除/伴奏提取", "模板：标题含工具名");
 has(TPL_SRC, "人声消除", "模板 SEO：关键词 人声消除");
 has(TPL_SRC, "伴奏提取", "模板 SEO：关键词 伴奏提取");
@@ -287,7 +287,7 @@ notHas(TPL_SRC, "fonts.googleapis", "模板零 CDN：无外部字体");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/vocal-remover") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/vocal-remover") !== -1, "模板 http link：仅自家 canonical");
 
 console.log("vocal_remover: pass=" + pass + " fail=" + fail + "，共 " + (pass + fail) + " 断言");
 if (fail > 0) process.exit(1);

@@ -191,7 +191,7 @@ has(TPL_SRC, "内容不做 HTML 清洗", "模板：真限制不清洗可见");
 has(TPL_SRC, "/tools/xml-formatter", "互链：XML 格式化器");
 has(TPL_SRC, "/tools/robots-txt-generator", "互链：robots.txt 生成器");
 has(TPL_SRC, "rss_feed_generator.js", "模板：引用本工具 JS");
-has(TPL_SRC, 'href="https://www.johnkingzcq123.xyz/tools/rss-feed-generator"', "模板：canonical");
+has(TPL_SRC, 'href="https://www.it-tool.eu.cc/tools/rss-feed-generator"', "模板：canonical");
 notHas(TPL_SRC, 'src="http', "模板：无外部 CDN 脚本");
 ok(/<textarea[^>]*id="rf-output"[^>]*readonly/.test(TPL_SRC), "模板：输出框只读");
 ok(/id="rf-format-rss"/.test(TPL_SRC) && /id="rf-format-atom"/.test(TPL_SRC), "模板：RSS／Atom 二选一控件齐全");

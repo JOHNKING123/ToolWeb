@@ -134,7 +134,7 @@ var pathMatches = GO_SRC.match(/"\/tools\/[^"]+"/g) || [];
 var uniquePaths = {};
 pathMatches.forEach(function (p) { uniquePaths[p] = true; });
 eq(Object.keys(uniquePaths).length, 328, "注册总数 309→310 Path");
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/css-clamp-calculator") >= 0, "SEO：canonical 正确");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/css-clamp-calculator") >= 0, "SEO：canonical 正确");
 ok(TPL_SRC.indexOf("/tools/css-gradient-generator") >= 0, "互链：CSS 渐变生成器");
 ok(TPL_SRC.indexOf("/tools/css-to-tailwind") >= 0, "互链：CSS 转 Tailwind 转换器");
 ok(TPL_SRC.indexOf("只在两断点间线性插值") >= 0, "真限制：断点间插值、断点外钳制");

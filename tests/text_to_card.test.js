@@ -134,7 +134,7 @@ function throwsField(fn, field, name) {
     contains(tpl, 'rel="canonical"', "SEO：canonical");
     contains(tpl, 'property="og:title"', "SEO：OG title");
     contains(tpl, "application/ld+json", "SEO：JSON-LD");
-    contains(tpl, "https://www.johnkingzcq123.xyz/tools/text-to-card", "SEO：canonical/OG URL 为新 Path");
+    contains(tpl, "https://www.it-tool.eu.cc/tools/text-to-card", "SEO：canonical/OG URL 为新 Path");
     /* 真限制三条（页面明示） */
     contains(tpl, "无复杂排版引擎", "真限制①：无复杂排版引擎");
     contains(tpl, "纯文字排版", "真限制①：纯文字排版");

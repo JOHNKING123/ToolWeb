@@ -123,7 +123,7 @@ while ((m = pathRe.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = tru
 eq(pathCount, 328, "注册 Path 总数 274→275");
 
 /* ---------- 8. 模板：真限制/互链/零网络/SEO ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/habit-tracker", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/habit-tracker", "模板 canonical 含新 Path");
 has(TPL_SRC, "跨设备不同步", "真限制①：localStorage 跨设备不同步");
 has(TPL_SRC, "导出 JSON 备份", "真限制①：须导出 JSON 备份");
 has(TPL_SRC, "连续自然日", "真限制②：streak 按连续自然日口径");

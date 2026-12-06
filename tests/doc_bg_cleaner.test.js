@@ -147,7 +147,7 @@ has(entryBlock, "零上传", "注册：Description 含零上传");
 has(entryBlock, "doc-cleaned", "注册：Description 含 doc-cleaned");
 
 /* ---------- 10. 模板：SEO/真限制/互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/doc-bg-cleaner", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/doc-bg-cleaner", "模板 canonical 含新 Path");
 has(TPL_SRC, "文档去底纹", "模板 SEO 关键词：文档去底纹");
 has(TPL_SRC, "扫描件增白", "模板 SEO 关键词：扫描件增白");
 has(TPL_SRC, "手机拍照文档处理", "模板 SEO 关键词：手机拍照文档处理");
@@ -167,7 +167,7 @@ ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外�
 var httpLinks = (TPL_SRC.match(/<link[^>]*href="(http[^"]*)"/g) || []).map(function (t) {
   return t.replace(/^.*href="/, "").replace(/"$/, "");
 });
-ok(httpLinks.every(function (u) { return u.indexOf("johnkingzcq123.xyz") !== -1; }),
+ok(httpLinks.every(function (u) { return u.indexOf("it-tool.eu.cc") !== -1; }),
   "模板零外部样式：http link 仅 canonical 自家域名");
 has(TPL_SRC, 'id="dbc-drop"', "模板含上传区 dbc-drop");
 has(TPL_SRC, 'id="dbc-thr"', "模板含阈值滑块 dbc-thr");

@@ -166,7 +166,7 @@ notHas(SRC, "cdn", "零 CDN：JS 无 CDN 引用");
 has(TPL, "中文分词只做空格分词＋单字／常见词频统计、不承诺专业分词效果", "真限制：模板含中文分词真限制文案");
 has(TPL, "布局为 Canvas 矩形／螺旋占位、不承诺任意形状遮罩", "真限制：模板含布局真限制文案");
 has(TPL, "只做可视化、不做语义分析", "真限制：模板含只做可视化真限制文案");
-has(TPL, "https://www.johnkingzcq123.xyz/tools/wordcloud-generator", "SEO：模板含 canonical 链接");
+has(TPL, "https://www.it-tool.eu.cc/tools/wordcloud-generator", "SEO：模板含 canonical 链接");
 has(TPL, "/tools/text-tools", "互链：模板含文本工具集");
 has(TPL, "wc-input", "模板：含原文本输入框");
 has(TPL, "wc-canvas", "模板：含 Canvas 词云区");

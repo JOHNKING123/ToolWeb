@@ -172,7 +172,7 @@ notHas(TPL_SRC, "fetch(", "零网络：模板无 fetch");
 notHas(TPL_SRC, "http://", "零 CDN：模板无 http 外链");
 notHas(TPL_SRC, "https://fonts.googleapis", "零 CDN：模板无字体 CDN");
 notHas(TPL_SRC, "https://cdn", "零 CDN：模板无 CDN 外链");
-has(TPL_SRC, 'rel="canonical" href="https://www.johnkingzcq123.xyz/tools/git-cheatsheet"', "canonical 正确");
+has(TPL_SRC, 'rel="canonical" href="https://www.it-tool.eu.cc/tools/git-cheatsheet"', "canonical 正确");
 has(TPL_SRC, "application/ld+json", "JSON-LD 结构化数据");
 has(TPL_SRC, 'id="gc-search"', "搜索框存在");
 has(TPL_SRC, 'id="gc-grid"', "命令网格存在");

@@ -137,7 +137,7 @@ ok(/ID:\s+"html_jsx_converter"[\s\S]{0,1200}?Path:\s+"\/tools\/html-jsx-converte
 ok(/ID:\s+"html_jsx_converter"[\s\S]{0,1200}?Category:\s+"开发工具"/.test(GO_SRC), "注册：Category 开发工具");
 ok(/ID:\s+"html_jsx_converter"[\s\S]{0,1200}?New:\s+true/.test(GO_SRC), "注册：New: true");
 eq((GO_SRC.match(/Path:\s+"/g) || []).length, 328, "注册总数 309→310 Path");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/html-jsx-converter", "模板 canonical");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/html-jsx-converter", "模板 canonical");
 has(TPL_SRC, "application/ld+json", "模板 JSON-LD");
 has(TPL_SRC, "/tools/svg-compressor", "互链 SVG 压缩器");
 has(TPL_SRC, "id=\"jx-output\"", "输出只读区 id");

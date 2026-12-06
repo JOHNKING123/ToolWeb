@@ -196,7 +196,7 @@ eq(pathCount, 328, "注册 Path 总数 287→288");
 
 /* ---------- 9. 模板：SEO/真限制四条/零外部资源 ---------- */
 has(TPL_SRC, "{{define \"proxy_camouflage_check\"}}", "模板 define 名正确");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/proxy-camouflage-check", "模板 canonical/og 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/proxy-camouflage-check", "模板 canonical/og 含新 Path");
 has(TPL_SRC, "/tools/static/js/proxy_camouflage_check.js", "模板引入新 JS");
 has(TPL_SRC, "{{template \"nav\" .}}", "模板含导航");
 has(TPL_SRC, "DNS 泄漏", "真限制①：DNS 泄漏本页不含页面明示");

@@ -214,7 +214,7 @@ ok(TPL_SRC.indexOf("button-demo.html") >= 0, "模板含演示页文件名");
 ok(TPL_SRC.indexOf("与默认一致") >= 0, "模板含「与默认一致」标注");
 ok(JS_SRC.indexOf("fetch(") < 0 && JS_SRC.indexOf("XMLHttpRequest") < 0, "JS 零 fetch/XHR");
 ok(TPL_SRC.indexOf("http://") < 0, "模板无外部 http 资源引用");
-ok(!/src="https?:\/\//.test(TPL_SRC) && !/href="https?:\/\//.test(TPL_SRC.replace(/https:\/\/www\.johnkingzcq123\.xyz/g, "")),
+ok(!/src="https?:\/\//.test(TPL_SRC) && !/href="https?:\/\//.test(TPL_SRC.replace(/https:\/\/www\.it-tool\.eu\.cc/g, "")),
   "模板零 CDN（除 canonical/OG 自身域名外无外链）");
 
 /* ---------- 15. 预览区作用域隔离（评审反馈回归：live 注入限定 #cbg-preview-scope） ---------- */

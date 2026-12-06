@@ -111,7 +111,7 @@ notHas(SRC, "http://", "零网络：JS 无 http 链接");
 notHas(TPL, "fonts.googleapis", "零 CDN：模板无 Google Fonts 外链");
 notHas(TPL, "cdn.", "零 CDN：模板无 CDN 域名");
 notHas(TPL, "<script src=\"http", "零 CDN：模板无外链脚本");
-has(TPL, "https://www.johnkingzcq123.xyz/tools/text-fixed-width-wrapper", "SEO：canonical 与页面链接一致");
+has(TPL, "https://www.it-tool.eu.cc/tools/text-fixed-width-wrapper", "SEO：canonical 与页面链接一致");
 
 /* ---------- 11. 模板真限制文案与互链 ---------- */
 has(TPL, "只做按列宽机械换行", "真限制：只做机械换行文案");

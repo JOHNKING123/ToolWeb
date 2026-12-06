@@ -148,8 +148,8 @@ var TPL_SRC = fs.readFileSync(path.join(ROOT, "templates", "screen_recorder.html
 var JS_SRC = fs.readFileSync(path.join(ROOT, "static", "js", "screen_recorder.js"), "utf8");
 var GC_TPL = fs.readFileSync(path.join(ROOT, "templates", "gif_compress.html"), "utf8");
 has(TPL_SRC, "{{define \"screen_recorder\"}}", "模板 define 名与路由 screen-recorder 对应");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/screen-recorder", "模板 canonical 含新 Path");
-has(TPL_SRC, '"url":"https://www.johnkingzcq123.xyz/tools/screen-recorder"', "模板 JSON-LD 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/screen-recorder", "模板 canonical 含新 Path");
+has(TPL_SRC, '"url":"https://www.it-tool.eu.cc/tools/screen-recorder"', "模板 JSON-LD 含新 Path");
 has(TPL_SRC, "在线录屏", "模板 SEO keywords 含在线录屏");
 has(TPL_SRC, "必须经浏览器弹窗授权屏幕共享", "真限制①：弹窗授权");
 has(TPL_SRC, "输出容器/编码取决于浏览器", "真限制②：输出格式取决于浏览器＋能力检测明示");

@@ -121,7 +121,7 @@ var regBlock = GO_SRC.split('"hex_viewer"')[1].split("},")[0];
 ok(/Hex viewer/i.test(regBlock), "Description 中英文双语（含英文）");
 ok(regBlock.indexOf("零上传") !== -1, "Description 含零上传声明");
 ok(/{{define "hex_viewer"}}/.test(TPL_SRC), "模板 define hex_viewer");
-ok(/https:\/\/www\.johnkingzcq123\.xyz\/tools\/hex-viewer/.test(TPL_SRC), "模板 canonical");
+ok(/https:\/\/www\.it-tool\.eu\.cc\/tools\/hex-viewer/.test(TPL_SRC), "模板 canonical");
 var paths = GO_SRC.match(/"\/tools\/[^"]+"/g) || [];
 ok(new Set(paths).size === 328, "全量 Path 数 309→310（历史遗留陈旧断言已同步（实得 " + new Set(paths).size + "）");
 

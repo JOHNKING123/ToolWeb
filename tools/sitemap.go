@@ -36,7 +36,7 @@ type SitemapURLSet struct {
 // 会先剥掉再拼接，避免挂载部署下出现 /tool-web/tools/<slug> 这种双前缀。
 //
 // 返回的 <loc> 总数恒为 330（首页＋工具索引＋328 个工具），调用方不得
-// 再写死域名——旧的 https://www.johnkingzcq123.xyz 已与公网规范地址
+// 再写死域名——旧域名已与公网规范地址
 // https://www.it-tool.eu.cc/tool-web 不符。
 func GenerateSitemap(base, toolURLPrefix string) ([]byte, error) {
 	now := time.Now().Format("2006-01-02")

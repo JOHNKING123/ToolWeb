@@ -116,7 +116,7 @@ ok(TPL_SRC.indexOf("y超出0–1为合法回弹区间") >= 0 || TPL_SRC.indexOf(
 ok(TPL_SRC.indexOf("/tools/css-gradient-generator") >= 0, "互链 CSS 渐变生成器");
 ok(TPL_SRC.indexOf("/tools/css-shadow-radius-generator") >= 0, "互链 CSS 阴影与圆角生成器");
 ok(JS_SRC.indexOf("fetch(") < 0 && JS_SRC.indexOf("XMLHttpRequest") < 0, "JS 零 fetch/XHR");
-ok(TPL_SRC.indexOf("http://") < 0 || TPL_SRC.indexOf("https://www.johnkingzcq123.xyz") >= 0, "模板无外部 CDN 链接（仅 canonical/OG 自有域）");
+ok(TPL_SRC.indexOf("http://") < 0 || TPL_SRC.indexOf("https://www.it-tool.eu.cc") >= 0, "模板无外部 CDN 链接（仅 canonical/OG 自有域）");
 ok(!/src="https?:\/\//.test(TPL_SRC), "模板无外部脚本/样式引用");
 
 console.log("css_easing_generator: " + pass + " passed, " + fail + " failed");

@@ -233,7 +233,7 @@ has(tsBlock, "零上传", "注册：Description 含零上传");
 has(tsBlock, "10%–50%", "注册：Description 含压缩比");
 
 /* ---------- 12. 模板：SEO/真限制/互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/text-summarizer", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/text-summarizer", "模板 canonical 含新 Path");
 has(TPL_SRC, "在线文本摘要", "模板 SEO 关键词：在线文本摘要");
 has(TPL_SRC, "文章摘要生成", "模板 SEO 关键词：文章摘要生成");
 has(TPL_SRC, "长文提炼要点", "模板 SEO 关键词：长文提炼要点");
@@ -259,7 +259,7 @@ ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外�
 var httpLinks = (TPL_SRC.match(/<link[^>]*href="(http[^"]*)"/g) || []).map(function (t) {
   return t.replace(/^.*href="/, "").replace(/"$/, "");
 });
-ok(httpLinks.every(function (u) { return u.indexOf("johnkingzcq123.xyz") !== -1; }),
+ok(httpLinks.every(function (u) { return u.indexOf("it-tool.eu.cc") !== -1; }),
   "模板零外部样式：http link 仅 canonical 自家域名");
 
 /* ---------- 13. JS 零网络静态检查 ---------- */

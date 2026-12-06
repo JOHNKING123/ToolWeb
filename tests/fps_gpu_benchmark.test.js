@@ -151,7 +151,7 @@ function frames100() {
     contains(tpl, 'rel="canonical"', "SEO：canonical");
     contains(tpl, 'property="og:title"', "SEO：OG title");
     contains(tpl, "application/ld+json", "SEO：JSON-LD");
-    contains(tpl, "https://www.johnkingzcq123.xyz/tools/fps-gpu-benchmark", "SEO：canonical/OG URL 为新 Path");
+    contains(tpl, "https://www.it-tool.eu.cc/tools/fps-gpu-benchmark", "SEO：canonical/OG URL 为新 Path");
     /* 真限制四条（页面明示） */
     contains(tpl, "浏览器内 WebGL 渲染性能", "真限制①：仅浏览器内 WebGL");
     contains(tpl, "不能替代 3DMark 等原生跑分", "真限制①：不能替代原生跑分");

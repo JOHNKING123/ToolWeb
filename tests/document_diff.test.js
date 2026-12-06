@@ -172,7 +172,7 @@ GO_SRC.indexOf('"document_diff"') < GO_SRC.indexOf('"pdf_to_image"'), "注册：
 
 /* ---------- 12. 模板：SEO/真限制/控件/互链/零外部资源 ---------- */
 has(TPL_SRC, '{{define "document_diff"}}', "模板：define document_diff");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/document-diff", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/document-diff", "模板 canonical 含新 Path");
 has(TPL_SRC, "文档对比", "模板：标题含工具名");
 has(TPL_SRC, "PDF对比", "模板 SEO：关键词含 PDF对比");
 has(TPL_SRC, "合同版本对比", "模板 SEO：关键词含 合同版本对比");
@@ -213,7 +213,7 @@ notHas(TPL_SRC, "jsdelivr", "模板零 CDN：无 jsdelivr");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/document-diff") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/document-diff") !== -1, "模板 http link：仅自家 canonical");
 
 /* ---------- 13. 本地 vendor ---------- */
 ok(PDFJS_SRC.length > 100000, "vendor：pdf.min.js 已下载（>100KB）");

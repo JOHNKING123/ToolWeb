@@ -124,7 +124,7 @@ ok(TPL_SRC.indexOf("载入示例") >= 0, "模板含载入示例按钮");
 ok(TPL_SRC.indexOf("cfb-preview") >= 0 && TPL_SRC.indexOf("cfb-item-select") >= 0, "模板含预览区与条目选择");
 ok(TPL_SRC.indexOf("cfb-preset-navbar") >= 0 && TPL_SRC.indexOf("cfb-preset-center") >= 0 && TPL_SRC.indexOf("cfb-preset-cards-wrap") >= 0 && TPL_SRC.indexOf("cfb-preset-sidebar") >= 0, "模板含四预设按钮");
 ok(JS_SRC.indexOf("fetch(") < 0 && JS_SRC.indexOf("XMLHttpRequest") < 0, "JS 零 fetch／XHR");
-var tplNoCanonical = TPL_SRC.split("\n").filter(function (l) { return l.indexOf("johnkingzcq123.xyz") < 0; }).join("\n");
+var tplNoCanonical = TPL_SRC.split("\n").filter(function (l) { return l.indexOf("it-tool.eu.cc") < 0; }).join("\n");
 ok(tplNoCanonical.indexOf('src="http') < 0 && tplNoCanonical.indexOf('href="http') < 0, "模板零 CDN 外链（canonical／OG 自身域名除外）");
 ok(JS_SRC.indexOf("buildContainerCss") >= 0 && JS_SRC.indexOf("buildItemCss") >= 0 && JS_SRC.indexOf("buildFlexCss") >= 0 && JS_SRC.indexOf("buildHtmlSnippet") >= 0 && JS_SRC.indexOf("generatePreset") >= 0 && JS_SRC.indexOf("suggestExportName") >= 0, "JS 含六个核心纯函数");
 

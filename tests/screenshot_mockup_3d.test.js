@@ -125,8 +125,8 @@ while ((m = re.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = true; p
 eq(pathCount, 328, "注册 Path 总数 309→310");
 ok(JS_SRC.indexOf("fetch(") < 0 && JS_SRC.indexOf("XMLHttpRequest") < 0, "JS 零 fetch/XHR");
 ok(!/src="https?:\/\//.test(TPL_SRC), "模板无外部脚本引用");
-ok(!/href="https?:\/\/(?!www\.johnkingzcq123\.xyz)/.test(TPL_SRC), "模板无外部超链接（canonical 除外）");
-has(TPL_SRC, 'https://www.johnkingzcq123.xyz/tools/screenshot-3d-mockup', "canonical 标准地址");
+ok(!/href="https?:\/\/(?!www\.it-tool\.eu\.cc)/.test(TPL_SRC), "模板无外部超链接（canonical 除外）");
+has(TPL_SRC, 'https://www.it-tool.eu.cc/tools/screenshot-3d-mockup', "canonical 标准地址");
 
 /* ---------- 7. 真限制四条页面明示 ---------- */
 has(TPL_SRC, "非真实设备照片级还原", "模板含真限制①：机身框非照片级还原");

@@ -182,7 +182,7 @@ function pxGrid(list, w, h) {
     contains(HTML, "<title>图片转拼豆施工图生成器", "SEO：title 含工具名");
     contains(HTML, 'name="description"', "SEO：meta description");
     contains(HTML, 'name="keywords"', "SEO：meta keywords");
-    contains(HTML, 'rel="canonical" href="https://www.johnkingzcq123.xyz/tools/pindou-blueprint"', "SEO：canonical");
+    contains(HTML, 'rel="canonical" href="https://www.it-tool.eu.cc/tools/pindou-blueprint"', "SEO：canonical");
     contains(HTML, '"@type":"SoftwareApplication"', "SEO：JSON-LD SoftwareApplication");
     contains(HTML, "屏幕色 ≠ 实物豆色", "真限制①：屏幕色与实物豆色差");
     contains(HTML, "色号为本工具内部编号，非官方全库", "真限制②：色号体系非官方全库");

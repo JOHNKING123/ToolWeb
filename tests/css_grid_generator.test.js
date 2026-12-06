@@ -204,7 +204,7 @@ ok(TPL_SRC.indexOf("cgd-col-tracks") >= 0 && TPL_SRC.indexOf("cgd-row-tracks") >
 ok(TPL_SRC.indexOf("cgd-preset-holy-grail") >= 0 && TPL_SRC.indexOf("cgd-preset-dashboard") >= 0 && TPL_SRC.indexOf("cgd-preset-three-column") >= 0, "模板含三预设按钮");
 ok(TPL_SRC.indexOf("cgd-preview") >= 0, "模板含预览区");
 ok(JS_SRC.indexOf("fetch(") < 0 && JS_SRC.indexOf("XMLHttpRequest") < 0, "JS 零网络请求调用");
-var tplNoCanonical = TPL_SRC.split("\n").filter(function (l) { return l.indexOf("johnkingzcq123.xyz") < 0; }).join("\n");
+var tplNoCanonical = TPL_SRC.split("\n").filter(function (l) { return l.indexOf("it-tool.eu.cc") < 0; }).join("\n");
 ok(tplNoCanonical.indexOf('src="http') < 0 && tplNoCanonical.indexOf('href="http') < 0, "模板零 CDN 外链（canonical／OG 自身域名除外）");
 ok(JS_SRC.indexOf("parseTrackSize") >= 0 && JS_SRC.indexOf("parseTrackList") >= 0 && JS_SRC.indexOf("createEmptyAreas") >= 0 && JS_SRC.indexOf("setArea") >= 0 && JS_SRC.indexOf("clearArea") >= 0 && JS_SRC.indexOf("validateAreas") >= 0 && JS_SRC.indexOf("resizeAreas") >= 0 && JS_SRC.indexOf("buildContainerCss") >= 0 && JS_SRC.indexOf("buildAreasCss") >= 0 && JS_SRC.indexOf("buildGridCss") >= 0 && JS_SRC.indexOf("buildHtmlSnippet") >= 0 && JS_SRC.indexOf("generatePreset") >= 0 && JS_SRC.indexOf("suggestExportName") >= 0, "JS 含全部核心纯函数");
 

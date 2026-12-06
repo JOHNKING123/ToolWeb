@@ -116,7 +116,7 @@ while ((hm = hre.exec(TPL_SRC)) !== null) {
   hrefs[hm[1]] = true;
 }
 eq(badLinks.length, 0, "互链仅含正则测试器与正则解释器" + (badLinks.length ? "（多余：" + badLinks.join(",") + "）" : ""));
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/regex-generator") >= 0, "模板含 canonical/OG 链接");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/regex-generator") >= 0, "模板含 canonical/OG 链接");
 
 console.log("regex_generator: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

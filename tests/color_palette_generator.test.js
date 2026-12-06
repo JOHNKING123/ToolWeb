@@ -130,7 +130,7 @@ ok(css.indexOf(":root {") === 0 && css.indexOf("--palette-1: " + schemes.triadic
 ok(M.randomBaseHex && /^#[0-9A-F]{6}$/.test(M.randomBaseHex()), "随机基色格式有效");
 
 /* ---------- 7. 模板静态检查 ---------- */
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/color-palette-generator") >= 0, "模板 canonical 正确");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/color-palette-generator") >= 0, "模板 canonical 正确");
 ok(TPL_SRC.indexOf("color-palette-generator") >= 0, "模板含工具 slug");
 ok(TPL_SRC.indexOf("/tools/static/js/color_palette_generator.js") >= 0, "模板引用 JS");
 ok(TPL_SRC.indexOf("cp-picker") >= 0 && TPL_SRC.indexOf("cp-hex") >= 0 && TPL_SRC.indexOf("cp-random") >= 0, "模板含基色控件");

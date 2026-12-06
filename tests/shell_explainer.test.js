@@ -279,7 +279,7 @@ ok(GO_SRC.indexOf("\"shell_explainer\"") > GO_SRC.indexOf("\"git_cheatsheet\"") 
 
 /* ---------- 11. 模板：SEO/真限制/控件/互链/零外部资源 ---------- */
 has(TPL_SRC, "{{define \"shell_explainer\"}}", "模板：define shell_explainer");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/shell-explainer", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/shell-explainer", "模板 canonical 含新 Path");
 has(TPL_SRC, "Shell 命令解释器", "模板：标题含工具名");
 has(TPL_SRC, "explainshell", "模板：SEO 关键词 explainshell");
 has(TPL_SRC, "五条真限制", "模板：五条真限制标题");
@@ -307,7 +307,7 @@ notHas(TPL_SRC, "unpkg", "模板零 CDN：无 unpkg");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/shell-explainer") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/shell-explainer") !== -1, "模板 http link：仅自家 canonical");
 
 /* ---------- 12. 浏览器绑定源码级检查 ---------- */
 has(JS_SRC, "window.ShellExplainer", "导出：挂 window.ShellExplainer");

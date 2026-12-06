@@ -169,7 +169,7 @@ while ((mm = pathRe.exec(GO_SRC)) !== null) { if (!seen[mm[0]]) { seen[mm[0]] = 
 eq(pathCount, 328, "注册 Path 总数 282→283");
 
 /* ---------- 7. 模板：SEO/真限制/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/heart-rate-zones", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/heart-rate-zones", "模板 canonical 含新 Path");
 has(TPL_SRC, 'id="hrz-app"', "模板含应用根节点 hrz-app");
 has(TPL_SRC, 'id="hrz-age"', "模板含年龄输入 hrz-age");
 has(TPL_SRC, 'id="hrz-rest"', "模板含静息心率输入 hrz-rest");

@@ -143,7 +143,7 @@ has(ofdBlock, "OFD", "注册：Description 含 OFD");
 has(ofdBlock, "零上传", "注册：Description 含零上传");
 
 /* ---------- 11. 模板：SEO/真限制/互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/ofd-to-pdf", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/ofd-to-pdf", "模板 canonical 含新 Path");
 has(TPL_SRC, "OFD转PDF", "模板 SEO 关键词：OFD转PDF");
 has(TPL_SRC, "电子发票OFD转PDF", "模板 SEO 关键词：电子发票OFD转PDF");
 has(TPL_SRC, "OFD转PDF不上传", "模板 SEO 关键词：OFD转PDF不上传");
@@ -170,7 +170,7 @@ ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外�
 var httpLinks = (TPL_SRC.match(/<link[^>]*href="(http[^"]*)"/g) || []).map(function (t) {
   return t.replace(/^.*href="/, "").replace(/"$/, "");
 });
-ok(httpLinks.every(function (u) { return u.indexOf("johnkingzcq123.xyz") !== -1; }),
+ok(httpLinks.every(function (u) { return u.indexOf("it-tool.eu.cc") !== -1; }),
   "模板零外部样式：http link 仅 canonical 自家域名");
 
 /* ---------- 12. JS 零网络 / vendor 许可证 ---------- */

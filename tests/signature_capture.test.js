@@ -146,7 +146,7 @@ eq(Object.keys(pathCount).length, 328, "注册 Path 总数 309→310");
 ok(JS_SRC.indexOf("fetch(") === -1 && JS_SRC.indexOf("XMLHttpRequest") === -1,
   "JS 零 fetch/XHR");
 ok(!/src="https?:\/\//.test(TPL_SRC), "模板无外部脚本引用");
-ok(!/href="https?:\/\/(?!www\.johnkingzcq123\.xyz)/.test(TPL_SRC), "模板无外部超链接");
+ok(!/href="https?:\/\/(?!www\.it-tool\.eu\.cc)/.test(TPL_SRC), "模板无外部超链接");
 ok(TPL_SRC.indexOf('src="/tools/static/js/signature_capture.js') !== -1, "模板引用本工具 JS");
 
 /* ---------- 9. 真限制四条页面明示 ---------- */

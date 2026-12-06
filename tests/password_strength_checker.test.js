@@ -280,7 +280,7 @@ has(entryBlock, "New:         true", "注册：New: true");
 has(entryBlock, 'Category:    "加密解密"', "注册：类目 加密解密");
 
 /* ---------- 12. 模板：SEO/真限制/隐私属性/互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/password-strength-checker", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/password-strength-checker", "模板 canonical 含新 Path");
 has(TPL_SRC, "密码强度检测", "模板 SEO 关键词：密码强度检测");
 has(TPL_SRC, "密码强度测试", "模板 SEO 关键词：密码强度测试");
 has(TPL_SRC, "密码安全吗", "模板 SEO 关键词：密码安全吗");
@@ -304,7 +304,7 @@ ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外�
 var httpLinks = (TPL_SRC.match(/<link[^>]*href="(http[^"]*)"/g) || []).map(function (t) {
   return t.replace(/^.*href="/, "").replace(/"$/, "");
 });
-ok(httpLinks.every(function (u) { return u.indexOf("johnkingzcq123.xyz") !== -1; }),
+ok(httpLinks.every(function (u) { return u.indexOf("it-tool.eu.cc") !== -1; }),
   "模板零外部样式：http link 仅 canonical 自家域名");
 has(TPL_SRC, "aria-label", "模板：含 aria 无障碍标签");
 has(TPL_SRC, "prefers-reduced-motion", "模板：动画可减弱媒体查询");

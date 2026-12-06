@@ -164,8 +164,8 @@ var JS_SRC = fs.readFileSync(path.join(ROOT, "static", "js", "hashtag-generator.
 var FWD_TPL = fs.readFileSync(path.join(ROOT, "templates", "forbidden_word_detector.html"), "utf8");
 var OG_TPL = fs.readFileSync(path.join(ROOT, "templates", "og_card_preview.html"), "utf8");
 has(TPL_SRC, "{{define \"hashtag_generator\"}}", "模板 define 名与路由 hashtag-generator 对应");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/hashtag-generator", "模板 canonical 含新 Path");
-has(TPL_SRC, '"url":"https://www.johnkingzcq123.xyz/tools/hashtag-generator"', "模板 JSON-LD 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/hashtag-generator", "模板 canonical 含新 Path");
+has(TPL_SRC, '"url":"https://www.it-tool.eu.cc/tools/hashtag-generator"', "模板 JSON-LD 含新 Path");
 has(TPL_SRC, "社媒标签生成器", "模板 SEO：标题含社媒标签生成器");
 has(TPL_SRC, "hashtag generator", "模板 SEO：含英文 hashtag generator");
 has(TPL_SRC, "hashtag-generator.js", "模板引入 hashtag-generator.js");

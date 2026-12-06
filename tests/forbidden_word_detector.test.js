@@ -170,7 +170,7 @@ while ((m2 = pathRe.exec(GO_SRC)) !== null) { if (!seen2[m2[0]]) { seen2[m2[0]] 
 eq(pathCount, 328, "注册 Path 总数 309→310");
 
 /* ---------- 10. 模板：真限制/互链/零网络 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/forbidden-word-detector", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/forbidden-word-detector", "模板 canonical 含新 Path");
 has(TPL_SRC, "不构成法律意见", "真限制①：非法律意见");
 has(TPL_SRC, "词库版本 v1.0", "真限制②：词库版本 v1.0 滞后");
 has(TPL_SRC, "合规责任由发布者承担", "真限制③：合规责任在发布者");
@@ -182,7 +182,7 @@ has(TPL_SRC, "fwd-input", "模板含文案输入框 fwd-input");
 has(TPL_SRC, "fwd-highlight", "模板含原文高亮区 fwd-highlight");
 has(TPL_SRC, "fwd-masked", "模板含脱敏版输出区 fwd-masked");
 has(TPL_SRC, "forbidden_word_detector.js?v=1", "模板引用外部 JS");
-has(TPL_SRC, '"url":"https://www.johnkingzcq123.xyz/tools/forbidden-word-detector"', "模板 JSON-LD 含新 Path");
+has(TPL_SRC, '"url":"https://www.it-tool.eu.cc/tools/forbidden-word-detector"', "模板 JSON-LD 含新 Path");
 notHas(JS_SRC, "fetch(", "零网络：JS 无 fetch 调用");
 notHas(JS_SRC, "XMLHttpRequest", "零网络：JS 无 XHR");
 notHas(TPL_SRC, "fonts.googleapis", "模板零 CDN");

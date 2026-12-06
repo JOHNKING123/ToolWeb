@@ -121,7 +121,7 @@ eq(extScripts, 0, "零外部脚本：模板无 https 外部 script");
 has(TPL, "只做字符串层面的转义与反转义、不做整份 JSON 格式化与校验", "真限制：模板含只做字符串层转义文案");
 has(TPL, "默认与 JSON.stringify 一致", "真限制：模板含默认口径文案");
 has(TPL, "中文与斜杠默认不转义", "真限制：模板含中文与斜杠默认不转义文案");
-has(TPL, "https://www.johnkingzcq123.xyz/tools/json-string-escaper", "SEO：模板含 canonical 链接");
+has(TPL, "https://www.it-tool.eu.cc/tools/json-string-escaper", "SEO：模板含 canonical 链接");
 has(TPL, "/tools/json-parser", "互链：模板含 JSON 解析器");
 has(TPL, "jse-input", "模板：含原文本输入框");
 has(TPL, "jse-result", "模板：含结果区");

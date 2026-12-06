@@ -275,7 +275,7 @@ var EXPECT_SERVICE = [
     contains(tpl, 'rel="canonical"', "SEO：canonical");
     contains(tpl, 'property="og:title"', "SEO：OG title");
     contains(tpl, "application/ld+json", "SEO：JSON-LD");
-    contains(tpl, "https://www.johnkingzcq123.xyz/tools/compose-to-k8s", "SEO：canonical/OG URL 为新 Path");
+    contains(tpl, "https://www.it-tool.eu.cc/tools/compose-to-k8s", "SEO：canonical/OG URL 为新 Path");
     contains(tpl, ">settings_applications<", "标题图标 settings_applications");
     /* 真限制三条（页面明示） */
     contains(tpl, "仅映射常用字段子集", "真限制①：仅映射常用字段子集");

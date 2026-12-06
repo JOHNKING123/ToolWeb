@@ -194,7 +194,7 @@ ok(GO_SRC.indexOf('"moodboard"') > GO_SRC.indexOf('"photo_collage"') &&
 GO_SRC.indexOf('"moodboard"') < GO_SRC.indexOf('"exif_strip"'), "注册：紧邻 photo_collage（在其后、exif_strip 之前）");
 
 /* ---------- 11. 模板：SEO/真限制/控件/互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/moodboard", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/moodboard", "模板 canonical 含新 Path");
 has(TPL_SRC, "灵感板", "模板：标题含工具名");
 has(TPL_SRC, "灵感板,moodboard,拼贴板,设计灵感收集,灵感收集板", "模板 SEO：五关键词齐全");
 has(TPL_SRC, "真限制", "模板：真限制章节");
@@ -232,7 +232,7 @@ notHas(TPL_SRC, "fonts.googleapis", "模板零 CDN：无外部字体");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/moodboard") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/moodboard") !== -1, "模板 http link：仅自家 canonical");
 ok((TPL_SRC.match(/<img[^>]*src="http/g) || []).length === 0, "模板零外部图片：无 http img src");
 
 console.log("moodboard: pass=" + pass + " fail=" + fail + "，共 " + (pass + fail) + " 断言");

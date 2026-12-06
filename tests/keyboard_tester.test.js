@@ -161,7 +161,7 @@ while ((m = pathRe.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = tru
 eq(pathCount, 328, "注册 Path 总数 309→310");
 
 /* ---------- 8. 模板：真限制/互链/SEO ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/keyboard-tester", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/keyboard-tester", "模板 canonical 含新 Path");
 has(TPL_SRC, "系统级组合键捕获不到", "真限制①：系统级组合键");
 has(TPL_SRC, "Fn 键与多媒体键的行为因键盘型号", "真限制②：Fn/多媒体键因键盘而异");
 has(TPL_SRC, "需手动切换布局", "真限制③：手动切换布局");

@@ -134,7 +134,7 @@ while ((mm = pathRe.exec(GO_SRC)) !== null) {
 }
 eq(pathCount, 328, "注册总数 309→310 Path");
 ok(JS_SRC.indexOf("fetch(") < 0 && JS_SRC.indexOf("XMLHttpRequest") < 0, "JS 零 fetch/XHR");
-ok(TPL_SRC.indexOf("http://") < 0 || TPL_SRC.indexOf("http://") === TPL_SRC.indexOf("https://www.johnkingzcq123.xyz"), "模板无外部 http 链接（除 canonical 外）");
+ok(TPL_SRC.indexOf("http://") < 0 || TPL_SRC.indexOf("http://") === TPL_SRC.indexOf("https://www.it-tool.eu.cc"), "模板无外部 http 链接（除 canonical 外）");
 ok(TPL_SRC.indexOf("cdnjs") < 0 && TPL_SRC.indexOf("jsdelivr") < 0 && TPL_SRC.indexOf("googleapis") < 0, "模板零 CDN");
 ok(TPL_SRC.indexOf("只做常用子集") >= 0, "页面可见真限制：只做常用子集");
 ok(TPL_SRC.indexOf("不支持过滤") >= 0, "页面可见真限制：不支持过滤");

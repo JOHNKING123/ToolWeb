@@ -165,7 +165,7 @@ function throwsField(fn, field, name) {
 (function () {
     var tplSrc = fs.readFileSync(path.join(ROOT, "templates", "long_image_slice.html"), "utf8");
     contains(tplSrc, '{{define "long_image_slice"}}', "模板 define 名与路由 long-image-slice 对应");
-    contains(tplSrc, "https://www.johnkingzcq123.xyz/tools/long-image-slice", "模板 canonical 含新 Path");
+    contains(tplSrc, "https://www.it-tool.eu.cc/tools/long-image-slice", "模板 canonical 含新 Path");
     contains(tplSrc, "<title>长图切片器", "SEO：Title 含工具名");
     contains(tplSrc, 'name="description"', "SEO：Description meta");
     contains(tplSrc, 'name="keywords"', "SEO：Keywords meta");
@@ -174,7 +174,7 @@ function throwsField(fn, field, name) {
     contains(tplSrc, "微信小红书发图切图", "SEO：Keywords 含微信小红书发图切图");
     contains(tplSrc, "long image splitter", "SEO：Keywords 含 long image splitter");
     contains(tplSrc, 'property="og:title"', "SEO：OG title");
-    contains(tplSrc, 'property="og:url" content="https://www.johnkingzcq123.xyz/tools/long-image-slice"', "SEO：OG url");
+    contains(tplSrc, 'property="og:url" content="https://www.it-tool.eu.cc/tools/long-image-slice"', "SEO：OG url");
     contains(tplSrc, "智能避字是启发式", "真限制①：智能避字启发式＋人工复核");
     contains(tplSrc, "不会上传到任何服务器", "真限制②：纯本地不上传");
     contains(tplSrc, "≤30MP", "真限制③：大图内存上限 30MP");

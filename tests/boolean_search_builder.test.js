@@ -111,7 +111,7 @@ ok(TPL_SRC.indexOf("请按需改写") >= 0, "页面含请按需改写提示");
 ok(TPL_SRC.indexOf("data-template=\"sourcing\"") >= 0, "页面有招聘寻访模板按钮");
 ok(TPL_SRC.indexOf("data-template=\"academic\"") >= 0, "页面有学术检索模板按钮");
 ok(TPL_SRC.indexOf("data-template=\"jobseek\"") >= 0, "页面有求职检索模板按钮");
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/boolean-search-builder") >= 0, "canonical 正确");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/boolean-search-builder") >= 0, "canonical 正确");
 ok(TPL_SRC.indexOf("/tools/search-router") >= 0, "相关工具互链社区搜索聚合器");
 ok(TPL_SRC.indexOf("精准找到") < 0, "无精准找到类承诺文案");
 ok(TPL_SRC.indexOf("overflow-x:auto") >= 0, "长查询串小屏横向滚动样式");

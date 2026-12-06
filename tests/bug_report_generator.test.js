@@ -120,7 +120,7 @@ notHas(SRC, "http://", "零网络：JS 无 http 链接");
 notHas(TPL, "fonts.googleapis", "零 CDN：模板无 Google Fonts 外链");
 notHas(TPL, "cdn.", "零 CDN：模板无 CDN 域名");
 notHas(TPL, "<script src=\"http", "零 CDN：模板无外链脚本");
-has(TPL, "https://www.johnkingzcq123.xyz/tools/bug-report-generator", "SEO：canonical 与页面链接一致");
+has(TPL, "https://www.it-tool.eu.cc/tools/bug-report-generator", "SEO：canonical 与页面链接一致");
 
 /* ---------- 9. 模板真限制文案与互链 ---------- */
 has(TPL, "只生成报告文本、不提交到任何 issue 系统、不做缺陷跟踪", "真限制：只生成不提交不跟踪文案");

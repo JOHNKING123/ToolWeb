@@ -203,7 +203,7 @@ has(TPL_SRC, "只处理你主动粘贴的文本", "模板：真限制只处理�
 has(TPL_SRC, "/tools/regex-tester", "互链：正则表达式测试");
 has(TPL_SRC, "/tools/text-diff", "互链：文本比较");
 notHas(TPL_SRC, "/tools/csv-json", "互链：不与 CSV⇄JSON 互链");
-has(TPL_SRC, 'href="https://www.johnkingzcq123.xyz/tools/text-info-extractor"', "模板：canonical");
+has(TPL_SRC, 'href="https://www.it-tool.eu.cc/tools/text-info-extractor"', "模板：canonical");
 has(TPL_SRC, "text_info_extractor.js", "模板：引用本工具 JS");
 notHas(TPL_SRC, 'src="http', "模板：无外部 CDN 脚本");
 ok(/id="tie-input"/.test(TPL_SRC), "模板：输入框齐全");

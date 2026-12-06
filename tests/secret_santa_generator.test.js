@@ -158,7 +158,7 @@ ok(pathCount >= 179, "注册：Path 总数 ≥179（实得 " + pathCount + "）"
 ok(TPL_SRC.indexOf('{{define "secret_santa_generator"}}') !== -1, "模板：define 名与路由映射一致");
 ok(TPL_SRC.indexOf("/tools/annual-lottery") !== -1, "模板：互链年会大屏抽奖");
 ok(TPL_SRC.indexOf("random-decision") === -1, "模板：不与随机决策器硬凑互链");
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/secret-santa-generator") !== -1, "SEO：canonical 正确");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/secret-santa-generator") !== -1, "SEO：canonical 正确");
 ok(TPL_SRC.indexOf("仅限单设备单会话") !== -1, "真限制：页面含单设备单会话文案");
 ok(TPL_SRC.indexOf("无私密链接") !== -1, "真限制：页面含无私密链接文案");
 ok(TPL_SRC.indexOf("不上传") !== -1, "真限制：页面含不上传文案");

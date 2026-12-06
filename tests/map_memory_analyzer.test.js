@@ -112,7 +112,7 @@ ok(/ID:\s*"map_memory_analyzer"[\s\S]{0,800}?Category:\s*"开发工具"/.test(GO
 ok(/ID:\s*"map_memory_analyzer"[\s\S]{0,800}?New:\s*true/.test(GO_SRC), "map_memory_analyzer New:true");
 ok(/ID:\s*"map_memory_analyzer"[\s\S]{0,800}?Icon:\s*"analytics"/.test(GO_SRC), "map_memory_analyzer Icon:analytics");
 ok(/{{define "map_memory_analyzer"}}/.test(TPL_SRC), "模板 define map_memory_analyzer");
-ok(/https:\/\/www\.johnkingzcq123\.xyz\/tools\/map-memory-analyzer/.test(TPL_SRC), "模板 canonical");
+ok(/https:\/\/www\.it-tool\.eu\.cc\/tools\/map-memory-analyzer/.test(TPL_SRC), "模板 canonical");
 var paths = GO_SRC.match(/"\/tools\/[^"]+"/g) || [];
 ok(new Set(paths).size === 328, "全量 Path 数 309→310（历史遗留陈旧断言已同步（实得 " + new Set(paths).size + "）");
 

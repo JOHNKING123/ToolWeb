@@ -248,7 +248,7 @@ while ((hm = hre.exec(TPL_SRC)) !== null) {
   hrefs[hm[1]] = true;
 }
 eq(badLinks.length, 0, "互链仅含图片压缩、图片格式转换、在线录屏工具与 GIF 合成器" + (badLinks.length ? "（多余：" + badLinks.join(",") + "）" : ""));
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/gif-compress") >= 0, "模板含 canonical/OG 链接");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/gif-compress") >= 0, "模板含 canonical/OG 链接");
 ok(TPL_SRC.indexOf("载入示例") >= 0, "模板含载入示例入口");
 ok(TPL_SRC.indexOf("gif-compressed.gif") >= 0, "模板含下载文件名 gif-compressed.gif");
 

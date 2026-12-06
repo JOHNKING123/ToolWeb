@@ -221,7 +221,7 @@ lines.push('- [x] ' + e.item.text + '');
 }
 lines.push('');
 lines.push('> 说明：本清单为静态核对＋自评打分，不做真实联网检测；权重与 80 分阈值为经验参考值，非审计标准。');
-lines.push('> 由 ToolWeb 网站上线检查清单生成：https://www.johnkingzcq123.xyz/tools/launch-checklist');
+lines.push('> 由 ToolWeb 网站上线检查清单生成：https://www.it-tool.eu.cc/tools/launch-checklist');
 return lines.join('\n');
 }
 

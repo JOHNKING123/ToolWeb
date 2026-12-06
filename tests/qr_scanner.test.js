@@ -203,7 +203,7 @@ function throwsField(fn, field, name) {
     contains(tpl, 'rel="canonical"', "SEO：canonical");
     contains(tpl, 'property="og:title"', "SEO：OG title");
     contains(tpl, "application/ld+json", "SEO：JSON-LD");
-    contains(tpl, "https://www.johnkingzcq123.xyz/tools/qr-scanner", "SEO：canonical/OG URL 为新 Path");
+    contains(tpl, "https://www.it-tool.eu.cc/tools/qr-scanner", "SEO：canonical/OG URL 为新 Path");
     contains(tpl, ">center_focus_strong<", "标题图标 center_focus_strong");
     /* 真限制四条（页面明示） */
     contains(tpl, "仅识别标准 QR 码", "真限制①：仅识别标准 QR 码");

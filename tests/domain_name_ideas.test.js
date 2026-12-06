@@ -152,8 +152,8 @@ var JS_SRC = fs.readFileSync(path.join(ROOT, "static", "js", "domain-name-ideas.
 var DC_TPL = fs.readFileSync(path.join(ROOT, "templates", "domain_check.html"), "utf8");
 var SG_TPL = fs.readFileSync(path.join(ROOT, "templates", "slug_generator.html"), "utf8");
 has(TPL_SRC, "{{define \"domain_name_ideas\"}}", "模板 define 名与路由 domain-name-ideas 对应");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/domain-name-ideas", "模板 canonical 含新 Path");
-has(TPL_SRC, "\"url\":\"https://www.johnkingzcq123.xyz/tools/domain-name-ideas\"", "模板 JSON-LD 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/domain-name-ideas", "模板 canonical 含新 Path");
+has(TPL_SRC, "\"url\":\"https://www.it-tool.eu.cc/tools/domain-name-ideas\"", "模板 JSON-LD 含新 Path");
 has(TPL_SRC, "域名创意生成器", "模板 SEO：标题含域名创意生成器");
 has(TPL_SRC, "domain name ideas", "模板 SEO：含英文 domain name ideas");
 has(TPL_SRC, "domain-name-ideas.js", "模板引入 domain-name-ideas.js");

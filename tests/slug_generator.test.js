@@ -110,7 +110,7 @@ while ((m = pathRe.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = tru
 eq(pathCount, 328, "注册 Path 总数 309→310");
 
 /* ---------- 7. 模板：真限制/互链/零网络 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/slug-generator", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/slug-generator", "模板 canonical 含新 Path");
 has(TPL_SRC, "表外字删除须人工复核", "真限制①：拼音表外字删除须人工复核");
 has(TPL_SRC, "仅规范化 URL 路径片段", "真限制②：仅规范化 URL 路径片段");
 has(TPL_SRC, "纯前端本地生成", "真限制③：纯前端本地生成");
@@ -122,7 +122,7 @@ has(TPL_SRC, "sg-output", "模板含实时预览 sg-output");
 has(TPL_SRC, "sg-batch-input", "模板含批量输入区 sg-batch-input");
 has(TPL_SRC, "sg-batch-output", "模板含批量结果区 sg-batch-output");
 has(TPL_SRC, "slug_generator.js?v=1", "模板引用外部 JS");
-has(TPL_SRC, '"url":"https://www.johnkingzcq123.xyz/tools/slug-generator"', "模板 JSON-LD 含新 Path");
+has(TPL_SRC, '"url":"https://www.it-tool.eu.cc/tools/slug-generator"', "模板 JSON-LD 含新 Path");
 has(OG_TPL, "/tools/slug-generator", "双向互链：OG 模板回链 Slug 生成器");
 notHas(JS_SRC, "fetch(", "零网络：JS 无 fetch 调用");
 notHas(JS_SRC, "XMLHttpRequest", "零网络：JS 无 XHR");

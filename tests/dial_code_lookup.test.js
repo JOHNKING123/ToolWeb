@@ -196,7 +196,7 @@ ok(GO_SRC.indexOf("\"dial_code_lookup\"") > GO_SRC.indexOf("\"ip-lookup\"") &&
 
 /* ---------- 8. 模板：SEO/真限制/控件/互链/零外部资源 ---------- */
 has(TPL_SRC, "{{define \"dial_code_lookup\"}}", "模板：define dial_code_lookup");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/dial-code-lookup", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/dial-code-lookup", "模板 canonical 含新 Path");
 has(TPL_SRC, "国际电话区号查询", "模板：标题含工具名");
 has(TPL_SRC, "国际电话区号", "模板：SEO 关键词 国际电话区号");
 has(TPL_SRC, "国家区号查询", "模板：SEO 关键词 国家区号查询");
@@ -238,7 +238,7 @@ notHas(TPL_SRC, "jsdelivr", "模板零 CDN：无 jsdelivr");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/dial-code-lookup") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/dial-code-lookup") !== -1, "模板 http link：仅自家 canonical");
 has(TPL_SRC, "/tools/static/js/dial_code_lookup.js", "模板：加载本站 JS");
 
 /* ---------- 9. JS 源码与浏览器绑定检查 ---------- */

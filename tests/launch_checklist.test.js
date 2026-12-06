@@ -178,8 +178,8 @@ while ((m = re.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = true; p
 eq(pathCount, 328, "注册 Path 总数 309→310");
 ok(JS_SRC.indexOf("fetch(") < 0 && JS_SRC.indexOf("XMLHttpRequest") < 0, "JS 零 fetch/XHR");
 notHas(TPL_SRC, 'src="http', "模板无外部脚本引用");
-ok(!/href="https?:\/\/(?!www\.johnkingzcq123\.xyz)/.test(TPL_SRC), "模板无外部超链接（站内 canonical 除外）");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/launch-checklist", "canonical 正确");
+ok(!/href="https?:\/\/(?!www\.it-tool\.eu\.cc)/.test(TPL_SRC), "模板无外部超链接（站内 canonical 除外）");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/launch-checklist", "canonical 正确");
 has(TPL_SRC, "og:title", "含 OG 标签");
 has(TPL_SRC, "application/ld+json", "含 JSON-LD");
 has(JS_SRC, "localStorage", "JS 含 localStorage 进度持久");

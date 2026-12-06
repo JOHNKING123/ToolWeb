@@ -88,7 +88,7 @@ has(html, "不处理代码文本", "页面可见：不处理代码文本");
 has(html, "只导出 PNG", "页面可见：只导出 PNG");
 has(html, "/tools/image-annotator", "互链图片标注");
 has(html, "/tools/code-screenshot-beautifier", "互链代码截图美化器");
-has(html, "https://www.johnkingzcq123.xyz/tools/screenshot-beautifier", "canonical 正确");
+has(html, "https://www.it-tool.eu.cc/tools/screenshot-beautifier", "canonical 正确");
 notHas(html, "gzip", "不硬凑未交付 Gzip 解码器");
 notHas(html, "电台", "不硬凑未交付在线电台");
 var js = fs.readFileSync("static/js/screenshot_beautifier.js", "utf8");

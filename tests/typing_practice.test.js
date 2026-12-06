@@ -185,7 +185,7 @@ while ((m = pathRe.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = tru
 eq(pathCount, 328, "注册 Path 总数 297→298");
 
 /* ---------- 11. 模板：SEO/真限制/互链/零网络/无障碍 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/typing-practice", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/typing-practice", "模板 canonical 含新 Path");
 has(TPL_SRC, 'id="tp-app"', "模板含应用根节点 tp-app");
 has(TPL_SRC, 'id="tp-input"', "模板含输入区 tp-input");
 has(TPL_SRC, 'id="tp-text"', "模板含文本展示区 tp-text");
@@ -216,7 +216,7 @@ ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外�
 var httpLinks = (TPL_SRC.match(/<link[^>]*href="(http[^"]*)"/g) || []).map(function (t) {
   return t.replace(/^.*href="/, "").replace(/"$/, "");
 });
-ok(httpLinks.every(function (u) { return u.indexOf("johnkingzcq123.xyz") !== -1; }),
+ok(httpLinks.every(function (u) { return u.indexOf("it-tool.eu.cc") !== -1; }),
   "模板零外部样式：http link 仅 canonical 自家域名");
 has(FC_TPL, "/tools/typing-practice", "双向互链：闪卡模板链向打字练习");
 has(SN_TPL, "/tools/typing-practice", "双向互链：学习笔记模板链向打字练习");

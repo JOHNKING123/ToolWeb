@@ -211,7 +211,7 @@ var tplPath = path.join(__dirname, "../templates/code_screenshot_beautifier.html
 ok(fs.existsSync(tplPath), "模板文件存在");
 var tpl = fs.readFileSync(tplPath, "utf8");
 ok(tpl.indexOf('{{define "code_screenshot_beautifier"}}') >= 0, "模板 define 名正确");
-ok(tpl.indexOf("https://www.johnkingzcq123.xyz/tools/code-screenshot-beautifier") >= 0, "canonical/OG 地址正确");
+ok(tpl.indexOf("https://www.it-tool.eu.cc/tools/code-screenshot-beautifier") >= 0, "canonical/OG 地址正确");
 ok(tpl.indexOf('<link rel="canonical"') >= 0, "含 canonical 标签");
 ok(tpl.indexOf('"@type":"SoftwareApplication"') >= 0, "含 JSON-LD SoftwareApplication");
 ok(tpl.indexOf('property="og:title"') >= 0, "含 OG 标签");

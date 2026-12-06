@@ -161,7 +161,7 @@ has(TPL_SRC, "不保存密钥", "真限制：页面可见不保存密钥");
 has(TPL_SRC, "不做账号绑定与扫码", "真限制：页面可见不做账号绑定与扫码");
 has(TPL_SRC, "仅支持 HMAC-SHA1 与 30 秒周期", "真限制：页面可见仅 HMAC-SHA1 与 30 秒周期");
 has(TPL_SRC, "设备时间不准则码不对", "真限制：页面可见设备时间不准则码不对");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/totp-generator", "SEO：canonical 为 totp-generator 地址");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/totp-generator", "SEO：canonical 为 totp-generator 地址");
 notHas(JS_SRC, "fetch(", "零网络：JS 无 fetch 调用");
 notHas(TPL_SRC, "fetch(", "零网络：页面无 fetch 调用");
 notHas(JS_SRC, "XMLHttpRequest", "零网络：JS 无 XHR");

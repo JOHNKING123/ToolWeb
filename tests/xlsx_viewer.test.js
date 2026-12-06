@@ -291,7 +291,7 @@ has(TPL_SRC, "只做查看", "互链：分工明示只做查看");
 has(TPL_SRC, "表格数据一条龙", "互链：表格一条龙组合文案");
 
 /* ---------- 21. 模板：SEO 与基础 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/xlsx-viewer", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/xlsx-viewer", "模板 canonical 含新 Path");
 has(TPL_SRC, "Excel 在线查看", "SEO：含 Excel 在线查看");
 has(TPL_SRC, "XLSX 预览", "SEO：含 XLSX 预览");
 has(TPL_SRC, "在线打开 Excel", "SEO：含在线打开 Excel");

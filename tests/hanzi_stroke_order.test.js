@@ -265,7 +265,7 @@ ok(GO_SRC.indexOf("\"hanzi_stroke_order\"") > GO_SRC.indexOf("\"pinyin_converter
 
 /* ---------- 13. 模板：SEO/真限制/控件/互链/零外部资源 ---------- */
 has(TPL_SRC, "{{define \"hanzi_stroke_order\"}}", "模板：define hanzi_stroke_order");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/hanzi-stroke-order", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/hanzi-stroke-order", "模板 canonical 含新 Path");
 has(TPL_SRC, "汉字笔顺查询", "模板：标题含工具名");
 has(TPL_SRC, "汉字笔顺", "模板：SEO 关键词 汉字笔顺");
 has(TPL_SRC, "笔顺查询", "模板：SEO 关键词 笔顺查询");
@@ -317,7 +317,7 @@ notHas(TPL_SRC, "jsdelivr", "模板零 CDN：无 jsdelivr");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/hanzi-stroke-order") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/hanzi-stroke-order") !== -1, "模板 http link：仅自家 canonical");
 has(TPL_SRC, "/tools/static/js/hanzi_stroke_data.js", "模板：先加载笔顺数据 JS");
 has(TPL_SRC, "/tools/static/js/hanzi_stroke_order.js", "模板：加载本站 JS");
 ok(TPL_SRC.indexOf("hanzi_stroke_data.js") < TPL_SRC.indexOf("hanzi_stroke_order.js"), "模板：数据 JS 在主 JS 之前加载");

@@ -75,7 +75,7 @@ eq(M.buildMarkdownContent("标题", "第一行\n第二行"), "# 标题\n\n第一
 eq(M.buildTextContent("标题", ""), "标题\n\n", "txt 空正文仍保留标题行");
 
 /* ---------- 5. 模板静态检查 ---------- */
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/focus-writer") !== -1, "模板含 canonical/OG 链接");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/focus-writer") !== -1, "模板含 canonical/OG 链接");
 ok(TPL_SRC.indexOf("application/ld+json") !== -1, "模板含 JSON-LD");
 ok(TPL_SRC.indexOf("id=\"fw-title\"") !== -1, "模板含标题输入框");
 ok(TPL_SRC.indexOf("id=\"fw-body\"") !== -1, "模板含写作面");

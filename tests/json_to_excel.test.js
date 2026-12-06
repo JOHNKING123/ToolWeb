@@ -130,7 +130,7 @@ has(TPL_SRC, "/tools/paste-table-to-csv", "互链：paste_table_to_csv（网页�
 has(TPL_SRC, "表格数据一条龙", "互链：表格一条龙组合文案");
 
 /* ---------- 10. 模板：SEO 与基础 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/json-to-excel", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/json-to-excel", "模板 canonical 含新 Path");
 has(TPL_SRC, "JSON 转 Excel", "SEO：标题含 JSON 转 Excel");
 has(TPL_SRC, "json to excel", "SEO：含英文 json to excel");
 has(TPL_SRC, "JSON 数组转表格", "SEO：含 JSON 数组转表格");

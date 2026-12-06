@@ -186,7 +186,7 @@ has(entryBlock, "New:         true", "注册：New: true");
 has(entryBlock, 'Category:    "文字工具"', "注册：类目 文字工具");
 
 /* ---------- 11. 模板：SEO/真限制/控件/互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/font-pairing-preview", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/font-pairing-preview", "模板 canonical 含新 Path");
 has(TPL_SRC, "字体搭配", "模板 SEO 关键词：字体搭配");
 has(TPL_SRC, "标题正文字体搭配", "模板 SEO 关键词：标题正文字体搭配");
 has(TPL_SRC, "font pairing", "模板 SEO 关键词：font pairing");
@@ -213,7 +213,7 @@ ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外�
 var httpLinks = (TPL_SRC.match(/<link[^>]*href="(http[^"]*)"/g) || []).map(function (t) {
   return t.replace(/^.*href="/, "").replace(/"$/, "");
 });
-ok(httpLinks.every(function (u) { return u.indexOf("johnkingzcq123.xyz") !== -1; }),
+ok(httpLinks.every(function (u) { return u.indexOf("it-tool.eu.cc") !== -1; }),
   "模板零外部样式：http link 仅 canonical 自家域名");
 has(TPL_SRC, "aria-label", "模板：含 aria 无障碍标签");
 has(TPL_SRC, "prefers-reduced-motion", "模板：动画可减弱媒体查询");

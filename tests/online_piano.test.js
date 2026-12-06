@@ -163,7 +163,7 @@ eq(pathCount, 328, "注册 Path 总数 290→291");
 ok(GO_SRC.indexOf('ID:          "online_piano"') === GO_SRC.lastIndexOf('ID:          "online_piano"'), "注册：ID online_piano 无重复");
 
 /* ---------- 7. 模板：SEO/真限制/控件/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/online-piano", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/online-piano", "模板 canonical 含新 Path");
 has(TPL_SRC, '{{template "nav" .}}', "模板含导航 nav");
 has(TPL_SRC, 'id="op-app"', "模板含应用根节点 op-app");
 has(TPL_SRC, 'id="op-keys"', "模板含键盘容器 op-keys");

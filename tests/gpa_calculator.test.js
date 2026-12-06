@@ -210,7 +210,7 @@ while ((m = pathRe.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = tru
 eq(pathCount, 328, "注册 Path 总数 280→281");
 
 /* ---------- 14. 模板：SEO/真限制/互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/gpa-calculator", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/gpa-calculator", "模板 canonical 含新 Path");
 has(TPL_SRC, 'id="gpa-app"', "模板含应用根节点 gpa-app");
 has(TPL_SRC, 'id="gpa-algos"', "模板含算法选择容器 gpa-algos");
 has(TPL_SRC, 'id="gpa-tbody"', "模板含课程表 gpa-tbody");

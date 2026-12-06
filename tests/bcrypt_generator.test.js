@@ -130,7 +130,7 @@ ok(TPL_SRC.indexOf("仅供测试") !== -1 && TPL_SRC.indexOf("勿贴真实生产
 ok(TPL_SRC.indexOf("只做") !== -1 && TPL_SRC.indexOf("$2b$") !== -1, "真限制：只做 $2b$ 口径可见");
 ok(TPL_SRC.indexOf("不可逆") !== -1, "真限制：bcrypt 不可逆可见");
 ok(TPL_SRC.indexOf("不出浏览器") !== -1, "真限制：不出浏览器可见");
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/bcrypt-generator") !== -1, "SEO canonical 形如家族标准");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/bcrypt-generator") !== -1, "SEO canonical 形如家族标准");
 ok(JS_SRC.indexOf("fetch(") === -1 && JS_SRC.indexOf("XMLHttpRequest") === -1, "JS 零 fetch/XHR");
 ok(!/src="https?:\/\//.test(TPL_SRC), "模板零外部脚本（无 CDN）");
 ok(TPL_SRC.indexOf("/tools/static/vendor/bcrypt.min.js") !== -1, "模板加载本地 vendor bcrypt");

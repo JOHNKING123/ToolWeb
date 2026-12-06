@@ -159,7 +159,7 @@ has(TPL_SRC, "只覆盖 14 项常用核心选项子集", "真限制：仅核心�
 has(TPL_SRC, "只生成配置、不格式化代码", "真限制：只生成不格式化文案");
 has(TPL_SRC, "不读取、不解析现有配置", "真限制：不读取现有配置文案");
 has(TPL_SRC, "Prettier 3 口径", "真限制：Prettier 3 口径文案");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/prettier-config-generator", "SEO：canonical");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/prettier-config-generator", "SEO：canonical");
 has(TPL_SRC, "/tools/json-parser", "互链：含 JSON 解析器");
 notHas(TPL_SRC, "/tools/npmrc", "互链：不含未交付 .npmrc 工具");
 notHas(TPL_SRC, "/tools/gitattributes", "互链：不含未交付 .gitattributes 工具");

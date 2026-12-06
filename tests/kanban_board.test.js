@@ -304,7 +304,7 @@ eq(KB.escHtml('<a href="x">&\'test\''), "&lt;a href=&quot;x&quot;&gt;&amp;&#39;t
 deepEq(KB.PRIORITY_LABEL, { high: "高", medium: "中", low: "低" }, "优先级中文标签");
 
 /* ---------- 9. 模板与脚本静态检查 ---------- */
-ok(TPL.indexOf('href="https://www.johnkingzcq123.xyz/tools/kanban-board"') >= 0, "模板含 canonical");
+ok(TPL.indexOf('href="https://www.it-tool.eu.cc/tools/kanban-board"') >= 0, "模板含 canonical");
 ok(TPL.indexOf('id="kb-board"') >= 0, "模板含看板容器");
 ok(TPL.indexOf('id="kb-modal"') >= 0, "模板含卡片编辑弹窗");
 ok(TPL.indexOf('id="kb-search"') >= 0, "模板含搜索框");

@@ -170,7 +170,7 @@ has(TPL_SRC, "lorem-ipsum.html", "下载：HTML 下载名 lorem-ipsum.html");
 has(TPL_SRC, "复制失败", "复制：失败降级提示文案");
 has(TPL_SRC, "恢复默认", "模板：恢复默认按钮");
 has(TPL_SRC, "重新生成", "模板：重新生成按钮");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/lorem-ipsum-generator", "SEO：canonical 正确");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/lorem-ipsum-generator", "SEO：canonical 正确");
 
 console.log("lorem_ipsum_generator: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

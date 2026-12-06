@@ -246,7 +246,7 @@ ok(GO_SRC.indexOf("\"er_diagram_generator\"") > GO_SRC.indexOf("\"mermaid_diagra
 
 /* ---------- 11. 模板：SEO/真限制/控件/互链/本地 vendor/零外部资源 ---------- */
 has(TPL_SRC, "{{define \"er_diagram_generator\"}}", "模板：define er_diagram_generator");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/er-diagram-generator", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/er-diagram-generator", "模板 canonical 含新 Path");
 has(TPL_SRC, "数据库 ER 图生成器", "模板：标题含工具名");
 has(TPL_SRC, "erDiagram", "模板：SEO 关键词 erDiagram");
 has(TPL_SRC, "SQL转ER图", "模板：SEO 关键词 SQL转ER图");
@@ -282,7 +282,7 @@ notHas(TPL_SRC, "jsdelivr", "模板零 CDN：无 jsdelivr");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/er-diagram-generator") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/er-diagram-generator") !== -1, "模板 http link：仅自家 canonical");
 
 /* ---------- 12. vendor mermaid 10.9.3 ---------- */
 has(VENDOR_SRC, "10.9.3", "vendor：mermaid 10.9.3 版本标识");

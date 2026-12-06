@@ -170,7 +170,7 @@ function solidFrame(w, h, r, g, b, delayMs) {
     contains(tpl, "<title>GIF 合成器", "SEO：title");
     contains(tpl, 'name="description"', "SEO：description");
     contains(tpl, 'name="keywords"', "SEO：keywords");
-    contains(tpl, 'rel="canonical" href="https://www.johnkingzcq123.xyz/tools/gif-maker"', "SEO：canonical");
+    contains(tpl, 'rel="canonical" href="https://www.it-tool.eu.cc/tools/gif-maker"', "SEO：canonical");
     contains(tpl, 'property="og:title"', "SEO：og:title");
     contains(tpl, 'application/ld+json', "SEO：JSON-LD");
     /* 真限制四条 */

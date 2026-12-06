@@ -205,7 +205,7 @@ ok(jsSrc.indexOf("XMLHttpRequest") === -1, "源码无 XMLHttpRequest");
 ok(jsSrc.indexOf("WebSocket") === -1, "源码无 WebSocket");
 ok(jsSrc.indexOf("EventSource") === -1, "源码无 EventSource");
 ok(jsSrc.indexOf("navigator.sendBeacon") === -1, "源码无 sendBeacon");
-ok(!/https?:\/\/(?!www\.johnkingzcq123\.xyz)[a-z0-9]/i.test(jsSrc.replace(/www\.johnkingzcq123\.xyz/g, "")), "源码无外部 URL（canonical 除外在模板）");
+ok(!/https?:\/\/(?!www\.it-tool\.eu\.cc)[a-z0-9]/i.test(jsSrc.replace(/www\.it-tool\.eu\.cc/g, "")), "源码无外部 URL（canonical 除外在模板）");
 
 console.log("\n通过 " + pass + "，失败 " + fail);
 process.exit(fail ? 1 : 0);

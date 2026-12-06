@@ -131,7 +131,7 @@ var regBlock = GO_SRC.split('"sqlite_viewer"')[1].split("},")[0];
 ok(/SQLite viewer/i.test(regBlock), "Description 中英文双语（含英文）");
 ok(regBlock.indexOf("零上传") !== -1, "Description 含零上传声明");
 ok(/{{define "sqlite_viewer"}}/.test(TPL_SRC), "模板 define sqlite_viewer");
-ok(/https:\/\/www\.johnkingzcq123\.xyz\/tools\/sqlite-viewer/.test(TPL_SRC), "模板 canonical");
+ok(/https:\/\/www\.it-tool\.eu\.cc\/tools\/sqlite-viewer/.test(TPL_SRC), "模板 canonical");
 ok(/"@type":"SoftwareApplication"/.test(TPL_SRC), "JSON-LD SoftwareApplication");
 ok(/<meta property="og:title"/.test(TPL_SRC), "OG 标签");
 var paths = GO_SRC.match(/"\/tools\/[^"]+"/g) || [];

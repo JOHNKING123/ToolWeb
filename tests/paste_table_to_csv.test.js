@@ -165,7 +165,7 @@ function throwsField(fn, field, name) {
     contains(tpl, 'rel="canonical"', "SEO：canonical");
     contains(tpl, 'property="og:title"', "SEO：OG title");
     contains(tpl, "application/ld+json", "SEO：JSON-LD");
-    contains(tpl, "https://www.johnkingzcq123.xyz/tools/paste-table-to-csv", "SEO：canonical/OG URL 为新 Path");
+    contains(tpl, "https://www.it-tool.eu.cc/tools/paste-table-to-csv", "SEO：canonical/OG URL 为新 Path");
     contains(tpl, ">table_chart<", "标题图标 table_chart（23 轮：table→table_chart，字体内等价名）");
     /* 真限制三条（页面明示） */
     contains(tpl, "不直接解析 HTML DOM 表格复制", "真限制①：不直接解析 HTML DOM 表格复制");

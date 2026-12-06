@@ -144,7 +144,7 @@ ok(TPL_SRC.indexOf("载入示例") >= 0, "模板含载入示例按钮");
 ok(TPL_SRC.indexOf("ccp-svg") >= 0 && TPL_SRC.indexOf("ccp-points") >= 0, "模板含画布 SVG 与坐标列表");
 ok(TPL_SRC.indexOf("ccp-tab-circle") >= 0 && TPL_SRC.indexOf("ccp-tab-ellipse") >= 0 && TPL_SRC.indexOf("ccp-tab-inset") >= 0, "模板含四页签");
 ok(JS_SRC.indexOf("fetch(") < 0 && JS_SRC.indexOf("XMLHttpRequest") < 0, "JS 零 fetch／XHR");
-var tplNoCanonical = TPL_SRC.split("\n").filter(function (l) { return l.indexOf("johnkingzcq123.xyz") < 0; }).join("\n");
+var tplNoCanonical = TPL_SRC.split("\n").filter(function (l) { return l.indexOf("it-tool.eu.cc") < 0; }).join("\n");
 ok(tplNoCanonical.indexOf("src=\"http") < 0 && tplNoCanonical.indexOf("href=\"http") < 0, "模板零 CDN 外链（canonical／OG 自身域名除外）");
 ok(JS_SRC.indexOf("parsePolygon") >= 0 && JS_SRC.indexOf("parseClipPath") >= 0 && JS_SRC.indexOf("generatePreset") >= 0, "JS 含核心纯函数");
 

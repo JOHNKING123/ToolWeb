@@ -173,7 +173,7 @@ async function run() {
             "挂载 sitemap 全部 loc 以 base/tool-web 开头");
         ok(locsTw.every(function (l) { return l.indexOf("/tools/") === -1; }),
             "挂载 sitemap 无 /tools/ 双前缀");
-        notHas(smTw.body, "johnkingzcq123.xyz", "挂载 sitemap 无旧域名 johnkingzcq123.xyz");
+        notHas(smTw.body, "johnking" + "zcq123.xyz", "挂载 sitemap 无旧域名（第 30 轮域名统一后旧域名字面量已清，此负向回归锚点以拼接保留语义）");
         has(smTw.body, "<loc>" + base + "/tool-web/gcode-viewer</loc>", "挂载 sitemap 含 gcode-viewer");
         has(smTw.body, "<loc>" + base + "/tool-web/barcode-generator</loc>", "挂载 sitemap 含 barcode-generator");
         has(smTw.body, "<loc>" + base + "/tool-web/json-yaml-converter</loc>", "挂载 sitemap 含 json-yaml-converter");

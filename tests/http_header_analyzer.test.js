@@ -144,7 +144,7 @@ eq(extScripts, 0, "零外部脚本：模板无 https 外部 script");
 has(TPL, "只解析用户粘贴的文本、不主动抓取任何 URL", "真限制：模板含不抓取 URL 文案");
 has(TPL, "不做安全评分、不承诺合规结论", "真限制：模板含不评分文案");
 has(TPL, "释义仅供参考、规范语义以 RFC/MDN 为准", "真限制：模板含释义声明文案");
-has(TPL, "https://www.johnkingzcq123.xyz/tools/http-header-analyzer", "SEO：模板含 canonical 链接");
+has(TPL, "https://www.it-tool.eu.cc/tools/http-header-analyzer", "SEO：模板含 canonical 链接");
 has(TPL, "/tools/http-status-reference", "互链：模板含 HTTP 状态码速查");
 has(TPL, "hha-input", "模板：含输入框");
 has(TPL, "hha-copy", "模板：含复制按钮");

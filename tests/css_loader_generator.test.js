@@ -140,7 +140,7 @@ eq(Object.keys(pathCount).length, 328, "注册 Path 总数 309→310");
 ok(JS_SRC.indexOf("fetch(") === -1 && JS_SRC.indexOf("XMLHttpRequest") === -1,
   "JS 零 fetch/XHR");
 ok(!/src="https?:\/\//.test(TPL_SRC), "模板无外部脚本引用");
-ok(!/href="https?:\/\/(?!www\.johnkingzcq123\.xyz)/.test(TPL_SRC), "模板无外部超链接");
+ok(!/href="https?:\/\/(?!www\.it-tool\.eu\.cc)/.test(TPL_SRC), "模板无外部超链接");
 ok(TPL_SRC.indexOf("/tools/skeleton-screen-generator") !== -1, "模板互链骨架屏加载占位生成器");
 ok(TPL_SRC.indexOf("/tools/css-keyframe-generator") !== -1, "模板互链 CSS 动画关键帧生成器");
 ok(TPL_SRC.indexOf("/tools/css-button-generator") !== -1, "模板互链 CSS 按钮生成器");

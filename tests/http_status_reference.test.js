@@ -125,7 +125,7 @@ ok(!/\bfetch\s*\(/.test(SRC), "JS 无 fetch 调用");
 ok(SRC.indexOf("XMLHttpRequest") === -1, "JS 无 XMLHttpRequest");
 
 /* ---------- 12. 模板静态检查 ---------- */
-ok(TPL.indexOf('rel="canonical" href="https://www.johnkingzcq123.xyz/tools/http-status-reference"') !== -1, "canonical 正确");
+ok(TPL.indexOf('rel="canonical" href="https://www.it-tool.eu.cc/tools/http-status-reference"') !== -1, "canonical 正确");
 ok(TPL.indexOf("中文释义仅供参考，规范语义以 RFC/MDN 为准") !== -1, "释义声明完整");
 ok(TPL.indexOf("/tools/static/js/http_status_reference.js") !== -1, "引用 JS 文件");
 ok(TPL.indexOf("application/ld+json") !== -1, "JSON-LD 结构化数据");

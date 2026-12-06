@@ -187,7 +187,7 @@ ok(GO_SRC.indexOf('"metronome"') > GO_SRC.indexOf('"music_visualizer"') &&
 GO_SRC.indexOf('"metronome"') < GO_SRC.indexOf('"slowed_reverb"'), "注册：紧邻 music_visualizer（在其后、slowed_reverb 之前）");
 
 /* ---------- 11. 模板：SEO/真限制/控件/互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/metronome", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/metronome", "模板 canonical 含新 Path");
 has(TPL_SRC, "在线节拍器", "模板：标题含工具名");
 has(TPL_SRC, "在线节拍器,节拍器,metronome,BPM,节拍器在线", "模板 SEO：五关键词齐全");
 has(TPL_SRC, "真限制", "模板：真限制章节");
@@ -227,7 +227,7 @@ notHas(TPL_SRC, "fonts.googleapis", "模板零 CDN：无外部字体");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/metronome") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/metronome") !== -1, "模板 http link：仅自家 canonical");
 
 console.log("metronome: pass=" + pass + " fail=" + fail + "，共 " + (pass + fail) + " 断言");
 if (fail > 0) process.exit(1);

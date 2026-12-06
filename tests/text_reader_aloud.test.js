@@ -96,7 +96,7 @@ ok(TPL_SRC.indexOf('id="tra-pitch"') !== -1, "模板有音调滑杆");
 ok(TPL_SRC.indexOf('id="tra-voice"') !== -1, "模板有发音人下拉框");
 ok(TPL_SRC.indexOf('id="tra-text"') !== -1, "模板有文本输入区");
 ok(TPL_SRC.indexOf('id="tra-sentences"') !== -1, "模板有逐句列表容器");
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/text-reader-aloud") !== -1, "SEO canonical 正确");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/text-reader-aloud") !== -1, "SEO canonical 正确");
 ok(TPL_SRC.indexOf("application/ld+json") !== -1, "模板有 JSON-LD");
 ok(TPL_SRC.indexOf("只在线朗读") !== -1 && TPL_SRC.indexOf("无音频导出") !== -1, "真限制文案：只在线朗读、无音频导出可见");
 ok(TPL_SRC.indexOf("文本不出浏览器") !== -1, "真限制文案：文本不出浏览器可见");

@@ -137,7 +137,7 @@ while ((m = re.exec(GO_SRC)) !== null) { if (!seen[m[0]]) { seen[m[0]] = true; p
 eq(pathCount, 328, "注册 Path 总数 309→310");
 ok(JS_SRC.indexOf("fetch(") < 0 && JS_SRC.indexOf("XMLHttpRequest") < 0, "JS 零 fetch/XHR");
 ok(!/src="https?:\/\//.test(TPL_SRC), "模板无外部脚本/样式引用");
-ok(!/href="https?:\/\/(?!www\.johnkingzcq123\.xyz)/.test(TPL_SRC), "模板无外部超链接");
+ok(!/href="https?:\/\/(?!www\.it-tool\.eu\.cc)/.test(TPL_SRC), "模板无外部超链接");
 
 /* ---------- 10. 真限制四条页面明示 ---------- */
 ok(TPL_SRC.indexOf("64 位走 BigInt") >= 0, "模板含真限制：64 位走 BigInt");

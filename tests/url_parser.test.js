@@ -236,7 +236,7 @@ ok(TPL_SRC.indexOf("文本不出浏览器") !== -1, "模板含文本不出浏览
 ok(TPL_SRC.indexOf("掩码") !== -1, "模板含密码掩码文案");
 ok(TPL_SRC.indexOf("/tools/url-codec") !== -1, "模板互链 URL 编码/解码");
 ok(TPL_SRC.indexOf("/tools/url-tracker-cleaner") !== -1, "模板互链追踪参数清除器");
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/url-parser") !== -1, "模板 canonical");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/url-parser") !== -1, "模板 canonical");
 ok(JS_SRC.indexOf("fetch(") === -1, "JS 零 fetch 调用");
 ok(JS_SRC.indexOf("XMLHttpRequest") === -1, "JS 零 XHR 调用");
 ok(JS_SRC.indexOf("••••••••") !== -1, "JS 密码默认掩码");

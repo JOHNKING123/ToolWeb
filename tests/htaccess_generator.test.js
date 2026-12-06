@@ -184,7 +184,7 @@ ok(GO_SRC.indexOf('"/tools/htaccess-generator"') !== -1, "注册：categories.go
 ok(GO_SRC.indexOf('"settings"') !== -1, "注册：Icon settings");
 var pathCount = (GO_SRC.match(/"\/tools\/[^"]+"/g) || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).length;
 eq(pathCount, 328, "注册：Path 总数 309→310");
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/htaccess-generator") !== -1, "SEO：canonical 正确");
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/htaccess-generator") !== -1, "SEO：canonical 正确");
 ok(TPL_SRC.indexOf("仅 Apache 2.4") !== -1, "真限制：仅 Apache 2.4 可见");
 ok(TPL_SRC.indexOf("不适用 Nginx") !== -1, "真限制：不适用 Nginx 可见");
 ok(TPL_SRC.indexOf("AllowOverride 未开启不生效") !== -1, "真限制：AllowOverride 可见");

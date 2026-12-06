@@ -203,7 +203,7 @@ GO_SRC.indexOf('"model_3d_viewer"') < GO_SRC.indexOf('"csv_editor"'), "注册：
 
 /* ---------- 13. 模板：define/SEO/真限制/控件/互链/零外部资源 ---------- */
 has(TPL_SRC, '{{define "3d_model_viewer"}}', "模板 define 名与路由转换一致（/tools/3d-model-viewer→3d_model_viewer）");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/3d-model-viewer", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/3d-model-viewer", "模板 canonical 含新 Path");
 has(TPL_SRC, "3D 模型预览器", "模板：标题含工具名");
 has(TPL_SRC, "3D模型预览", "模板 SEO：关键词含 3D模型预览");
 has(TPL_SRC, "STL预览", "模板 SEO：关键词含 STL预览");
@@ -246,7 +246,7 @@ notHas(TPL_SRC, "fonts.googleapis", "模板零 CDN：无外部字体");
 ok((TPL_SRC.match(/<script[^>]*src="http/g) || []).length === 0, "模板零外部脚本：无 http script src");
 var httpLinks = TPL_SRC.match(/<link[^>]*href="http[^"]*"/g) || [];
 eq(httpLinks.length, 1, "模板 http link 仅 canonical 一条");
-ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.johnkingzcq123.xyz/tools/3d-model-viewer") !== -1, "模板 http link：仅自家 canonical");
+ok(httpLinks.length === 1 && httpLinks[0].indexOf("https://www.it-tool.eu.cc/tools/3d-model-viewer") !== -1, "模板 http link：仅自家 canonical");
 
 /* ---------- 14. vendor three.js r128 ---------- */
 eq(THREE.REVISION, "128", "vendor：three.min.js REVISION=128（pinned r128）");

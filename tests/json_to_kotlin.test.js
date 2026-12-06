@@ -189,8 +189,8 @@ var TPL_SRC = fs.readFileSync(path.join(ROOT, "templates", "json_to_kotlin.html"
 var JS_SRC = fs.readFileSync(path.join(ROOT, "static", "js", "json-to-kotlin.js"), "utf8");
 var TYPES_TPL = fs.readFileSync(path.join(ROOT, "templates", "json_to_types.html"), "utf8");
 has(TPL_SRC, "{{define \"json_to_kotlin\"}}", "模板 define 名与路由 json-to-kotlin 对应");
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/json-to-kotlin", "模板 canonical 含新 Path");
-has(TPL_SRC, '"url":"https://www.johnkingzcq123.xyz/tools/json-to-kotlin"', "模板 JSON-LD 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/json-to-kotlin", "模板 canonical 含新 Path");
+has(TPL_SRC, '"url":"https://www.it-tool.eu.cc/tools/json-to-kotlin"', "模板 JSON-LD 含新 Path");
 has(TPL_SRC, "JSON转Kotlin", "模板 SEO keywords 含 JSON转Kotlin");
 has(TPL_SRC, "kotlin data class generator", "模板 SEO keywords 含英文");
 has(TPL_SRC, "样本中为 null 的字段只能退为", "真限制①：样本驱动推断需对照 API 文档校对");

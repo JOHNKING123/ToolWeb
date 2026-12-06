@@ -218,7 +218,7 @@ ok(TPL_SRC.indexOf("部分字段取不到属正常") !== -1, "模板真限制：
 ok(TPL_SRC.indexOf("分享链接把 13 项数据原样编进 URL hash") !== -1, "模板真限制：分享链接即数据本身");
 ok(TPL_SRC.indexOf("/tools/user-agent-parser") !== -1, "模板互链 User-Agent 解析器");
 ok(TPL_SRC.indexOf("/tools/bug-report-generator") !== -1, "模板互链 Bug 报告生成器");
-ok(TPL_SRC.indexOf("https://www.johnkingzcq123.xyz/tools/browser-env-info") !== -1,
+ok(TPL_SRC.indexOf("https://www.it-tool.eu.cc/tools/browser-env-info") !== -1,
   "模板 canonical 指向 browser-env-info");
 ok(typeof M.buildEntries === "function" && typeof M.formatAsMarkdown === "function" &&
   typeof M.formatAsPlainText === "function" && typeof M.encodeShareFragment === "function" &&

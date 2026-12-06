@@ -168,7 +168,7 @@ function throwsField(fn, field, name) {
     contains(tpl, 'rel="canonical"', "SEO：canonical");
     contains(tpl, 'property="og:title"', "SEO：OG title");
     contains(tpl, "application/ld+json", "SEO：JSON-LD");
-    contains(tpl, "https://www.johnkingzcq123.xyz/tools/whatsapp-link-generator", "SEO：canonical/OG URL 为新 Path");
+    contains(tpl, "https://www.it-tool.eu.cc/tools/whatsapp-link-generator", "SEO：canonical/OG URL 为新 Path");
     contains(tpl, "sms", "标题图标 sms");
     /* 真限制三条（页面明示） */
     contains(tpl, "仅生成 wa.me 标准格式链接", "真限制①：仅生成标准格式");

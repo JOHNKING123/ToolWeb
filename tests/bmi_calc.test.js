@@ -155,7 +155,7 @@ while ((mm = pathRe.exec(GO_SRC)) !== null) { if (!seen[mm[0]]) { seen[mm[0]] = 
 eq(pathCount, 328, "注册 Path 总数 283→284");
 
 /* ---------- 7. 模板：SEO/真限制/双向互链/零外部资源 ---------- */
-has(TPL_SRC, "https://www.johnkingzcq123.xyz/tools/bmi-calc", "模板 canonical 含新 Path");
+has(TPL_SRC, "https://www.it-tool.eu.cc/tools/bmi-calc", "模板 canonical 含新 Path");
 has(TPL_SRC, 'id="bmi-app"', "模板含应用根节点 bmi-app");
 has(TPL_SRC, 'id="bmi-height"', "模板含身高输入 bmi-height");
 has(TPL_SRC, 'id="bmi-weight"', "模板含体重输入 bmi-weight");
