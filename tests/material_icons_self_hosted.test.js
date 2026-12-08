@@ -60,6 +60,14 @@
  * 无路由渲染）；含本地引用的模板 285→284、<span> 图标模板 21→20、
  * image_preview_modal 宿主清单 6→5，上列 5) 计数 14→13；本测试
  * 第 4 节预期值随实测更新，folder_managed 锚点不变。
+ * 体验打磨第 32 轮（2026-12-08）收尾：folder_managed 两处渲染点
+ * （tools/personal_tools.go 注册与 templates/personal_files.html
+ * H1）已替换为字体内等价名 folder，自托管图标集全覆盖（全站
+ * 431 个字面图标名全部在 ligature 集内）；替换名在集实证为同页
+ * JS 活路径（personal_files.html 以 i.material-icons 元素
+ * textContent='folder' 渲染目录图标）且 woff2 字节未变（SHA-256
+ * 锚点不变）；本测试第 7b 节随之反转为锚定其已清除，真实页面
+ * 模式 KNOWN_MISSING 清空。
  *
  * 运行：node tests/material_icons_self_hosted.test.js
  * 两种模式（自动选择，启动时打印）：
@@ -240,14 +248,37 @@ console.log("记录：56 个主动隐藏导航图标的无引用模板（有意�
 var categories = fs.readFileSync(path.join(ROOT, "tools", "categories.go"), "utf8");
 eq(count(categories, '"/tools/[^"]+"'), 328, "Path 总数 328 不变");
 
-/* ---------- 7b. 23 轮后唯一仍不在 ligature 集内的字面图标名 ---------- */
-/* fontTools 反向 cmap 解码 ligature 2234 条：全站 431 个字面图标名中仅
- * folder_managed 缺失（personal_files.html H1 与 personal_tools.go
- * 注册，个人文件页）；该页 /tools/personal/files 需登录（302），真
- * 浏览器探针无法在未登录态采样，故此处静态锚定其存在、留待 PM 另议，
- * 不放宽断言。 */
-ok(TPLS["personal_files.html"].indexOf("folder_managed") !== -1,
-  "唯一剩余缺失名 folder_managed 仍在 personal_files.html（23 轮范围外）");
+/* ---------- 7b. 32 轮收尾：最后一处字体外图标名已清除 ---------- */
+/* fontTools 反向 cmap 解码 ligature 2234 条：全站 431 个字面图标名中
+ * 原仅 folder_managed 缺失（personal_files.html H1 与
+ * personal_tools.go 注册，个人文件页）；32 轮（2026-12-08）已将
+ * 两处替换为字体内等价名 folder，自托管图标集全覆盖。替换名在集
+ * 实证：personal_files.html 同页 JS 以 i.material-icons 元素
+ * textContent='folder' 渲染目录图标（活路径，同字体同页面），且
+ * woff2 字节未变（第 2 节 SHA-256 锚点）。相关页面
+ * /tools/personal 与 /tools/personal/files 需登录（未登录 302），
+ * 真浏览器探针无法在未登录态采样，故此处以静态锚定为准：断言旧
+ * 名已清除、新名就位。 */
+ok(TPLS["personal_files.html"].indexOf("folder_managed") === -1,
+  "personal_files.html 不再含 folder_managed（32 轮已替换为 folder）");
+var pfH1 = '<i class="material-icons" style="color:#315fca">folder</i>个人文件管理';
+ok(TPLS["personal_files.html"].indexOf(pfH1) !== -1,
+  "personal_files.html H1 含 folder 精确片段：" + pfH1);
+eq(TPLS["personal_files.html"].split(pfH1).length - 1, 1,
+  "personal_files.html H1 folder 精确片段恰 1 处");
+var personalTools = fs.readFileSync(path.join(ROOT, "tools", "personal_tools.go"), "utf8");
+ok(personalTools.indexOf('"folder_managed"') === -1,
+  "personal_tools.go 不再含 \"folder_managed\"（32 轮已替换为 folder）");
+/* Icon 字段经 gofmt 对齐含多空格，故以容忍空白的正则匹配
+ * Icon: "folder"（而非逐字单空格匹配），并断言恰 1 处。 */
+ok(/Icon:\s*"folder"/.test(personalTools),
+  "personal_tools.go 含 Icon: \"folder\"（容忍空白正则 Icon:\\s*\"folder\"）");
+eq(count(personalTools, 'Icon:\\s*"folder"'), 1,
+  "personal_tools.go Icon: \"folder\" 恰 1 处");
+eq(count(personalTools, 'Icon:\\s*"devices"'), 1,
+  "personal_tools.go 另卡片 Icon: \"devices\" 不变（恰 1 处）");
+eq(count(personalTools, 'Icon:\\s*"content_paste"'), 1,
+  "personal_tools.go 另卡片 Icon: \"content_paste\" 不变（恰 1 处）");
 
 /* ---------- 8. 真实页面模式（环境变量提供实测数据时） ---------- */
 var probePath = process.env.MATERIAL_ICONS_PROBE_JSON;
@@ -266,10 +297,14 @@ if (probePath) {
       "图标 computed font-family 含 Material Icons：" + s.page + "（" + s.fontFamily + "）");
     ok(s.isGlyph === true, "图标为字形非字面文本：" + s.page + "（文本 " + JSON.stringify(s.text) + "）");
   });
-  /* 跳过的破损图标名必须全在已知缺失集内（23 轮后仅剩 folder_managed，
-   * 个人文件页，范围外；其余 5 个模板字面名与 14 个 categories.go 旧名
-   * 均已替换为字体内等价名，不应再被跳过） */
-  var KNOWN_MISSING = ["folder_managed"];
+  /* 跳过的破损图标名必须全在已知缺失集内：32 轮 folder_managed
+   * 两处已替换为 folder 后，已知缺失集清空——自托管图标集全覆盖，
+   * 不再有任何已知缺失豁免，跳过集必须为空（其余 5 个模板字面名
+   * 与 14 个 categories.go 旧名 23 轮已替换为字体内等价名，同样
+   * 不应再被跳过）。 */
+  var KNOWN_MISSING = [];
+  eq((probe.skippedBrokenIcons || []).length, 0,
+    "跳过的破损图标为 0（32 轮后 KNOWN_MISSING 清空，图标集全覆盖）");
   (probe.skippedBrokenIcons || []).forEach(function (b) {
     ok(KNOWN_MISSING.indexOf(b.icon) !== -1,
       "跳过的破损图标在已知缺失集内：" + b.page + "／" + b.icon);
@@ -277,9 +312,11 @@ if (probePath) {
   var skippedNames = (probe.skippedBrokenIcons || []).map(function (b) { return b.icon; });
   ok(skippedNames.indexOf("gauge") === -1, "抽查中不再跳过 gauge（23 轮已改 speed，字体内有此名）");
   ok(skippedNames.indexOf("database") === -1, "抽查中不再跳过 database（23 轮已改 storage，字体内有此名）");
-  /* folder_managed 不在抽查采样集内：其页 /tools/personal/files 需
-   * 登录（302），真浏览器探针无法在未登录态采样；该名的缺失性由
-   * fontTools ligature 解码锚定，并在第 7b 节静态锚定其存在。 */
+  /* folder（原 folder_managed，32 轮已替换）不在抽查采样集内：
+   * 其页 /tools/personal/files 需登录（302），真浏览器探针无法在
+   * 未登录态采样；替换后新名在集性由同页 JS 活路径与 woff2
+   * SHA-256 锚定，并在第 7b 节静态锚定旧名已清除、新名就位，
+   * 登录页以静态锚定为准。 */
   /* database 不在 20 个抽查页的采样集内（只在 sql-formatter 的 390px
    * 断言中记录：23 轮改名 storage 后该页 scrollWidth 已收敛到 390；
    * 其在字体内的存在性由 woff2 SHA-256 锚定——文件与 Google Fonts

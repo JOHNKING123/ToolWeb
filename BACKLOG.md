@@ -1,3 +1,58 @@
+# 体验巡检（2026-12-08 · 31 轮交付后复巡轮 · 第 32 轮候选）
+
+## 已知缺陷清单复核（BACKLOG 顶部＋近期轮次）
+- 31 轮 og 分享卡片全站补齐（98e9483）**已上线且复测通过**：本地 HEAD 与 origin/muse/dev-20260929 同为 98e9483（git fetch 成功）；模板 og:image／twitter:card 各 329 文件命中（328 工具页＋index 范本）；本地抽查 index／img-convert／json-parser／xml-formatter／aes 五页均含 og:image 与 twitter:card，挂载形态 /tool-web/json-parser 的 og:image 渲染为 https://www.it-tool.eu.cc/tool-web/static/images/og-image.png 且资产 GET 200（53,789 字节，IHDR 1200×630）；tests/og_card.test.js PASS 16354／FAIL 0、material_icons 61 通过 0 失败；sitemap `<loc>` 329 条不变；Path 总数 328 不变（tests/*.test.js 231 个文件）。
+- 任务书所列历史缺陷本轮代码级抽查**全部未复现（已修复）**：音乐可视化器换文件路径 stopPlayback＋stopRecording(true) 在位（static/js/music_visualizer.js:289-334）；sitemap.xml 本地 58,200 字节、329 条非空；色盲模拟检查器配色区代码在位、公网渲染无 undefined 字面（json-parser 正文 undefined 命中仅为 `typeof JSONEditor === 'undefined'` 守卫代码，非渲染文本）；GPA 文案「F→30」在位（gpa_calculator.html:134）；percentage_calc .pc-error 初始 display:none（percentage_calc.html:58）；Shell 解释器 --include 在 grep values 带值旗标集内（shell_explainer.js:39-40）；GB/T 7714 去尾句点守卫 stripTrailingDots 在位（gbt7714_reference_generator.js:111）。
+- 本轮静态基线：活工具页 viewport 缺失 0 页（4 个无 viewport 文件均为 home／image_preview_modal／nav／seo_base 非活页模板）；alert() 27 处／19 模板（附记量级不变）。
+
+## 今日 Top3 候选（全部线上实测／代码级验真，不提议新工具）
+1. **28 个活工具页缺 JSON-LD 结构化数据**（附记项本轮条件齐备，按「影响面大＋一日可高质量修完」列第一）：全仓普查（categories.go 328 Path 推导，含 modbus-frame／register-bitfield／3d-model-viewer 三处文件名异 slug 已映射核实均有 ld+json）——缺失 29 页＝28 活页＋postman 留档模板（xml-formatter／sql-formatter／url-codec／qrcode／barcode-generator／shorturl／regex-tester／cron-parser／jwt-parser／calendar／quicksort／text-diff／markdown-preview／json-yaml-converter／watermark／img-convert／img-compress／img-resize／img2base64／base64toimg／doc-to-pdf／domain-check／ip-lookup／my-ip／port-scan／ping／dns-lookup／ssl-check，含 xml／sql／qrcode／regex／cron／jwt 等旗舰页）；本地实测 img-convert／xml-formatter 渲染 ld+json 缺失、aes／json-parser 在位。31 轮已把 23 页 meta description 补齐（与本名单高度重叠），补 JSON-LD 的 description 取值源现已全站齐备；现存约 299 页 SoftwareApplication 块范本统一（@context／@type／name／description／url／applicationCategory／operatingSystem／offers price 0 CNY，applicationCategory 六档分布 Developer 约 129／Utilities 约 111／Multimedia 约 39／Lifestyle 8／Educational 7／Business 6 可作映射依据）。影响面：28 个公开工具页无结构化数据，搜索引擎富结果与收录呈现弱于其余 300 页，head 呈现链（28 manifest→29 favicon→30 canonical→31 og）最后一块拼图。难度小至中（28 页各补一个 JSON-LD 块：name 取 title 去后缀、description 取本页 meta description、url 取 canonical、applicationCategory 按 categories 分类映射六档；新增 JSON-LD 一致性测试锚点；只动模板 head，不改 Path 328／sitemap 329）。
+2. **folder_managed 最后一处字体外图标名**（顺位链本轮优先候选第一位、PM 已预定链上偿还，本轮复测仍存）：tools/personal_tools.go:19 与 templates/personal_files.html:86 两处，tests/material_icons_self_hosted.test.js KNOWN_MISSING=["folder_managed"] 锚点不变；替换名在集内有实证——同文件 personal_files.html:211 JS 已用 'folder' 图标、:112 folder_open 在用。影响面：登录后个人文件页 H1 与个人工具 hub 卡片两处显示字面文本「folder_managed」而非图标（图标链最后一环，修完自托管图标集全覆盖，并解锁 289 页 apple-touch-icon 档位统一附记项）。难度小（替换为 folder＋同步删测试锚点；只动 2 处源码＋1 测试）。注：本项影响面虽小于候选 1，但为 PM 连续两轮顺延后预定的本轮必做项，巡检按影响面排序列第二、链位信息完整交 PM 定序。
+3. **全站导航下拉 256KB 内联：每页 HTML 约 322KB、首页 890KB，且下拉无搜索过滤**（顺位链第 33 轮攻坚项，本轮复测仍存）：本地实测 img-convert 322,486 字节、`<nav>` 块 255,920 字符占全页约八成（templates/nav.html 服务端 range 直出 327 个 tool-item 图标＋名称＋完整描述）、首页 890,100 字节（nav 271,036 字符）；下拉内无搜索框、327 项靠滚动找工具，tools-dropdown.js 仅开合逻辑（无过滤／无 Escape 关闭／按钮无 aria-expanded，代码级核实三者皆缺），且该 JS 每页加载打 console.log（全文件 4 处 log＋1 处 warn，calendar.js 另 2 处）。影响面：全站 328 页每一访，移动端首屏解析与找工具效率双受累。难度大（PM 已预定拆步：同源 JSON 端点＋tools-dropdown.js 首次打开 fetch 建 DOM 并缓存，可顺带加下拉内搜索过滤、Escape／aria-expanded 与清 4 处 console.log；评审风险过高则先「服务端去描述字段」中步降体积；须保首页卡片＋相关工具＋sitemap 329 互链；全量回归＋390px 真浏览器复核）。
+
+## 本轮走查（公网抓取＋本地服务实测＋静态盘点＋代码级验真）
+- 公网：https://www.it-tool.eu.cc/tool-web/ 首页正常渲染（卡片／分类齐全，无 undefined 渲染字面）；/tool-web/json-parser 正常（排序／缩进控件与功能说明齐全，结构化数据 Price 0 CNY 可解析）；/tool-web/aes 正常（输入／密钥／加密解密与算法介绍齐全）；/tool-web/xml-formatter 正常（缩进／行号／验证控件与使用说明齐全）。注：本轮巡检代理无 live browser，390px 逐页交互与控制台回归沿用既有全量扫查结论（pageerror 0 页、横向溢出 0 页），开发轮 QA 须按惯例真浏览器复核。
+- 本地（127.0.0.1:18082 只读 GET）：/tools/index 200（890,100 字节）；img-convert 322,486 字节、nav 块 255,920 字符、tool-item 327 个；json-parser 341,026／xml-formatter 333,596／aes 320,640 字节，五页 og:image 与 twitter:card 均在位、img-convert 与 xml-formatter ld+json 缺失（候选 1 实锤）；sitemap 329 条（58,200 字节）；og-image.png 200（53,789 字节）。
+- 附记（未入 Top3，留 PM 排期参考）：① **289 个活工具页缺 apple-touch-icon**（图标三档 ico-only 158／ico+svg 131／full 50，模板口径 349 文件 299 无 apple-touch-icon）：iOS 添加到主屏幕时无品牌图标，难度小（机械补行），历轮定性为一致性收益、待图标链收尾（候选 2）后另议；② console.log 活代码 6 处（tools-dropdown.js 4 处＋calendar.js 2 处），用户不可见，随候选 3 顺手清；③ alert() 27 处／19 模板体验粗糙但面广量小，逐页改造超出「一日一任务」口径；④ /tools/postman 直达 404 但全站无链接指向（注册已注释、不在 sitemap），零可发现性，维持留档，其模板 JSON-LD 可随候选 1 一并补齐与推导锚点一致；⑤ Go 工具链升级 1.25.14→1.26.11 仍置待用户定夺清单首位，属安全维护超出纯 UX 方向，PM 不自行扩围。
+
+## 本轮状态
+本地分支 muse/dev-20260929，HEAD 98e9483 与 origin 同步（git fetch 成功）；`git status` 仅 BACKLOG.md 被本轮修改（未提交不推送，随开发轮次提交，沿用巡检轮惯例）；Path 总数 328、tests/*.test.js 231 个文件（抽查 og_card／material_icons 两套全绿）；本轮无本地服务残留（仅只读 GET 现行 18082 服务）、无临时二进制。
+
+## 今日任务（2026-12-08 · PM 选定轮，体验打磨第 32 轮）
+
+**选定：folder_managed 最后一处字体外图标名替换为 folder——个人文件页 H1 与个人工具 hub 卡片图标修复，自托管图标集全覆盖收尾** — 本轮唯一任务（非新工具）。
+
+**顺位**：巡检 Top3 中 PM 行使定序权，选定候选 2（巡检按影响面列第二、链位交 PM 定序），兑现链上偿还承诺。方向（2026-11-07 用户决定：停新工具、只做页面编排与体验完善）下本项合规：修的是既有页面图标字形渲染，不新增工具、不改 Path 总数。硬依据如下：
+1. **链上承诺到期、本轮不再让位**：folder_managed 于 30 轮顺延时指定为 31 轮优先候选第一位，31 轮 PM 因 og 全站分享呈现再次改序并明文预定「下轮不再让位、PM 预定其为第 32 轮唯一任务」；本轮巡检亦明确「PM 已预定本项为本轮（第 32 轮）链上偿还必做项」。若本轮再让位于 JSON-LD，顺位链将连续三轮失信、后续排期失去锚点。PM 定序：兑现承诺，JSON-LD 与导航攻坚按既定链位顺延（见未选说明）。
+2. **影响面小但为全站图标链最后一环**：tests/material_icons_self_hosted.test.js 第 7b 节锚点实证——全站 431 个字面图标名中仅 folder_managed 不在自托管 woff2 的 2234 条 ligature 集内；两处渲染点均对登录用户可见：templates/personal_tools.html:52 hub 卡片 `{{.Icon}}`（数据源 tools/personal_tools.go:19「个人文件管理」卡片）与 templates/personal_files.html:86 个人文件页 H1，两处现均显示字面文本「folder_managed」而非图标。修完后自托管图标集全覆盖，并解锁 289 页 apple-touch-icon 档位统一附记项的排期资格。
+3. **替换名在集内有活代码实证、风险最低**：personal_files.html:208-211 JS 渲染文件列表时以 `i.material-icons` 元素 `textContent = 'folder'` 显示目录图标（同字体同页面活路径），:112 folder_open 亦在用；两模板均已在 :14 引用本地 material-icons.css，替换后无需任何样式或资产改动。PM 本轮复核：两处定位逐字无误（personal_tools.go:19 `Icon: "folder_managed"`、personal_files.html:86 H1 内 `>folder_managed<`），全仓生产代码（templates／tools／static）folder_managed 仅此两处，测试基线 material_icons 静态模式 61 通过 0 失败。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **tools/personal_tools.go:19**：`Icon: "folder_managed"` → `Icon: "folder"`，仅此一字面量，同结构体其余字段（Name／Description／Path／Available）与另两张卡片（devices／content_paste）逐字不动。
+- **templates/personal_files.html:86**：H1 内 `>folder_managed<` → `>folder<`，`style="color:#315fca"` 与其余页面结构、脚本逐字不动。
+- **tests/material_icons_self_hosted.test.js 同步反转锚点**：① 第 7b 节由「锚定 folder_managed 仍在」反转为「锚定其已清除」——断言 personal_files.html 不含 folder_managed 且含 H1 精确片段 `<i class="material-icons" style="color:#315fca">folder</i>个人文件管理`；新增读取 tools/personal_tools.go，断言不含 `"folder_managed"` 且含 `Icon: "folder"`（允许空白差异的正则或逐字匹配，二选一并在测试注释写明）；② 真实页面模式 KNOWN_MISSING 由 `["folder_managed"]` 清空为 `[]`，并加断言 skippedBrokenIcons 长度为 0（跳过集必须为空，不再有已知缺失豁免）；③ 注释同步：7b 节与 KNOWN_MISSING 周边注释改述 32 轮已替换、登录页以静态锚定为准；文件头历史注记不改写既往轮次叙述，仅在 29 轮注记之后追加 32 轮收尾注记（两处替换、图标集全覆盖、woff2 字节未变）。
+- **不动**：static/fonts/material-icons.woff2（SHA-256 锚点 8265f647… 必须不变）、static/css/material-icons.css、tools/categories.go 全部 Icon 值、personal_files.go 等全部业务逻辑、auth 与路由（main.go:536 个人工具组 AuthRequired 不变）、其余任何图标名；不改 Path 总数（328）与 sitemap 条数（329）；不顺带做 apple-touch-icon 与 JSON-LD。
+
+**未选说明**：28 个活工具页补齐 JSON-LD 结构化数据（**本轮不选，指定第 34 轮**：影响面 28 个公开页且为 head 呈现链最后一块拼图属实，31 轮补齐 23 页 meta description 后取值源已备、巡检已给出 28 页名单与 applicationCategory 六档映射；但链位在 folder_managed 与导航攻坚之后，本轮不并行——一日一任务铁律；其名单与映射依据保留在上方巡检记录，34 轮直接取用）／全站导航下拉 256KB 内联瘦身并加下拉内搜索过滤（**本轮不选，攻坚轮次维持第 33 轮**：影响面全站最大属实——nav 块 255,920 字符占工具页约八成、327 项无搜索过滤、tools-dropdown.js 无 Escape／aria-expanded 且每页打 console.log；预定拆步不变：同源 JSON 端点＋首次打开 fetch 建 DOM 并缓存为主体，顺带下拉内搜索过滤、Escape 关闭、aria-expanded、清 4 处 console.log，评审风险过高则先「服务端去描述字段」中步降体积；须全量回归＋390px 真浏览器复核）／289 页 apple-touch-icon 档位统一（**本轮不选，记附记**：图标链本轮收尾后解锁排期资格，待 33／34 轮后 PM 定序）／Go 工具链升级 1.25.14→1.26.11（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 tools/personal_tools.go 1 行、templates/personal_files.html 1 行、tests/material_icons_self_hosted.test.js（7b 反转＋KNOWN_MISSING 清空＋注释与文件头 32 轮注记）；BACKLOG.md 本轮记录。`git status` 仅此 4 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：`grep -rn folder_managed templates tools static` 0 命中（测试文件头历史注记中的过去时提及不在此口径，但不得有任何断言期望其存在）；personal_files.html H1 folder 精确片段恰 1 处；personal_tools.go `Icon: "folder"` 恰 1 处、devices／content_paste 各 1 处不变；material_icons_self_hosted.test.js 静态模式全过（基线 61 通过，新增断言后按实测记录新总数，失败须为 0）；woff2 SHA-256 锚点通过（文件未变）；Path 总数 328。
+  - 在集实证（二选一记录）：引用 personal_files.html:211 活路径（同页 JS 以 folder 渲染目录图标）＋woff2 SHA 不变；或 fontTools 解码 ligature 集含 folder（工具可用时）。不得仅凭「改名完成」宣称字形在集。
+  - 本地实测：构建启动后未登录 GET /tools/personal 与 /tools/personal/files 均为 302 跳 /ebook/login?next=…、登录页 200；本地管理员登录可达时，真浏览器验 hub「个人文件管理」卡片图标与个人文件页 H1 图标：computed font-family 含 Material Icons、图标实测宽约等于字号（卡片 28px／H1 按实测字号）、非字面文本宽，390px 无横向溢出、控制台无新增报错；登录不可达时沿 23 轮先例以静态锚点＋公开页图标回归（首页卡片字形抽查）为凭并在报告中明示此限制。sitemap `<loc>` 329 不变。
+  - 回退验证：临时把任一处 folder 改回 folder_managed 后 material_icons 测试须失败；恢复后全过。两处各验一次。
+- **改动文件**：tools/personal_tools.go（:19 一行）／templates/personal_files.html（:86 一行）／tests/material_icons_self_hosted.test.js（7b 反转、KNOWN_MISSING 清空、注释与文件头注记）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（231 个文件基线，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地实测合规（302／登录页／可达时字形验证）；部署后线上 /tool-web 同标准复核（/tool-web/personal/files 未登录 302、登录页 200、首页图标抽查字形正常）。
+- **品类归位**：非新工具，无类目注册；Path 总数 328、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：folder_managed 图标名替换→本轮交付（30 轮顺延、31 轮预定第 32 轮唯一任务，PM 定序兑现承诺，压倒影响面更大的 JSON-LD 一轮）／全站导航下拉 256KB 内联瘦身＋下拉内搜索→第 33 轮攻坚项（预定拆步不变）／28 页 JSON-LD 补齐→第 34 轮（名单与六档映射已在巡检记录，description 取值源 31 轮已备齐）／289 页 apple-touch-icon 档位统一→附记（图标链本轮收尾后解锁，待 33／34 后定序）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–31 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD 98e9483 与远端 origin/muse/dev-20260929 同步；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：folder_managed 生产代码仅 personal_tools.go:19 与 personal_files.html:86 两处、hub 渲染路径 personal_tools.html:50-52 range {{.Icon}}、个人工具组 main.go:536 AuthRequired、两模板 :14 均引 material-icons.css、JS :211 folder 活路径与 :112 folder_open 在集实证、测试 7b 锚点与 KNOWN_MISSING=["folder_managed"] 定位无误、material_icons 静态基线 61 通过 0 失败、tests/*.test.js 231 个文件）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-07 · 30 轮交付后复巡轮 · 第 31 轮候选）
 
 ## 已知缺陷清单复核（BACKLOG 顶部＋近期轮次）

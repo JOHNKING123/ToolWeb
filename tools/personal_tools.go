@@ -16,7 +16,7 @@ func GetPersonalTools() []PersonalTool {
 			Name:        "个人文件管理",
 			Description: "管理个人文件，支持目录、上传、下载、图片预览和分享链接。",
 			Path:        "/tools/personal/files",
-			Icon:        "folder_managed",
+			Icon:        "folder",
 			Available:   true,
 		},
 		{Name: "手机电脑互传", Description: "手机扫码免登录，临时授权双向收发文件。", Path: "/tools/personal/transfer", Icon: "devices", Available: true},
