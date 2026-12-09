@@ -689,6 +689,44 @@ func main() {
 				"popularTools": popularTools,
 			})
 		})
+		// 导航下拉工具清单（懒加载数据源，体验打磨第 33 轮）
+		api.GET("/tools-nav", func(c *gin.Context) {
+			type navTool struct {
+				Name        string `json:"name"`
+				Path        string `json:"path"`
+				Icon        string `json:"icon"`
+				New         bool   `json:"new"`
+				Description string `json:"description"`
+			}
+			type navCategory struct {
+				ID    string    `json:"id"`
+				Name  string    `json:"name"`
+				Icon  string    `json:"icon"`
+				Tools []navTool `json:"tools"`
+			}
+			cats := tools.GetCategories()
+			out := make([]navCategory, 0, len(cats))
+			for _, cat := range cats {
+				nc := navCategory{
+					ID:    cat.ID,
+					Name:  cat.Name,
+					Icon:  cat.Icon,
+					Tools: make([]navTool, 0, len(cat.Tools)),
+				}
+				for _, t := range cat.Tools {
+					nc.Tools = append(nc.Tools, navTool{
+						Name:        t.Name,
+						Path:        t.Path,
+						Icon:        t.Icon,
+						New:         t.New,
+						Description: t.Description,
+					})
+				}
+				out = append(out, nc)
+			}
+			c.Header("Cache-Control", "public, max-age=3600")
+			c.JSON(http.StatusOK, gin.H{"categories": out})
+		})
 		// JSON 解析器
 		api.POST("/json/format", func(c *gin.Context) {
 			var req struct {

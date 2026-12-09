@@ -231,7 +231,7 @@ function walk(dir, out) {
 var scanDirs = [
   [path.join(ROOT, "templates"), 349],
   [path.join(ROOT, "static"), 369],
-  [path.join(ROOT, "tests"), 231]
+  [path.join(ROOT, "tests"), 232]
 ];
 var scanned = 0;
 scanDirs.forEach(function (pair) {
@@ -244,7 +244,7 @@ scanDirs.forEach(function (pair) {
     ok(!data.includes(Buffer.from(PLACEHOLDER)), "零占位域名残留：" + path.relative(ROOT, p));
   });
 });
-eq(scanned, 949, "零残留扫描覆盖 949 个文件");
+eq(scanned, 950, "零残留扫描覆盖 950 个文件");
 
 /* ---------- 8. 模板外两处与 sitemap 注释 ---------- */
 var LC = fs.readFileSync(path.join(ROOT, "static", "js", "launch_checklist.js"), "utf8");

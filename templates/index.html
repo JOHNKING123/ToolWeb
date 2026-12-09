@@ -124,34 +124,19 @@
             
             <!-- 工具分类下拉菜单 -->
             <div class="tools-dropdown">
-                <button class="tools-dropdown-btn">
+                <button class="tools-dropdown-btn" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDropdownContent">
                     <i class="material-icons">apps</i>
                     所有工具
                     <i class="material-icons">expand_more</i>
                 </button>
-                <div class="tools-dropdown-content">
-                    {{range .Categories}}
-                    <div class="category-group">
-                        <div class="category-header">
-                            <i class="material-icons">{{.Icon}}</i>
-                            <span>{{.Name}}</span>
-                        </div>
-                        <div class="category-tools">
-                            {{range .Tools}}
-                            <a href="{{.Path}}" class="tool-item">
-                                <i class="material-icons">{{.Icon}}</i>
-                                <div class="tool-info">
-                                    <span class="tool-name">{{.Name}}</span>
-                                    <span class="tool-desc">{{.Description}}</span>
-                                </div>
-                                {{if .New}}
-                                <span class="badge badge-new">新</span>
-                                {{end}}
-                            </a>
-                            {{end}}
-                        </div>
+                <div class="tools-dropdown-content" id="toolsDropdownContent">
+                    <div class="tools-dropdown-search">
+                        <input type="search" class="tools-dropdown-search-input" placeholder="搜索工具…" aria-label="搜索工具">
                     </div>
-                    {{end}}
+                    <div class="tools-dropdown-status">加载中…</div>
+                    <div class="tools-dropdown-list"></div>
+                    <div class="tools-dropdown-empty" hidden>无匹配工具</div>
+                    <noscript><a href="/tools/index">查看全部工具</a></noscript>
                 </div>
             </div>
 

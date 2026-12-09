@@ -544,6 +544,56 @@ body {
     text-overflow: ellipsis;
 }
 
+/* 下拉内部：搜索过滤与加载状态（体验打磨第 33 轮） */
+.tools-dropdown-search {
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-color);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1;
+}
+
+.tools-dropdown-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    font-size: 16px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.tools-dropdown-status,
+.tools-dropdown-empty {
+    padding: 1rem;
+    color: var(--text-color);
+    text-align: center;
+}
+
+.tools-dropdown-retry {
+    margin-left: 0.75rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--text-color);
+    font-size: 0.9375rem;
+    cursor: pointer;
+}
+
+.tools-dropdown-retry:hover {
+    background-color: var(--bg-secondary);
+}
+
+.tool-item[hidden],
+.category-group[hidden],
+.tools-dropdown-status[hidden],
+.tools-dropdown-empty[hidden] {
+    display: none;
+}
+
 /* 滚动条样式 */
 .tools-dropdown-content::-webkit-scrollbar {
     width: 6px;

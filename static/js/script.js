@@ -190,34 +190,6 @@ if (document.getElementById('cronForm')) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    // 工具下拉菜单
-    const toolsDropdown = document.querySelector('.tools-dropdown');
-    const toolsDropdownBtn = document.querySelector('.tools-dropdown-btn');
-    const toolsDropdownContent = document.querySelector('.tools-dropdown-content');
-
-    // 点击按钮显示/隐藏下拉菜单
-    toolsDropdownBtn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        toolsDropdown.classList.toggle('active');
-    });
-
-    // 点击下拉菜单内容时不关闭
-    toolsDropdownContent.addEventListener('click', function(e) {
-        e.stopPropagation();
-    });
-
-    // 点击页面其他地方关闭下拉菜单
-    document.addEventListener('click', function() {
-        toolsDropdown.classList.remove('active');
-    });
-
-    // 按 ESC 键关闭下拉菜单
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            toolsDropdown.classList.remove('active');
-        }
-    });
-
     // 搜索功能
     const toolSearch = document.getElementById('toolSearch');
     const toolSearchLarge = document.getElementById('toolSearchLarge');

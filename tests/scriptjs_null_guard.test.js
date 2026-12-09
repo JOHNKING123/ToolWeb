@@ -11,19 +11,21 @@
  * 可见性计数（11-18 轮已修）一字不动（行号因上方守卫 +2 行顺延，内容不变）。
  * ② :275-282 '/' 快捷键处理函数内守卫 `if (toolSearchLarge) toolSearchLarge.focus()`，
  * 监听器照常注册、按 '/' 安全跳过（口径：handler 已注册且安全跳过）。
- * 未动：下拉菜单接线（:180-219）与回调其余逻辑；未给两模板补搜索框、未给两页
+ * 第 33 轮收口：script.js 的下拉菜单接线段已删除（下拉单点归
+ * tools-dropdown.js，行为由 tests/tools_nav_dropdown.test.js 覆盖），本测试
+ * 的下拉断言同步改为「script.js 不再含下拉接线」；未给两模板补搜索框、未给两页
  * 加载 search.js；未碰 main.go／tools/categories.go；Path 328、sitemap 329 不变。
  *
  * 运行：node tests/scriptjs_null_guard.test.js（零依赖，最小 DOM 桩）
  * 场景 A：无搜索框 DOM（cron-parser／regex-tester 同款：nav 下拉在、cronForm 在、
  * 无 toolSearch／toolSearchLarge、无工具卡）——加载真实 script.js、触发
  * DOMContentLoaded、按 '/' 均不抛错；回调完整执行（document 上 keydown 监听器
- * 2 个：ESC＋'/'，'/' 为回调末尾注册）；下拉开合／ESC 关闭仍工作；另覆仅有
+ * 1 个：仅 '/'，下拉 ESC 接线已删除）；下拉点击无开合副作用；另覆仅有
  * toolSearchLarge（A2：按 '/' 聚焦大框）与仅有 toolSearch（A3：按 '/' 安全跳过）。
  * 场景 B：有搜索框 DOM（首页同款桩，19 分类）——双框 input 同步、filterTools
  * 按实际可见性计数（可见卡＝匹配集合、可见分类＝含匹配卡的分类）、清空恢复
- * 19/19、零匹配提示、'/' 聚焦大框、ESC 只关下拉不清空搜索（script.js 的 ESC
- * 行为，与 search.js 的 ESC 清空不同，勿混淆）。
+ * 19/19、零匹配提示、'/' 聚焦大框、ESC 不清空搜索（script.js 已无下拉
+ * ESC 接线，与 search.js 的 ESC 清空不同，勿混淆）。
  * 另有源码静态断言（守卫写法、:250 计数行内容、模板范围：两页 0 处 toolSearch
  * 且不加载 search.js）。
  * 真实首页 57 张锚点由 tests/homepage_search.test.js（jsdom 模式）覆盖，本文件
@@ -59,10 +61,10 @@ ok(scriptSrc.indexOf("if (toolSearchLarge) {") !== -1 &&
   "script.js '/' 处理函数内守卫 toolSearchLarge.focus()");
 ok(scriptSrc.indexOf("const visibleTools = Array.from(category.querySelectorAll('.tool-card')).filter(card => card.style.display !== 'none').length;") !== -1,
   "script.js :250 实际可见性计数行一字未动（card.style.display !== 'none'）");
-ok(scriptSrc.indexOf("toolsDropdownBtn.addEventListener('click'") !== -1,
-  "script.js 下拉菜单接线未动（toolsDropdownBtn click）");
-ok(scriptSrc.indexOf("if (e.key === 'Escape')") !== -1,
-  "script.js ESC 关闭下拉逻辑未动");
+ok(scriptSrc.indexOf("toolsDropdownBtn") === -1,
+  "script.js 不再含下拉接线（toolsDropdownBtn 命中 0，下拉单点归 tools-dropdown.js，第 33 轮收口）");
+ok(scriptSrc.indexOf("tools-dropdown") === -1,
+  "script.js 不再含 tools-dropdown 接线（下拉行为改由 tools_nav_dropdown.test.js 覆盖）");
 ok((cronHtml.match(/toolSearch/g) || []).length === 0, "cron_parser 模板内 0 处 toolSearch（未补搜索框）");
 ok((regexHtml.match(/toolSearch/g) || []).length === 0, "regex_tester 模板内 0 处 toolSearch（未补搜索框）");
 ok(cronHtml.indexOf("search.js") === -1, "cron_parser 未加载 search.js");
@@ -307,24 +309,22 @@ function visibleCats(dom) { return dom.cats.filter(function (c) { return c.style
   var err = loadScript(dom);
   ok(err === null, "A 无搜索框：加载真实 script.js＋DOMContentLoaded 不抛错", err && (err.name + ": " + err.message));
   ok(!dom.toolSearch && !dom.toolSearchLarge, "A 桩确认：双搜索框均缺失");
-  eq((dom.document.listeners.keydown || []).length, 2,
-    "A 回调完整执行：document 上 keydown 监听器 2 个（ESC＋'/'，'/' 为回调末尾注册）");
-  // 下拉菜单（:180-219 未动）仍工作：证明回调前半段正常跑完
+  eq((dom.document.listeners.keydown || []).length, 1,
+    "A 回调完整执行：document 上 keydown 监听器 1 个（仅 '/'，下拉 ESC 接线已随第 33 轮收口删除）");
+  // 下拉已单点归 tools-dropdown.js：script.js 不再接线，点击按钮无开合副作用
   ok(!dom.dropdown.classList.contains("active"), "A 下拉初始未展开");
   dom.dropdownBtn.dispatchEvent({ type: "click", preventDefault: function () {}, stopPropagation: function () {} });
-  ok(dom.dropdown.classList.contains("active"), "A 下拉点击按钮展开");
-  dom.document.dispatchEvent({ type: "click", preventDefault: function () {}, stopPropagation: function () {} });
-  ok(!dom.dropdown.classList.contains("active"), "A 下拉点击页面空白处关闭");
+  ok(!dom.dropdown.classList.contains("active"), "A script.js 不接线下拉：点击按钮不展开（开合归 tools-dropdown.js）");
   // '/' 快捷键：监听器已注册，按下不抛错、无框可聚焦是预期行为
   var threw = null;
   try { fireKey(dom, "/"); } catch (e) { threw = e; }
   ok(threw === null, "A 无搜索框：按 '/' 不抛错", threw && (threw.name + ": " + threw.message));
   ok(dom.document.activeElement.tagName === "BODY", "A 按 '/' 后焦点仍在 body（无框可聚焦）");
-  // ESC 关闭下拉仍工作
-  dom.dropdownBtn.dispatchEvent({ type: "click", preventDefault: function () {}, stopPropagation: function () {} });
-  ok(dom.dropdown.classList.contains("active"), "A ESC 前下拉已展开");
-  fireKey(dom, "Escape");
-  ok(!dom.dropdown.classList.contains("active"), "A 按 ESC 关闭下拉");
+  // ESC 不再由 script.js 处理（下拉 ESC 归 tools-dropdown.js）：按下不抛错、不展开下拉
+  var threwEsc = null;
+  try { fireKey(dom, "Escape"); } catch (e) { threwEsc = e; }
+  ok(threwEsc === null, "A 按 ESC 不抛错", threwEsc && (threwEsc.name + ": " + threwEsc.message));
+  ok(!dom.dropdown.classList.contains("active"), "A 按 ESC 后下拉仍未展开（script.js 无下拉接线）");
 })();
 
 /* ---------- 场景 A2：仅有大框（任一缺失即跳过接线） ---------- */
@@ -403,13 +403,13 @@ function visibleCats(dom) { return dom.cats.filter(function (c) { return c.style
 
   fireKey(dom, "/");
   ok(dom.document.activeElement === dom.toolSearchLarge, "B 按 '/' 聚焦大搜索框");
-  // script.js 的 ESC 只关下拉、不清空搜索（与 search.js 不同）
+  // script.js 已无下拉接线（第 33 轮收口）：ESC 不清空搜索、点击下拉按钮无开合副作用
   typeInto(dom, dom.toolSearchLarge, "json");
   dom.dropdownBtn.dispatchEvent({ type: "click", preventDefault: function () {}, stopPropagation: function () {} });
-  ok(dom.dropdown.classList.contains("active"), "B ESC 前下拉已展开");
+  ok(!dom.dropdown.classList.contains("active"), "B script.js 不接线下拉：点击按钮不展开");
   fireKey(dom, "Escape");
-  ok(!dom.dropdown.classList.contains("active"), "B 按 ESC 关闭下拉");
-  eq(dom.toolSearchLarge.value, "json", "B ESC 后搜索值保留（script.js 的 ESC 不清空搜索）");
+  ok(!dom.dropdown.classList.contains("active"), "B 按 ESC 后下拉仍未展开");
+  eq(dom.toolSearchLarge.value, "json", "B ESC 后搜索值保留（script.js 不处理 ESC 清空）");
 })();
 
 console.log("scriptjs_null_guard: pass=" + pass + " fail=" + fail);
