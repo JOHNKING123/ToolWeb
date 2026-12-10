@@ -198,7 +198,9 @@ var MAIN_SRC = fs.readFileSync(path.join(ROOT, "main.go"), "utf8");
   ok(MAIN_SRC.indexOf(s) !== -1, "main.go 含搜索路由文本：" + s);
 });
 
-/* ---------- 6. ld+json：url 值新域名前缀（唯一模板化例外） ---------- */
+/* ---------- 6. ld+json：url 值新域名前缀（唯一模板化例外） ----------
+ * 第 34 轮补齐 28 页 JSON-LD 后计数同步：ldBlocks 301→329（301＋28）、
+ * ldUrls 302→330（302＋28，每新块恰 1 处字面 url）；其余断言不变。 */
 var ldBlocks = 0, ldUrls = 0, templated = [], blocksNoUrl = [];
 tplNames.forEach(function (f) {
   var re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, bm;
@@ -214,8 +216,8 @@ tplNames.forEach(function (f) {
     });
   }
 });
-eq(ldBlocks, 301, "ld+json 块 301 个");
-eq(ldUrls, 302, "ld+json url 值 302 处（301 字面＋1 模板化）");
+eq(ldBlocks, 329, "ld+json 块 329 个");
+eq(ldUrls, 330, "ld+json url 值 330 处（329 字面＋1 模板化）");
 eq(blocksNoUrl.length, 0, "ld+json 块均含 url（" + blocksNoUrl.join("、") + "）");
 eq(templated.join(","), "my_test_app.html", "模板化 ld url 唯一例外为 my_test_app.html 的 {{ .CurrentURL }}");
 
@@ -228,10 +230,11 @@ function walk(dir, out) {
   });
   return out;
 }
+/* 第 34 轮新增 tests/json_ld_structured_data.test.js 后 tests 232→233、总覆盖 950→951。 */
 var scanDirs = [
   [path.join(ROOT, "templates"), 349],
   [path.join(ROOT, "static"), 369],
-  [path.join(ROOT, "tests"), 232]
+  [path.join(ROOT, "tests"), 233]
 ];
 var scanned = 0;
 scanDirs.forEach(function (pair) {
@@ -244,7 +247,7 @@ scanDirs.forEach(function (pair) {
     ok(!data.includes(Buffer.from(PLACEHOLDER)), "零占位域名残留：" + path.relative(ROOT, p));
   });
 });
-eq(scanned, 950, "零残留扫描覆盖 950 个文件");
+eq(scanned, 951, "零残留扫描覆盖 951 个文件");
 
 /* ---------- 8. 模板外两处与 sitemap 注释 ---------- */
 var LC = fs.readFileSync(path.join(ROOT, "static", "js", "launch_checklist.js"), "utf8");

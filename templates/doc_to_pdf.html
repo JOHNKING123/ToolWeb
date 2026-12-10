@@ -30,6 +30,18 @@
         .doc-pdf-side { flex: 1; }
         @media (max-width: 900px) { .doc-pdf-container { flex-direction: column; gap: 1rem; } }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "DOC 转 PDF 工具",
+      "description": "将 DOC/DOCX 文件转换为 PDF 格式",
+      "url": "https://www.it-tool.eu.cc/tools/doc-to-pdf",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}
+    }
+    </script>
 </head>
 <body>
     {{template "nav" .}}

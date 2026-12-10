@@ -1,3 +1,79 @@
+# 体验巡检（2026-12-10 · 33 轮交付后复巡轮 · 第 34 轮候选）
+
+## 已知缺陷清单复核
+- 33 轮导航下拉瘦身（6ac3944）已上线复测：本地 /tools/img-convert 11,665 字节（改前 322,486）、初始 HTML tool-item 0、/tools/api/tools-nav 返回 categories JSON、首页 563,456 字节且 tool-item 0（卡片区保留）；公网 https://www.it-tool.eu.cc/tool-web/ 首页正常渲染、卡片/分类齐全、无 undefined 渲染字面。
+- 任务书历史缺陷代码级复查未复现：music_visualizer stopPlayback 6 处、GPA「F→30」在位、GB/T 7714 stripTrailingDots 6 处；sitemap/percentage/Shell/色盲沿 12-09 结论已修复。
+- 本轮走查：公网首页抓取正常；本地 18082 只读 GET 普查 327 个导航工具（尾段触发本地限流 429，缺失计数以成功抓取样本+全仓模板普查交叉核对）；390px 真浏览器交互沿用既有全量扫查结论，开发轮 QA 须真浏览器复核。
+
+## 今日 Top3 候选（不提议新工具）
+1. **28 个活工具页缺 JSON-LD 结构化数据**（第 34 轮预定项，本轮实测仍存）：本地渲染普查缺失恰 28 页（xml-formatter/sql-formatter/url-codec/qrcode/barcode-generator/shorturl/regex-tester/cron-parser/jwt-parser/calendar/quicksort/text-diff/markdown-preview/json-yaml-converter/watermark/img-convert/img-compress/img-resize/img2base64/base64toimg/doc-to-pdf/domain-check/ip-lookup/my-ip/port-scan/ping/dns-lookup/ssl-check，含旗舰页），img-convert ld+json 计数 0、json-parser 为 1；28 页 meta description 已于 31 轮补齐、约 299 页 SoftwareApplication 范本与 applicationCategory 六档映射可循。影响面：28 个公开页搜索引擎富结果弱于其余 300 页，head 呈现链最后一块拼图。难度小至中（28 页各补 JSON-LD 块+一致性测试锚点，只动模板 head）。
+2. **约 287 个活工具页缺 apple-touch-icon**（附记顺位项，本轮复测仍存）：模板普查 299/349 文件无 apple-touch-icon，本地渲染样本 255 页缺失（限流截断、与历轮 287 活页口径一致）；资产 /tools/static/apple-touch-icon.png 已存在、既有页同 href 形态可循。影响面：iOS 添加到主屏幕时 287 页无品牌图标、退化为截图，与 head 呈现链完成度不一致。难度小（机械补一行 link+一致性测试）。
+3. **27 处 alert() 弹窗校验（19 个模板）体验粗糙**（附记项本轮清点确立）：barcode/base64toimg/dns/domain/img2base64/img_compress/img_convert/img_resize(2)/ip_lookup/markdown_preview(3)/ping/port_scan/qrcode(2)/quicksort/rsa(3)/shorturl(2)/ssl_check/watermark 等页输入校验走浏览器原生 alert，阻塞操作、无样式、移动端体验差且与全站内联报错风格不一致。影响面：19 个工具页的错误路径，用户输错即被弹窗打断。难度中（抽共享内联提示/Toast 样式，逐页替换 alert 为内联错误区+测试锚点防回归，一日可分批高质量完成核心页）。
+
+## 附记
+- calendar.js 仍有 2 处 console.log（用户不可见，可随任一轮顺手清）；relationship.js 5 处为注释行。
+- /tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD 6ac3944；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-10 · PM 选定轮，体验打磨第 34 轮）
+
+**选定：28 个活工具页补齐 JSON-LD 结构化数据——SoftwareApplication 八字段范本全站统一，head 呈现链收尾** — 本轮唯一任务（非新工具）。
+
+**顺位**：巡检 Top3 中 PM 选定候选 1，兑现顺位链预定。方向（2026-11-07 用户决定：停新工具、只做页面编排与体验完善）下本项合规：改的是既有页面 head 内的结构化数据呈现，不新增工具、不改 Path 注册。硬依据如下：
+1. **链上预定到期**：JSON-LD 自 31 轮巡检确立候选、32 轮 PM 明文指定第 34 轮、33 轮 PM 重申「JSON-LD 维持第 34 轮」；33 轮导航攻坚已交付（6ac3944），本轮即第 34 轮，再让位将重演顺延失信。PM 定序：兑现预定，apple-touch-icon 与 alert 内联化按链位顺延（见未选说明）。
+2. **PM 本轮代码级复核实锤且条件全备**：未注释 Path 共 327 个活工具页，逐页推导模板（含 modbus-frame→modbus_frame_tool.html、register-bitfield→register_bitfield_editor.html、3d-model-viewer→model_3d_viewer.html 三处异 slug 映射）普查：299 页 head 内恰有 1 个 ld+json 块、全部 JSON 可解析、@type 全为 SoftwareApplication，其中 254 页为八字段范本（@context／@type／name／description／url／applicationCategory／operatingSystem／offers）；缺失恰 28 页，与巡检名单逐字一致（xml-formatter／sql-formatter／url-codec／qrcode／barcode-generator／shorturl／regex-tester／cron-parser／jwt-parser／calendar／quicksort／text-diff／markdown-preview／json-yaml-converter／watermark／img-convert／img-compress／img-resize／img2base64／base64toimg／doc-to-pdf／domain-check／ip-lookup／my-ip／port-scan／ping／dns-lookup／ssl-check）。28 页 meta description 与 canonical 本轮普查全部在位，取值源齐备。影响面：28 个公开页（含 xml／sql／qrcode／regex／cron／jwt 旗舰页）无结构化数据，搜索引擎富结果与收录呈现弱于其余 299 页，为 head 呈现链（28 manifest→29 favicon→30 canonical→31 og→32 图标→33 导航）最后一块拼图。
+3. **一日可高质量完成且风险最低**：只动 28 个模板的 head（各插入一个 LD 块），不碰 body／JS／Go 代码；范本与取值规则均可由新测试逐字复算锚定，回归面可控。apple-touch-icon 虽难度更小，但链位在本项之后且为 iOS 主屏幕场景的一致性收益；alert 内联化涉及共享样式设计与 19 页逐页改造，风险与工时均高于本项。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **28 页各在 head 内插入一个 JSON-LD 块**（插入点：`</head>` 之前、head 内最后一块；不得放 body），格式逐字循 templates/aes.html 范本，八字段恰为：
+  ```html
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "<按 name 规则>",
+    "description": "<按 description 规则>",
+    "url": "https://www.it-tool.eu.cc/tools/<slug>",
+    "applicationCategory": "<按 PM 映射表>",
+    "operatingSystem": "Web Browser",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}
+  }
+  </script>
+  ```
+  不加 featureList／alternateName 等可选字段（28 页统一八字段，与全站 254 页主流范本一致）。
+- **取值规则（新测试独立复算，开发轮不得自创）**：
+  - `url`：与本页 `<link rel="canonical">` 的 href 逐字相等（28 页 canonical 均已在位，形如 https://www.it-tool.eu.cc/tools/<slug>）。
+  - `description`：与本页 meta description 的 content 逐字相等（JSON 解析后比对，JSON 转义须合法；28 页 meta description 均已在位）。
+  - `name`：本页 `<title>` 不含 `{{` 时，取 title 去尾随站点后缀（「 | 程序员工具箱」「 - 程序员工具箱」「 - 在线工具集」等）后按「 - 」／「 | 」切分的第一段并 trim（如 img-convert「图片格式转换 - 在线图片格式互转 | 程序员工具箱」→「图片格式转换」）；title 含 `{{ .Title }}` 的 10 页（img-resize／img2base64／base64toimg／domain-check／ip-lookup／my-ip／port-scan／ping／dns-lookup／ssl-check）取 categories.go 中该 Path 的 Name 逐字（如 ping→「Ping测试」、img-resize→「图片尺寸调整」）。name 不得含 `{{`／`}}` 模板字面量。
+  - `applicationCategory`：按下表逐字（PM 按同类既有页先例定档：编解码／开发类循 base64／url-parser／regex-explainer／cron-generator／jwt-signer 的 DeveloperApplication；通用生成／网络类循 wifi-qr-generator／utm-link-builder／speed-test 的 UtilitiesApplication；光栅图片类循 gif-compress／bulk-image-resizer 的 MultimediaApplication，Base64 桥接类循 base64 的 DeveloperApplication；quicksort 为算法教学演示取 EducationalApplication；doc-to-pdf 循文档转换类 24 页的 UtilitiesApplication）：
+    - DeveloperApplication（11）：xml-formatter／sql-formatter／url-codec／regex-tester／cron-parser／jwt-parser／text-diff／markdown-preview／json-yaml-converter／img2base64／base64toimg
+    - UtilitiesApplication（12）：qrcode／barcode-generator／shorturl／calendar／doc-to-pdf／domain-check／ip-lookup／my-ip／port-scan／ping／dns-lookup／ssl-check
+    - MultimediaApplication（4）：watermark／img-convert／img-compress／img-resize
+    - EducationalApplication（1）：quicksort
+- **新增 tests/json_ld_structured_data.test.js**（零依赖，循 og_card.test.js 风格）：① 由 categories.go 未注释 Path 推导 327 个活页（含三处异 slug 映射表逐字锚定），断言每页 head 内 ld+json 恰 1 块、JSON.parse 成功、@context＝https://schema.org、@type＝SoftwareApplication、url 与本页 canonical 逐字相等、applicationCategory ∈ 六档（Developer／Utilities／Multimedia／Lifestyle／Educational／Business＋Application 后缀）、operatingSystem＝Web Browser、offers.price＝"0" 且 priceCurrency＝CNY、name／description 非空且不含模板字面量；② 28 页名单逐字锚定，逐页复算 name／description 规则并与 LD 值比对，applicationCategory 与 PM 映射表逐字比对，键集合恰为八字段；③ postman 留档模板断言不在活页推导集内（其 ld+json 仍为 0，本轮不补）；④ 未注释 Path 数 327、sitemap 口径不变（沿用 seo_routes 锚点，不在本测试重复起服务）。
+- **同步修订 tests/canonical_domain.test.js 第 6 节计数锚点**：ldBlocks 301→329（301＋28）、ldUrls 302→330，注释同步述明第 34 轮补齐；其余断言（url 新域名前缀、模板化例外 my_test_app.html 等）逐字不动。
+- **不动**：28 页模板的 body／脚本／样式与 head 既有行（纯插入 LD 块，既有行逐字不动）；其余 299 页既有 LD 块逐字不动；tools/categories.go、main.go、mount.go、sitemap 与 Path 注册；postman 模板（维持留档 404，不补 LD）；apple-touch-icon 与 alert()（下轮）；calendar.js 的 console.log（附记另议）；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准（seo_routes.test.js 锚点，grep 328 含被注释的 postman 注册文本），sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：约 287 个活工具页补齐 apple-touch-icon（**本轮不选，指定第 35 轮首位候选**：资产 /tools/static/apple-touch-icon.png 已存在、既有页 href 形态可循、难度小属实；但链位在 JSON-LD 之后，为 iOS 主屏幕场景的一致性收益，本轮不并行——一日一任务铁律；JSON-LD 收尾后 head 呈现链仅剩此项，35 轮直接取用巡检记录）／27 处 alert() 弹窗校验改为内联提示（**本轮不选，记附记、35 轮后 PM 定序分批**：19 个模板 27 处阻塞式原生弹窗体验粗糙属实，但须先设计共享内联提示／Toast 样式再逐页替换并加测试锚点，工时与回归面均大于本轮两项 head 链任务，宜分批高质量完成核心页，不与本轮并行）／Go 工具链升级 1.25.14→1.26.11（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 28 个模板（templates/xml_formatter.html／sql_formatter.html／url_codec.html／qrcode.html／barcode_generator.html／shorturl.html／regex_tester.html／cron_parser.html／jwt_parser.html／calendar.html／quicksort.html／text_diff.html／markdown_preview.html／json_yaml_converter.html／watermark.html／img_convert.html／img_compress.html／img_resize.html／img2base64.html／base64toimg.html／doc_to_pdf.html／domain_check.html／ip_lookup.html／my_ip.html／port_scan.html／ping.html／dns_lookup.html／ssl_check.html，各仅插入一个 LD 块）；新增 tests/json_ld_structured_data.test.js；同步修订 tests/canonical_domain.test.js 第 6 节两处计数与注释；BACKLOG.md 本轮记录。`git status` 仅此 31 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——活页 327、head 内 LD 恰 1 块者 299、缺失 28（名单与上逐字一致）、全仓模板 ld+json 块 301；改后 327 活页每页 head 内恰 1 块、缺失 0，全仓块数 329；28 页 LD 均 JSON.parse 成功、八字段键集合恰为范本、url＝canonical 逐字、description＝meta description 逐字、name 按规则复算相等、applicationCategory 与映射表逐字（Developer 11／Utilities 12／Multimedia 4／Educational 1）；canonical_domain.test.js 全过（ldBlocks 329／ldUrls 330）；postman 模板 ld+json 仍 0 且 /tools/postman 仍 404；未注释 Path 327、sitemap `<loc>` 329 不变。
+  - 本地实测：自建服务抽查 xml-formatter／qrcode／img-convert／ping／json-parser（既有页对照）五页 GET 200，渲染 HTML 中 LD 块恰 1、JSON 可解析、url 为 /tools/ 形态且与 canonical 一致；挂载形态 /tool-web/img-convert 与 /tool-web/xml-formatter 的 LD url 已改写为 https://www.it-tool.eu.cc/tool-web/<slug> 且 JSON 仍可解析（mount 既有改写复核）；五页 title／meta description／og 渲染与改前一致（纯插入无副作用）。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 img-convert＋xml-formatter 两页）：页面正常渲染、控制台报错 0、HTTP≥400 为 0、无横向溢出；功能抽查——img-convert 格式选择控件在位可操作、xml-formatter 输入一段 XML 执行格式化输出正常；view-source 或 DOM 中 ld+json 块存在且可解析。
+  - 回退验证：临时删任一 28 页 LD 块后新测试须失败；临时改任一 28 页 applicationCategory 一档后新测试须失败；临时改任一 28 页 LD description 一字后新测试须失败；恢复后全过。
+- **改动文件**：上述 28 个模板／tests/json_ld_structured_data.test.js（新增）／tests/canonical_domain.test.js（第 6 节计数 301→329、302→330 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（232 个文件基线＋新增 1，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地五页实测与真浏览器两页双宽合规；部署后线上 /tool-web 同标准复核（/tool-web/img-convert 与 /tool-web/xml-formatter LD 可解析且 url 为 /tool-web/ 形态、真浏览器控制台 0 报错、功能抽查正常）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：28 页 JSON-LD 补齐→本轮交付（31 轮确立、32 轮指定第 34 轮，PM 定序兑现承诺，head 呈现链收尾）／约 287 页 apple-touch-icon 补齐→第 35 轮首位候选（资产与 href 形态俱备，巡检记录可直接取用）／27 处 alert() 内联化→附记（35 轮后 PM 定序分批，先共享样式后逐页替换）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–33 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD 6ac3944 与远端 origin/muse/dev-20260929 同步；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：未注释 Path 327 个、三处异 slug 模板映射 modbus_frame_tool／register_bitfield_editor／model_3d_viewer 均有 LD、299 活页 head 内恰 1 块且全 SoftwareApplication 可解析、254 页八字段范本、缺失 28 页名单与巡检逐字一致、28 页 meta description 与 canonical 全在位、10 页 title 含 {{ .Title }} 已定 categories Name 取值规则、aes.html 范本八字段定位无误、canonical_domain.test.js:217-218 计数锚点 301／302 须同步更新、tests/*.test.js 232 个文件）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-09 · 32 轮交付后复巡轮 · 第 33 轮候选）
 
 ## 已知缺陷清单复核（BACKLOG 顶部＋近期轮次）
