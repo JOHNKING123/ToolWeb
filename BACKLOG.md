@@ -1,3 +1,65 @@
+# 体验巡检（2026-12-11 · 34 轮交付后复巡轮 · 第 35 轮候选）
+
+## 已知缺陷清单复核
+- 34 轮 JSON-LD 补齐（8eb8db2＋b69c683）已上线复测：全仓普查 327 活页 head 内 ld+json 缺失 0（改前 28）；公网 https://www.it-tool.eu.cc/tool-web/img-convert 与 /tool-web/qrcode 抓取正常，结构化数据 Price 0 CNY 可解析；首页卡片/分类齐全、无 undefined 渲染字面。
+- 任务书历史缺陷代码级复查未复现：music_visualizer stopPlayback 6 处、GPA「F→30」在位、GB/T 7714 stripTrailingDots 6 处、Shell --include 在 grep values 带值旗标集内（shell_explainer.js:39-40）；sitemap/percentage/色盲沿 12-09 结论已修复。
+- 本轮走查：公网首页＋img-convert＋qrcode 抓取正常渲染；全仓模板普查（categories.go 327 未注释 Path 推导，含三处异 slug 映射，0 未映射）——viewport/meta description/canonical/og:image/JSON-LD 五项缺失均为 0，head 呈现链仅剩 apple-touch-icon 与 theme-color 两项；内部 /tools/ 链接与 script src 资产普查无坏链（/tools/personal 与 /tools/my-test-app 均在 main.go 有真实路由）；重复 id 0 页。390px 真浏览器交互沿用既有全量扫查结论，开发轮 QA 须真浏览器复核。
+
+## 今日 Top3 候选（不提议新工具）
+1. **289 个活工具页缺 apple-touch-icon**（第 35 轮预定首位项，本轮精确复测）：327 活页中仅 38 页带 apple-touch-icon、289 页缺失（历轮 287 口径系异 slug 未映射所致，本轮三处映射全解析后定格 289）；资产 /tools/static/apple-touch-icon.png 已存在（10,867 字节），49 个模板在用同一 href 形态（sizes=180x180）。影响面：iOS 添加到主屏幕时 289 页无品牌图标、退化为截图，head 呈现链（manifest→favicon→canonical→og→JSON-LD）最后一项。难度小（289 页各补一行 link＋一致性测试锚点，只动模板 head）。
+2. **27 处 alert() 弹窗校验（19 个模板）＋2 处 JS alert 体验粗糙**（附记项本轮清点确立）：barcode/base64toimg/dns/domain/img2base64/img_compress/img_convert/img_resize(2)/ip_lookup/markdown_preview(3)/my_test_app(2)/ping/port_scan/qrcode(2)/quicksort/rsa(3)/shorturl(2)/ssl_check/watermark 等页输入校验走浏览器原生 alert，另 static/js/html_to_markdown.js 与 image-preview.js 各 1 处；阻塞操作、无样式、移动端体验差且与全站内联报错风格不一致。影响面：19 个工具页的错误路径，用户输错即被弹窗打断。难度中（抽共享内联提示/Toast 样式，逐页替换 alert 为内联错误区＋测试锚点防回归，一日可分批高质量完成核心页）。
+3. **33 页共 172 处 label 未关联 for=（点击标签不聚焦、读屏无法关联）**（本轮新确立）：精确口径为「可见 label 紧邻带 id 的 input 但 label 无 for 属性」，33 页 172 处，头部页 css-shadow-radius-generator 18 处、css-button-generator 16 处、css-clip-path-generator 13 处、quotation-generator 13 处、countdown-timer 12 处、invoice-generator 11 处、qrcode 5 处（如 qrcode.html:81-83 大小/前景色/背景色/Logo 标签）；更宽口径（无 label-for/aria-label/placeholder/title 任一）为 126 页 326 个 input。影响面：移动端点标签不能聚焦输入框（有效点击区缩小）、辅助技术读不出字段名，表单密集页（CSS 生成器类）受累最重。难度小至中（172 处机械补 for= 与相邻 input id 对齐＋新增一致性测试锚点；只动模板 HTML 属性，不改 JS 逻辑）。
+
+## 附记
+- theme-color 缺 287 活页（51 页为 #2563eb、1 页 #ffffff）：与候选 1 同属 head 链同一批页面，PM 可定序与候选 1 同轮顺带或紧随其后，巡检不单独占 Top3 席位。
+- 无 h1 页 3 个（ping/quicksort/shorturl，quicksort 仅 h2、ping 为 div.ping-title）；qrcode 页 1 处 img 无 alt。可随任一轮顺手修。
+- calendar.js 仍有 2 处 console.log（:188/:216，用户不可见）；confirm() 60 处/35 文件多为删除类破坏性操作确认，原生确认语义恰当，不列缺陷。
+- /tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD b69c683 与 origin 同步（git fetch 带 GIT_SSH_COMMAND 成功）；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-11 · PM 选定轮，体验打磨第 35 轮）
+
+**选定：289 个活工具页补齐 apple-touch-icon，并同轮补齐 287 页 theme-color——head 呈现链收尾** — 本轮唯一任务（非新工具）。
+
+**顺位**：巡检 Top3 中 PM 选定候选 1，并行使巡检明文授予的定序权把附记 theme-color 同轮顺带（巡检原文「PM 可定序与候选 1 同轮顺带或紧随其后」）。方向（2026-11-07 用户决定：停新工具、只做页面编排与体验完善）下本项合规：改的是既有页面 head 内的图标与主题色呈现，不新增工具、不改 Path 注册。硬依据如下：
+1. **链上预定到期**：apple-touch-icon 自 32 轮巡检确立候选、33 轮 PM 记附记、34 轮 PM 明文指定「第 35 轮首位候选」；34 轮 JSON-LD 已交付（8eb8db2＋b69c683），本轮即第 35 轮，兑现预定。theme-color 与 apple-touch-icon 同属 head 呈现链同一批页面、同一插入点、同一范本来源（29 轮完整档 6 行块），同轮顺带可一次性收尾整条 head 链（manifest→favicon→canonical→og→JSON-LD→apple-touch-icon／theme-color），避免明日再对同一批 287 个文件做第二轮同形态 churn；两项合并仍是「一个任务」（head 图标／主题色一致性），不违反一日一任务铁律。
+2. **PM 本轮代码级复核实锤且条件全备**：未注释 Path 共 327 个活工具页，逐页推导模板（含 modbus-frame→modbus_frame_tool.html、register-bitfield→register_bitfield_editor.html、3d-model-viewer→model_3d_viewer.html 三处异 slug 映射，327 页恰映射 327 个唯一模板文件）普查 head：apple-touch-icon 在位恰 38 页（与 tests/favicon_links.test.js 完整档 FULL_TOOLS 38 名单逐字一致，38 页 href 形态全为逐字 `<link rel="apple-touch-icon" sizes="180x180" href="/tools/static/apple-touch-icon.png">`）、缺失恰 289 页；theme-color 在位恰 40 页（全为逐字 `<meta name="theme-color" content="#2563eb">`，与 static/site.webmanifest 的 theme_color #2563eb 对齐）、缺失恰 287 页；两项同缺 287 页，watermark／doc-to-pdf 两页已有 theme-color 只缺 apple-touch-icon（theme 缺失集为 apple 缺失集子集）。289 页图标档构成：仅 ico 158 页、ico＋svg 129 页、ico＋svg＋theme 2 页（watermark／doc-to-pdf），与 favicon_links.test.js 三档计数 158／131／38 互洽（131＝129＋2）。资产 static/apple-touch-icon.png 已存在（10,867 字节，PNG IHDR 实测 180×180）；289 页 head 内 icon 链接行全部独立成行（缩进 4 空格或 0 空格两形态）、无 head 内共享分片（{{template}} 命中 0）、全部含 </head>，插入锚点齐备。影响面：289 个公开页在 iOS 添加到主屏幕时无品牌图标、退化为页面截图；287 页移动端浏览器地址栏／状态栏无品牌主题色，与 28–34 轮 head 呈现链完成度不一致，为该链最后一项。
+3. **一日可高质量完成且风险最低**：只动 289 个模板的 head（纯插入 1–2 行，既有行逐字不动），不碰 body／JS／Go 代码；插入行逐字循 38 页完整档范本（templates/json_parser.html 图标块第 5–6 行），可由新测试逐字复算锚定，回归面可控。alert() 内联化须先设计共享提示样式再逐页改造 19 页、label for= 关联涉及 33 页表单语义复核，两者工时与回归面均高于本项，且链位在本项之后。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **289 页各在 head 内插入 apple-touch-icon 行，287 页（289 页中除 watermark／doc-to-pdf 外）各再插入 theme-color 行**，两行逐字为：
+  ```html
+  <link rel="apple-touch-icon" sizes="180x180" href="/tools/static/apple-touch-icon.png">
+  <meta name="theme-color" content="#2563eb">
+  ```
+  缩进与本页既有 icon 链接行一致（4 空格或 0 空格，逐页随既有行）。插入点：head 内最后一条 `rel="icon"` 链接行之后，apple-touch-icon 在前、theme-color 在后（循完整档 ico→svg→32→16→apple→theme 顺序）；watermark／doc-to-pdf 两页 theme-color 已紧随 svg 行在位，只在 svg 行与 theme-color 行之间插入 apple-touch-icon 一行。纯插入：289 页既有行逐字不动（以 git diff 纯新增为凭，合计 +576 行＝apple 289＋theme 287；287 页各 +2 行、watermark／doc-to-pdf 各 +1 行）。
+- **新增 tests/apple_touch_icon_theme_color.test.js**（零依赖，循 json_ld_structured_data.test.js／favicon_links.test.js 风格）：① 由 categories.go 未注释 Path 推导 327 个活页（含三处异 slug 映射表逐字锚定），断言每页 head 内 apple-touch-icon 逐字标签恰 1 处、theme-color 逐字标签恰 1 处，且全文计数与 head 内计数相等（无 head 外引用）；② 顺序锚点：每页 apple-touch-icon 出现在 head 内最后一条 rel="icon" 行之后、theme-color 出现在 apple-touch-icon 之后、两行均在 </head> 之前；③ 38 页完整档名单逐字锚定（与 favicon_links FULL_TOOLS 一致）且其 head 既有 6 行图标块计数不变；watermark／doc-to-pdf 逐字锚定为「改前已有 theme、本轮只补 apple」两页；④ 资产断言：static/apple-touch-icon.png 存在、PNG 签名与 IHDR 180×180、字节数 10,867；⑤ 全仓计数锚点：templates 共 349 个文件、apple-touch-icon 出现总次数 339（改前 50＋289）、theme-color 出现总次数 339（改前 52＋287）；⑥ postman 留档模板不在活页推导集内且其 apple／theme 仍为 0；未注释 Path 327、sitemap `<loc>` 329 口径不变（沿用 seo_routes 锚点，本测试不起服务）。
+- **同步修订 tests/favicon_links.test.js 第 3 节三档计数锚点**：档位按本轮新形态重定义——ico＋apple＋theme 档 158 个（改前仅 ico 档）、ico＋svg＋apple＋theme 档 131 个（改前 ico＋svg 档，含 watermark／doc-to-pdf）、完整档 38 个不变；tierOther 仍须为 0；第 4 节完整档逐字名单与 isFull 等价断言逐字不动；文件头注释同步述明第 35 轮档位重定义。其余断言（ico 恰 1 处、资产 IHDR、路由文本等）逐字不动。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 233→234、总覆盖 951→952，注释同步述明第 35 轮新增（沿 34 轮先例）；其余断言逐字不动。
+- **不动**：38 页完整档模板的 head（既有 6 行块逐字不动）；index.html 与 10 个非工具白名单模板（均已完整档）；289 页模板的 body／脚本／样式与 head 既有行（纯插入）；svg／32／16 三档统一（29 轮 PM「不做三档统一」口径维持，本轮只补 apple 与 theme 两行，不给 158＋131 页补 svg／png 图标行）；templates/base.html（非活页模板，其 icons/ 路径资产 static/icons/apple-touch-icon.png 存在且同为 10,867 字节 180×180，非缺陷，本轮不动）；tools/categories.go、main.go、mount.go、sitemap 与 Path 注册；postman 模板（维持留档 404，不补）；alert() 与 label for=（下轮）；无 h1 三页与 qrcode img alt（附记，36 轮与 alert 页重叠时顺带）；calendar.js 的 console.log（附记另议）；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准（seo_routes.test.js 锚点，grep 328 含被注释的 postman 注册文本），sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：27 处 alert() 弹窗校验改为内联提示（19 个模板＋2 处 JS）（**本轮不选，指定第 36 轮首位候选**：阻塞式原生弹窗体验粗糙属实且为附记链上等待最久者（32 轮起记附记），但须先抽共享内联提示／Toast 样式再逐页替换 19 页错误路径并加测试锚点，工时与回归面均大于本轮 head 链任务；36 轮按「共享样式先行＋核心页分批」执行，ping／quicksort／shorturl／qrcode 四页与附记无 h1／img alt 重叠，可同轮顺带）／33 页 172 处 label 补 for= 关联（**本轮不选，指定第 37 轮候选**：点击聚焦与读屏可达收益属实、机械补属性难度小至中，但本轮新确立、链位在 alert 之后，且须逐页复核 label 与相邻 input 的语义对应（172 处不得盲配），不与本轮并行）／Go 工具链升级 1.25.14→1.26.11（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 289 个活工具模板（327 活页推导集减去 38 页完整档，名单由推导规则与 favicon_links FULL_TOOLS 补集逐字确定，开发轮以脚本推导并记录名单、各仅插入 1–2 行）；新增 tests/apple_touch_icon_theme_color.test.js；同步修订 tests/favicon_links.test.js 第 3 节档位计数与文件头注释；同步修订 tests/canonical_domain.test.js 扫描计数 233→234、951→952 与注释；BACKLOG.md 本轮记录。`git status` 仅此 293 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——活页 327、apple 在位 38／缺失 289、theme 在位 40／缺失 287、两项同缺 287、watermark／doc-to-pdf 只缺 apple、289 页档构成 158／129／2、全仓 apple 出现 50 次／theme 出现 52 次、资产 10,867 字节 IHDR 180×180；改后 327 活页每页 head 内 apple 逐字标签恰 1、theme 逐字标签恰 1、缺失 0，全仓 apple／theme 出现各 339 次；289 页 git diff 纯新增合计 +576 行（287 页 +2、watermark／doc-to-pdf +1）、删除 0 行；38 页完整档模板 diff 为空；favicon_links.test.js 全过（新档位 158／131／38、tierOther 0）；canonical_domain.test.js 全过（tests 234、覆盖 952）；postman 模板 apple／theme 仍 0 且 /tools/postman 仍 404；未注释 Path 327、sitemap `<loc>` 329 不变。
+  - 本地实测：自建服务抽查 jsonpath-tester（仅 ico 档）／json-string-escaper（ico＋svg 档）／watermark（只补 apple）／morse-code-translator（0 空格缩进档）／json-parser（完整档对照）／index 六页 GET 200，渲染 HTML 中 apple 与 theme 逐字标签各恰 1 处且在 head 内、顺序合规；资产 GET /tools/static/apple-touch-icon.png 200、10,867 字节、Content-Type image/png；挂载形态 /tool-web/json-string-escaper 的 apple href 已改写为 /tool-web/static/apple-touch-icon.png 且该资产经 /tool-web/static/apple-touch-icon.png GET 200（mount 既有改写复核）；六页 title／meta description／og／JSON-LD 渲染与改前一致（纯插入无副作用）。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 json-string-escaper＋watermark 两页）：页面正常渲染、控制台报错 0、HTTP≥400 为 0（apple-touch-icon 资产请求 200 或不请求均可、不得 404）、无横向溢出；功能抽查——json-string-escaper 输入一段文本执行转义输出正常、watermark 页上传控件在位可操作；DOM 中 apple-touch-icon 与 theme-color 标签存在且取值逐字合规。iOS 主屏幕图标真机效果浏览器内不可验，以 head 标签＋资产 200 为凭，QA 记录此限制。
+  - 回退验证：临时删任一 289 页 apple 行后新测试须失败；临时改任一 287 页 theme-color 值一字后新测试须失败；临时把任一 289 页 apple 行移到 body 后新测试须失败；恢复后全过。
+- **改动文件**：上述 289 个模板／tests/apple_touch_icon_theme_color.test.js（新增）／tests/favicon_links.test.js（第 3 节档位 158／131／38 重定义与注释）／tests/canonical_domain.test.js（扫描计数 233→234、951→952 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（233 个文件基线＋新增 1＝234，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地六页实测与真浏览器两页双宽合规；部署后线上 /tool-web 同标准复核（/tool-web/json-string-escaper 与 /tool-web/watermark 的 apple／theme 标签合规、/tool-web/static/apple-touch-icon.png 200、真浏览器控制台 0 报错、功能抽查正常）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：289 页 apple-touch-icon＋287 页 theme-color 补齐→本轮交付（32 轮确立、34 轮指定第 35 轮首位，PM 定序兑现承诺并同轮顺带 theme-color，head 呈现链收尾）／27 处 alert() 内联化→第 36 轮首位候选（共享样式先行＋核心页分批，无 h1 三页与 qrcode img alt 同页重叠可顺带）／33 页 172 处 label for= 关联→第 37 轮候选／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–34 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD b69c683 与远端 origin/muse/dev-20260929 同步；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：未注释 Path 327 个、三处异 slug 映射 modbus_frame_tool／register_bitfield_editor／model_3d_viewer 均在推导内、327 页恰映射 327 个唯一模板、apple 在位 38 页与 favicon_links FULL_TOOLS 逐字一致且 href 形态全同、缺失 289 页、theme 在位 40 页全 #2563eb 且与 manifest theme_color 对齐、缺失 287 页、两项同缺 287 页、watermark／doc-to-pdf 只缺 apple、289 页档构成 158／129／2 与 favicon 三档 158／131／38 互洽、资产 static/apple-touch-icon.png 10,867 字节 IHDR 180×180、289 页 icon 行全独立成行且缩进两形态、head 内共享分片命中 0、全仓 templates 349 个 apple 出现 50 次 theme 出现 52 次、postman 两项仍 0、canonical_domain 扫描计数 233／951 须同步更新、tests/*.test.js 233 个文件）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+**开发轮交付记录（2026-12-11，体验打磨第 35 轮，待评审／测试／QA 验收）**：按规格完成——改前基线复测与 PM 实锤一致（活页 327、apple 在位 38／缺失 289、theme 在位 40／缺失 287、两项同缺 287、watermark／doc-to-pdf 只缺 apple、289 页档构成 158／129／2、资产 10,867 字节 IHDR 180×180、icon 行全独立成行）；289 个模板各在 head 内最后一条 rel="icon" 行之后纯插入逐字 apple 行（287 页再插入 theme 行，watermark／doc-to-pdf 只在 svg 与既有 theme 之间插 apple 一行，缩进随本页既有 icon 行），git diff 纯新增 +576 行、删除 0 行，38 页完整档模板 diff 为空。新增 tests/apple_touch_icon_theme_color.test.js（6562 passed／0 failed：327 活页推导含三处异 slug 映射、每页 head 内 apple／theme 逐字标签恰 1 且全文=head 计数、顺序与独立成行及缩进锚点、38 完整档 6 行块与 watermark／doc-to-pdf 逐字锚定、新档位 158／131／38、资产 10,867 字节 180×180、全仓 rel="apple-touch-icon" 与 name="theme-color" 出现各 339 次且逐字标签各 338 处（差 1 处为 base.html 变体）、postman 两项仍 0、Path 327 与 sitemap 329 口径）；同步修订 tests/favicon_links.test.js 第 3 节档位重定义（ico＋apple＋theme 158、ico＋svg＋apple＋theme 131、完整档 38 不变、tierOther 0，第 4 节名单不动，PASS 5787／FAIL 0）与 tests/canonical_domain.test.js 扫描计数（tests 233→234、覆盖 951→952，PASS 5129／FAIL 0）。全量 tests/*.test.js 234/234 全绿，go test ./...／go vet／go build 通过（go1.25.14）。回退验证三项均失败、恢复后全过（删 jsonpath-tester apple 行、改其 theme 值一字、把其 apple 行移到 body，新测试退出码均为 1，恢复后 0）。本地实测（自建服务 127.0.0.1:18099，测后已停）：jsonpath-tester／json-string-escaper／watermark／morse-code-translator／json-parser／index 六页 GET 200，head 内 apple／theme 逐字各恰 1 且顺序合规、title 与 JSON-LD 在位；资产 GET /tools/static/apple-touch-icon.png 200、10,867 字节、image/png；挂载形态 /tool-web/json-string-escaper 与 /tool-web/watermark 的 apple href 已改写为 /tool-web/static/apple-touch-icon.png 且该资产 GET 200；/tools/postman 仍 404、sitemap <loc> 329 不变。git status 恰 293 文件（289 模板＋1 新增测试＋2 修订测试＋BACKLOG.md）。未做：真浏览器 390px 与桌面宽双宽核查（控制台报错、横向溢出、json-string-escaper 转义与 watermark 上传控件功能抽查）留待 QA 轮执行，iOS 主屏幕真机效果浏览器内不可验、以 head 标签＋资产 200 为凭并记录此限制；部署留待测试轮后经 ~/workspace/deploy/toolweb/deploy.sh 执行（仅 /tool-web）。铁律：仅 muse/dev-20260929 提交推送，未碰 master，未 force-push。
+
+---
+
 # 体验巡检（2026-12-10 · 33 轮交付后复巡轮 · 第 34 轮候选）
 
 ## 已知缺陷清单复核

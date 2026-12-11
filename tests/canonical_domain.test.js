@@ -230,11 +230,12 @@ function walk(dir, out) {
   });
   return out;
 }
-/* 第 34 轮新增 tests/json_ld_structured_data.test.js 后 tests 232→233、总覆盖 950→951。 */
+/* 第 34 轮新增 tests/json_ld_structured_data.test.js 后 tests 232→233、总覆盖 950→951；
+ * 第 35 轮新增 tests/apple_touch_icon_theme_color.test.js 后 tests 233→234、总覆盖 951→952。 */
 var scanDirs = [
   [path.join(ROOT, "templates"), 349],
   [path.join(ROOT, "static"), 369],
-  [path.join(ROOT, "tests"), 233]
+  [path.join(ROOT, "tests"), 234]
 ];
 var scanned = 0;
 scanDirs.forEach(function (pair) {
@@ -247,7 +248,7 @@ scanDirs.forEach(function (pair) {
     ok(!data.includes(Buffer.from(PLACEHOLDER)), "零占位域名残留：" + path.relative(ROOT, p));
   });
 });
-eq(scanned, 951, "零残留扫描覆盖 951 个文件");
+eq(scanned, 952, "零残留扫描覆盖 952 个文件");
 
 /* ---------- 8. 模板外两处与 sitemap 注释 ---------- */
 var LC = fs.readFileSync(path.join(ROOT, "static", "js", "launch_checklist.js"), "utf8");

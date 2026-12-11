@@ -30,6 +30,12 @@
  * 本轮补齐，逐字名单）＋10 个非工具白名单＋index，三档计数
  * 158／131／38 逐字锚定——删任一活模板任一 icon 行、或改名
  * static/favicon.ico，本测试须失败。
+ * 第 35 轮档位重定义（apple_touch_icon_theme_color 补齐后）：289 页
+ * 各补 apple-touch-icon、287 页再补 theme-color，三档数字不变、
+ * 含义更新为 ico＋apple＋theme 158、ico＋svg＋apple＋theme 131
+ * （含 watermark／doc-to-pdf）、完整档 38 不变；第 3 节按新形态
+ * 锚定（每活页 apple 与 theme 恰 1 处），第 4 节完整档逐字名单
+ * 与 isFull 等价断言逐字不动，svg／32／16 三档统一仍不做。
  * 覆盖：categories.go 推导活 Path（剔除注释行后 327 个；含注释的
  * postman 注册文本 Path 总数 328 不变）→ define 名（连字符转下划线）
  * → 模板文件唯一映射；每活模板 head 内 5 类 href 计数与 theme-color
@@ -148,8 +154,9 @@ liveSlugs.forEach(function (slug) {
 });
 eq(liveFiles.length, 327, "活工具模板映射 327 个文件");
 
-/* ---------- 3. 每活模板：ico 恰 1 处在 head 内，其余 0/1 且无 head 外引用 ---------- */
-var tierIcoOnly = 0, tierIcoSvg = 0, tierFull = 0, tierOther = [];
+/* ---------- 3. 每活模板：ico／apple／theme 恰 1 处在 head 内，其余 0/1 且无 head 外引用 ----------
+ * 第 35 轮档位重定义：ico＋apple＋theme 158、ico＋svg＋apple＋theme 131、完整档 38。 */
+var tierIcoAppleTheme = 0, tierIcoSvgAppleTheme = 0, tierFull = 0, tierOther = [];
 liveFiles.forEach(function (f) {
   var t = TPLS[f], head = headOf(t);
   ok(head !== "", f + " 含 </head>");
@@ -160,17 +167,18 @@ liveFiles.forEach(function (f) {
     ok(n === 0 || n === 1, f + " head 内 " + HREFS[i] + " 至多 1 处（实得 " + n + "）");
     eq(count(t, HREFS[i]), n, f + " 全文 " + HREFS[i] + " 与 head 内计数一致（无 head 外引用）");
   });
-  ok(tc === 0 || tc === 1, f + " head 内 theme-color #2563eb 至多 1 处（实得 " + tc + "）");
+  eq(c[4], 1, f + " head 内 apple-touch-icon 恰 1 处（第 35 轮补齐）");
+  eq(tc, 1, f + " head 内 theme-color #2563eb 恰 1 处（第 35 轮补齐）");
   eq(count(t, THEME), tc, f + " 全文 theme-color 与 head 内计数一致");
-  if (c[0] === 1 && c[1] === 0 && c[2] === 0 && c[3] === 0 && c[4] === 0 && tc === 0) tierIcoOnly++;
-  else if (c[0] === 1 && c[1] === 1 && c[2] === 0 && c[3] === 0 && c[4] === 0) tierIcoSvg++;
+  if (c[0] === 1 && c[1] === 0 && c[2] === 0 && c[3] === 0 && c[4] === 1 && tc === 1) tierIcoAppleTheme++;
+  else if (c[0] === 1 && c[1] === 1 && c[2] === 0 && c[3] === 0 && c[4] === 1 && tc === 1) tierIcoSvgAppleTheme++;
   else if (c[0] === 1 && c[1] === 1 && c[2] === 1 && c[3] === 1 && c[4] === 1 && tc === 1) tierFull++;
   else tierOther.push(f);
 });
 eq(tierOther.length, 0, "活工具模板无三档外形态（" + tierOther.join("、") + "）");
-eq(tierIcoOnly, 158, "仅 ico 档 158 个（本轮不动）");
-eq(tierIcoSvg, 131, "ico＋svg 档 131 个（本轮不动）");
-eq(tierFull, 38, "完整档 38 个（既有 25＋本轮补齐 13）");
+eq(tierIcoAppleTheme, 158, "ico＋apple＋theme 档 158 个（第 35 轮重定义，改前仅 ico 档）");
+eq(tierIcoSvgAppleTheme, 131, "ico＋svg＋apple＋theme 档 131 个（第 35 轮重定义，改前 ico＋svg 档）");
+eq(tierFull, 38, "完整档 38 个（既有 25＋第 29 轮补齐 13，第 35 轮不变）");
 
 /* ---------- 4. 完整档逐字名单与逐字标签 ---------- */
 var fullSet = {};
