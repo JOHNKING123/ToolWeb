@@ -146,6 +146,11 @@
         wrap._init = true;
         input.addEventListener('change', function() {
             window.clearImageUploadPreview(wrap);
+            var prevErr = wrap.nextElementSibling;
+            if (prevErr && prevErr.classList && prevErr.classList.contains('inline-error')) {
+                prevErr.textContent = '';
+                prevErr.classList.remove('show');
+            }
             const file = input.files && input.files[0];
             if (!file) return;
             const objectUrl = URL.createObjectURL(file);
@@ -159,7 +164,16 @@
             };
             image.onerror = function() {
                 URL.revokeObjectURL(objectUrl);
-                alert('无法读取图片尺寸，请更换图片后重试');
+                var errEl = wrap.nextElementSibling;
+                if (!errEl || !errEl.classList || !errEl.classList.contains('inline-error')) {
+                    errEl = document.createElement('div');
+                    errEl.className = 'inline-error';
+                    errEl.setAttribute('role', 'alert');
+                    errEl.setAttribute('aria-live', 'polite');
+                    wrap.parentNode.insertBefore(errEl, wrap.nextSibling);
+                }
+                errEl.textContent = '无法读取图片尺寸，请更换图片后重试';
+                errEl.classList.add('show');
             };
             image.src = objectUrl;
         });

@@ -630,3 +630,9 @@ body {
         justify-content: center;
     }
 } 
+
+/* 内联提示（体验打磨第 36 轮）：替代 alert() 弹窗，配色循 percentage_calc .pc-error */
+.inline-error { display: none; margin-top: .6rem; padding: .6rem .8rem; border: 1px solid #fecaca; background: #fef2f2; color: #991b1b; border-radius: .5rem; font-size: .9rem; }
+.inline-error.show { display: block; }
+.inline-notice { display: none; margin-top: .6rem; padding: .6rem .8rem; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e40af; border-radius: .5rem; font-size: .9rem; }
+.inline-notice.show { display: block; }

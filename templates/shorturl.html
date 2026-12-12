@@ -104,10 +104,10 @@
             <div class="col-lg-10">
                 <div class="card shadow-sm">
                     <div class="card-header bg-primary text-white">
-                        <h4 class="mb-0">
+                        <h1 class="h4 mb-0">
                             <i class="material-icons mr-2">link</i>
                             短链接生成器
-                        </h4>
+                        </h1>
                     </div>
                     <div class="card-body p-4">
                         <form id="shorturlForm" class="mb-4">
@@ -126,6 +126,7 @@
                             </div>
                         </form>
 
+                        <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
                         <div id="result" class="d-none result-section">
                             <h5>
                                 <i class="material-icons mr-2">check_circle</i>
@@ -182,9 +183,11 @@
         </div>
     </div>
 
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
     document.getElementById('shorturlForm').addEventListener('submit', async function(e) {
         e.preventDefault();
+        hideInlineError('inline-error');
         
         const url = document.getElementById('url').value;
         try {
@@ -204,10 +207,10 @@
                 // 滚动到结果区域
                 document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
             } else {
-                alert(data.error || '生成短链接失败');
+                showInlineError('inline-error', data.error || '生成短链接失败');
             }
         } catch (error) {
-            alert('请求失败，请稍后重试');
+            showInlineError('inline-error', '请求失败，请稍后重试');
         }
     });
 

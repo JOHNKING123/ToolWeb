@@ -652,6 +652,7 @@
                         </div>
                     </div>
                     <div class="markdown-content">
+                        <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
                         <div id="markdownPreview" class="markdown-preview"></div>
                         <div class="copy-tooltip">已复制到剪贴板</div>
                     </div>
@@ -765,6 +766,7 @@
         </div>
     </div>
 
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const markdownInput = document.getElementById('markdownInput');
@@ -802,6 +804,7 @@
 
             // 实时预览
             async function renderPreview() {
+                hideInlineError('inline-error');
                 if (!markdownInput.value.trim()) {
                     markdownPreview.innerHTML = '';
                     updateStats('');
@@ -831,12 +834,12 @@
                         // 再次检查以确保内容完全加载
                         setTimeout(checkScrollButton, 500);
                     } else {
-                        // 弹窗显示错误信息，不在预览窗口显示
-                        alert('渲染出错：' + data.error);
+                        // 内联显示错误信息，不在预览窗口显示
+                        showInlineError('inline-error', '渲染出错：' + data.error);
                     }
                 } catch (error) {
-                    // 弹窗显示服务器错误，不在预览窗口显示
-                    alert('服务器错误，请稍后重试');
+                    // 内联显示服务器错误，不在预览窗口显示
+                    showInlineError('inline-error', '服务器错误，请稍后重试');
                 }
             }
 
@@ -913,6 +916,7 @@
 
             // 导出按钮
             exportBtn.addEventListener('click', async () => {
+                hideInlineError('inline-error');
                 try {
                     const response = await fetch('/tools/api/markdown/export', {
                         method: 'POST',
@@ -935,7 +939,7 @@
                     window.URL.revokeObjectURL(url);
                     document.body.removeChild(a);
                 } catch (error) {
-                    alert('导出失败，请稍后重试');
+                    showInlineError('inline-error', '导出失败，请稍后重试');
                 }
             });
 

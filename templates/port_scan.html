@@ -63,6 +63,7 @@
                 <button id="scan-btn" class="btn-primary" style="padding:0.5rem 1.2rem;">扫描</button>
             </div>
             <div class="scan-tip">端口支持逗号分隔和范围格式，如 <b>22,80-85,443</b></div>
+            <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
             <div id="result" class="result-box" style="display:none;">
                 <div id="scan-current" class="scan-current" style="display:none;"></div>
                 <table class="scan-table" style="width:100%;"><thead><tr><th>端口</th><th>状态</th></tr></thead><tbody id="scan-table-body"></tbody></table>
@@ -70,6 +71,7 @@
             </div>
         </div>
     </main>
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
     function parsePorts(str) {
         let result = [];
@@ -85,9 +87,10 @@
         return result;
     }
     document.getElementById('scan-btn').onclick = async function() {
+        hideInlineError('inline-error');
         var host = document.getElementById('host-input').value.trim();
         var ports = document.getElementById('ports-input').value.trim();
-        if(!host || !ports) { alert('请输入主机和端口'); return; }
+        if(!host || !ports) { showInlineError('inline-error', '请输入主机和端口'); return; }
         var resultBox = document.getElementById('result');
         var current = document.getElementById('scan-current');
         var tableBody = document.getElementById('scan-table-body');

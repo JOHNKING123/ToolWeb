@@ -103,6 +103,7 @@
                     </div>
                     <button type="submit" class="btn btn-primary" id="submitBtn">生成水印图片</button>
                 </form>
+                <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
                 <div class="preview" id="preview"></div>
                 <div class="download-link" id="download"></div>
             </div>
@@ -136,6 +137,7 @@
 </div>
 {{template "image_preview_modal" .}}
 <script src="/tools/static/js/image-preview.js"></script>
+<script src="/tools/static/js/inline-feedback.js"></script>
 <script>
 // 动态加载字体选项
 fetch('/tools/api/fonts').then(resp => resp.json()).then(fonts => {
@@ -161,6 +163,7 @@ document.getElementById('repeatInput').addEventListener('change', function(e) {
 
 document.getElementById('watermarkForm').addEventListener('submit', async function(e) {
     e.preventDefault();
+    hideInlineError('inline-error');
     const form = e.target;
     const formData = new FormData(form);
     const submitBtn = document.getElementById('submitBtn');
@@ -179,7 +182,7 @@ document.getElementById('watermarkForm').addEventListener('submit', async functi
         document.getElementById('preview').innerHTML = `<img src="${url}" class="preview-img image-preview-open" alt="水印预览" draggable="false">`;
         document.getElementById('download').innerHTML = `<a href="${url}" download="watermarked.jpg" class="btn btn-secondary">下载图片</a>`;
     } catch (err) {
-        alert('生成失败: ' + err.message);
+        showInlineError('inline-error', '生成失败: ' + err.message);
     } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = '生成水印图片';

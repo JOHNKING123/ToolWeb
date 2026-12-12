@@ -189,6 +189,7 @@
                         <label for="file">选择图片：</label>
                         <input type="file" id="file" name="file" accept="image/*" required>
                     </div>
+                    <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
                     <div class="form-group" id="originalPreviewWrap" style="display:none;">
                         <label>原图预览</label>
                         <div class="original-preview">
@@ -302,6 +303,7 @@
             <img id="imagePreviewImg" alt="" draggable="false">
         </div>
     </div>
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
     const MM_PER_INCH = 25.4;
     let currentUnit = 'px';
@@ -539,6 +541,7 @@
     document.getElementById('file').addEventListener('change', function() {
         const file = this.files && this.files[0];
         if (!file) return;
+        hideInlineError('inline-error');
         clearOriginalPreview();
         const objectUrl = URL.createObjectURL(file);
         previewObjectUrl = objectUrl;
@@ -561,7 +564,7 @@
             previewObjectUrl = '';
             originalWidthPx = 0;
             originalHeightPx = 0;
-            alert('无法读取图片尺寸，请更换图片后重试');
+            showInlineError('inline-error', '无法读取图片尺寸，请更换图片后重试');
         };
         img.src = objectUrl;
     });
@@ -575,13 +578,14 @@
     }
     document.getElementById('resizeForm').onsubmit = function(e) {
         e.preventDefault();
+        hideInlineError('inline-error');
         const fileInput = document.getElementById('file');
         const width = document.getElementById('width').value;
         const height = document.getElementById('height').value;
         const mode = document.getElementById('mode').value;
         const format = document.getElementById('format').value;
         if(!fileInput.files || fileInput.files.length === 0) {
-            alert('请先选择图片文件');
+            showInlineError('inline-error', '请先选择图片文件');
             return;
         }
         const formData = new FormData();

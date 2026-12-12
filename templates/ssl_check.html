@@ -56,13 +56,16 @@
                 <input id="domain-input" type="text" placeholder="请输入域名，如 baidu.com" style="width:70%;padding:0.5rem;">
                 <button id="ssl-btn" class="btn-primary" style="padding:0.5rem 1.2rem;">检测</button>
             </div>
+            <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
             <div id="result" class="result-box" style="display:none;"></div>
         </div>
     </main>
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
     document.getElementById('ssl-btn').onclick = function() {
+        hideInlineError('inline-error');
         var domain = document.getElementById('domain-input').value.trim();
-        if(!domain) { alert('请输入域名'); return; }
+        if(!domain) { showInlineError('inline-error', '请输入域名'); return; }
         var resultBox = document.getElementById('result');
         resultBox.style.display = 'block';
         resultBox.innerHTML = '检测中...';

@@ -1,3 +1,65 @@
+# 体验巡检（2026-12-12 · 35 轮交付后复巡轮 · 第 36 轮候选）
+
+## 已知缺陷清单复核
+- 35 轮 apple-touch-icon＋theme-color 补齐已提交（8f4e7bd，分支 muse/dev-20260929，工作区干净）；head 呈现链（manifest→favicon→canonical→og→JSON-LD→apple-touch-icon／theme-color）收尾。
+- 任务书历史缺陷本轮代码级复查未复现：music_visualizer stopPlayback 6 处在位、GB/T 7714 stripTrailingDots 在位、percentage_calc .pc-error 在位、sitemap 路由在位（main.go handleSitemap）；GPA／色盲／Shell --include 沿 12-11 结论已修复。
+- 本轮走查：公网 https://www.it-tool.eu.cc/tool-web/ 首页与 /tool-web/qrcode 文本抓取正常渲染（卡片/分类齐全、无 undefined 渲染字面、JSON-LD Price 0 CNY 可解析）；全仓代码普查复核 alert／label／clipboard／h1／img alt 五项（见下）。390px 真浏览器交互与控制台回归本轮以代码普查为准，开发轮 QA 须真浏览器复核（沿历轮惯例）。
+
+## 今日 Top3 候选（不提议新工具）
+1. **27 处 alert() 弹窗校验改为内联提示（19 个模板＋1 处真实 JS）**（第 36 轮预定首位项，本轮精确复测）：模板内 alert 恰 27 处／19 文件（barcode_generator/base64toimg/dns_lookup/domain_check/img2base64/img_compress/img_convert/img_resize×2/ip_lookup/markdown_preview×3/my_test_app×2/ping/port_scan/qrcode×2/quicksort/rsa×3/shorturl×2/ssl_check/watermark），另 static/js/image-preview.js:162 真实 alert 1 处（html_to_markdown.js:488 的 alert 为演示字符串、非真实调用，不计）；阻塞式原生弹窗、无样式、移动端体验差，与全站内联报错风格不一致。影响面：19 个工具页的全部错误路径，用户输错即被弹窗打断、且弹窗不指向出错字段。同页重叠附记可顺带：ping/quicksort/shorturl 三页无 h1（全仓无 h1 模板仅 8 个、活页恰此 3 个）、qrcode 页动态 img 无 alt（templates/qrcode.html:129，全仓静态 img 无 alt 恰 1 处）。难度中（先抽共享内联提示/Toast 样式与失败回退，再逐页替换 alert 为字段旁内联错误区＋测试锚点防回归，核心页一日可高质量完成）。
+2. **label 未关联 for=：紧邻口径 252 处／60 页（点击标签不聚焦、读屏无法关联）**（第 37 轮预定候选，本轮复测扩围）：口径为「label 无 for、不包裹控件、其后仅空白/简单容器即紧邻带 id 的 input/select/textarea」，复测 252 处／60 页（12-11 的 172 处／33 页为更严的直接紧邻子集，本轮口径含一层容器包裹、头部页一致：css_button_generator 18、css_shadow_radius_generator 18、quotation_generator 15、countdown_timer 13、css_clip_path_generator 13、css_flexbox_generator 13、invoice_generator 11、css_gradient_generator 10、img_retro_filter 10）。影响面：移动端点标签不能聚焦输入框（有效点击区缩小）、辅助技术读不出字段名，表单密集的 CSS 生成器类页面受累最重。难度小至中（252 处机械补 for= 与相邻控件 id 对齐、逐页复核语义对应不得盲配＋新增一致性测试锚点；只动模板 HTML 属性，不改 JS 逻辑）。
+3. **30 处 navigator.clipboard.writeText 无失败处理：复制被拒时静默失败**（本轮新确立）：语句级普查 27 个模板共 30 处 writeText 链无 .catch（markdown_preview/rsa/xml_formatter 各 2 处，aes/base64/chmod_calculator/color_converter/csv_json/des/html_entities/json_parser/json_yaml_converter/jwt_parser/md5/og_card_preview/password_generator/personal_files/regex_tester/relationship_calculator/serp_snippet_preview/sha1/sha256/sql_formatter/text_tools/timestamp/url_codec/uuid_generator 各 1 处；如 json_parser 复制走 .then 显示 tooltip、无 catch）；剪贴板权限被拒、非安全上下文或浏览器不支持时 Promise rejection 无人处理——无失败提示、用户以为已复制、粘贴出旧内容，旗舰页（json_parser/aes/base64）均在列。static/js 下自有脚本同类调用均有 try/catch 或回退，问题集中于模板内联脚本。影响面：27 个工具页的复制主路径在异常环境下静默失效。难度小至中（抽共享 copy 助手：clipboard 优先＋execCommand 回退＋失败内联提示，逐页替换 30 处＋测试锚点）。
+
+## 附记
+- calendar.js 仍有 2 处 console.log（用户不可见）；confirm() 多为删除类破坏性操作确认，原生语义恰当，不列缺陷。
+- 42 页含 <table>，抽查 dns-table/perm-table/kv-table 均为 width:100% 无横向滚动容器，长不可断字符串在 390px 下的溢出风险未经真浏览器证实，不列候选，QA 轮可顺带真机复核。
+- /tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD 8f4e7bd；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-12 · PM 选定轮，体验打磨第 36 轮）
+
+**选定：27 处 alert() 弹窗改为内联提示（19 个模板＋static/js/image-preview.js 1 处），顺带 ping／quicksort／shorturl 三页补 h1 与 qrcode 动态 img 补 alt** — 本轮唯一任务（非新工具）。
+
+**顺位**：巡检 Top3 中 PM 选定候选 1，兑现顺位链预定。方向（2026-11-07 用户决定：停新工具、只做页面编排与体验完善）下本项合规：改的是既有工具页的错误反馈呈现与标题语义，不新增工具、不改 Path 注册。硬依据如下：
+1. **链上预定到期**：alert 内联化自 32 轮巡检记附记、34 轮 PM 记「35 轮后定序分批」、35 轮 PM 明文指定「第 36 轮首位候选（共享样式先行＋核心页分批，无 h1 三页与 qrcode img alt 同页重叠可顺带）」；35 轮 head 呈现链已交付（8f4e7bd），本轮即第 36 轮，兑现预定，且顺带项正是 35 轮明文预留的同页重叠项（ping／quicksort／shorturl 均在本轮 19 页内、qrcode 亦然），不另开任务。
+2. **PM 本轮代码级复核实锤且条件全备**：模板内 `alert(` 恰 27 处／19 文件（barcode_generator 1、base64toimg 1、dns_lookup 1、domain_check 1、img2base64 1、img_compress 1、img_convert 1、img_resize 2、ip_lookup 1、markdown_preview 3、my_test_app 2、ping 1、port_scan 1、qrcode 2、quicksort 1、rsa 3、shorturl 2、ssl_check 1、watermark 1），逐处文案与行号已核（校验类 14 处、操作失败类 11 处、提示类 2 处：qrcode:108 Logo 未启用提示、my_test_app:469 暂无详细信息）；static/js 真实 alert 恰 1 处（image-preview.js:162 图片尺寸读取失败，html_to_markdown.js:488 为演示字符串不计）。19 页全部引用 static/css/style.css（逐页实测），共享样式有统一落点；image-preview.js 的 5 个使用页（base64toimg／img2base64／img_compress／img_convert／watermark）均在 19 页内且均引用 style.css。无 h1 活页恰 ping／quicksort／shorturl 3 页（ping 为 div.ping-title「Ping测试工具」、quicksort 为 h2「快速排序算法可视化演示」、shorturl 为 card-header 内 h4「短链接生成器」）；qrcode.html:129 动态 img 无 alt 为全仓静态 img 无 alt 恰 1 处。影响面：19 个工具页的全部错误路径走阻塞式原生弹窗——无样式、移动端须点「确定」才能继续、且不指向出错字段，与全站内联报错风格（percentage_calc .pc-error 等）不一致。
+3. **一日可高质量完成且风险可控**：共享 CSS＋共享小助手 JS 先行，19 页逐页机械替换（每页加 1 个错误区 div＋把 alert 调用换成助手调用，文案逐字保留），不碰 Go 代码与后端接口，回归面由新测试逐页锚定调用次数防漏改。label for= 补齐涉及 60 页表单语义逐处复核、clipboard 助手涉及 27 页复制主路径，两者工时与回归面均高于本项，且链位在本项之后。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **共享样式（static/css/style.css 末尾新增）**：`.inline-error`（默认 display:none；红色系：边框 #fecaca、底 #fef2f2、字 #991b1b，循 percentage_calc .pc-error 配色；圆角 .5rem、内边距 .6rem .8rem、字号 .9rem、margin-top .6rem）与 `.show` 显示态（display:block）；`.inline-notice`（信息提示变体：蓝灰系边框 #bfdbfe、底 #eff6ff、字 #1e40af，其余尺寸同 inline-error）与 `.show` 显示态。只追加新规则，既有规则逐字不动。
+- **共享助手（新增 static/js/inline-feedback.js）**：零依赖 IIFE，提供 `window.showInlineError(id, msg)`／`window.hideInlineError(id)`／`window.showInlineNotice(id, msg)`／`window.hideInlineNotice(id)`：按 id 取元素、textContent 赋值（禁止 innerHTML 拼用户输入）、加／去 `show` 类；元素不存在时静默返回不抛错。19 个模板各在页内脚本之前插入一行 `<script src="/tools/static/js/inline-feedback.js"></script>`（循既有 static/js 引用形态，挂载改写由 mount 既有机制处理）。
+- **19 页逐页替换（27 处，文案逐字保留原 alert 文案，rsa／watermark／shorturl／markdown_preview 的动态拼接表达式原样保留）**：每页在对应位置加错误区元素 `<div class="inline-error" id="<页内唯一 id>" role="alert" aria-live="polite"></div>`，原 alert 调用改为 showInlineError 调用并保留原流程控制（return／分支语义不变，如 qrcode:105 `return alert(...)` 改为 show 后 `return;`）。落点分三类：
+  - 字段校验类（错误区紧邻出错字段下方）：base64toimg「请输入Base64字符串」→输入区旁；dns_lookup／domain_check／ssl_check「请输入域名」→域名输入框旁；ip_lookup「请输入IP地址」→IP 输入框旁；ping「请输入主机」→主机输入框旁；port_scan「请输入主机和端口」→表单下方；qrcode「请输入内容」→内容输入框旁；quicksort「请输入有效的整数数组」→数组输入框旁；img2base64／img_compress／img_convert／img_resize:584「请先选择图片文件」→上传控件旁。
+  - 操作失败类（错误区在操作按钮／结果区旁，同页多处可共用一个错误区）：barcode_generator「复制失败，请手动下载图片」→复制按钮旁；img_resize:564「无法读取图片尺寸，请更换图片后重试」→预览区旁；markdown_preview 三处（渲染出错／服务器错误／导出失败）→预览区上方共用一区；rsa 三处（不支持 Web Crypto／密钥导出失败／密钥对生成失败）→生成区共用一区；shorturl 两处（生成失败／请求失败）→表单下方结果区旁；watermark「生成失败: …」→生成按钮旁；my_test_app:473「获取应用详情失败，请稍后重试」→详情区旁。
+  - 提示类（改 inline-notice，role="status"）：qrcode:108「提示：Logo 叠加暂未启用…」→结果区旁（生成成功且勾选 Logo 时显示，未勾选或重新生成时隐藏）；my_test_app:469「<appName> 暂无详细信息」→详情区旁。
+  - 清除语义：每次新操作开始时先 hide 对应错误区／提示区再执行校验；成功路径不得残留旧错误。只改 alert 所在分支与紧邻的清除点，不重构页内其余逻辑。
+- **image-preview.js:162**：image.onerror 内不再 alert，改为在 wrap 之后创建（或复用已存在的）`.inline-error` 元素、写入文案「无法读取图片尺寸，请更换图片后重试」并加 `show` 类；新一次选择图片（change 触发）时先移除／隐藏该错误区。逻辑自包含于 image-preview.js，不依赖 inline-feedback.js 的加载顺序；样式由 style.css 共享类提供（5 个使用页均已引用 style.css，开发轮复核）。
+- **顺带三页补 h1（视觉不变）**：ping `<div class="ping-title">Ping测试工具</div>`→`<h1 class="ping-title">Ping测试工具</h1>`；quicksort `<h2>快速排序算法可视化演示</h2>`→h1（若页内样式以 h2 选择器命中该标题，同步改选择器或加类保持字号不变）；shorturl card-header 内 `<h4 class="mb-0">`→`<h1 class="h4 mb-0">`（借 Bootstrap h4 类保持视觉字号，图标与文案逐字不变）。三页各恰 1 个 h1。
+- **顺带 qrcode img alt**：qrcode.html:129 动态 img 改为 `<img src="…" class="qrcode-img" alt="生成的二维码">`。
+- **新增 tests/alert_inline_feedback.test.js**（零依赖，循既有 tests 风格）：① templates 全仓 `alert(` 计数恰 0，19 页名单与改前计数表逐字锚定（27 处分布如上）；② static/js 中 `alert(` 恰 1 处且位于 html_to_markdown.js 演示字符串（锚定该行含演示标记），image-preview.js 中 alert 恰 0 且含 inline-error 创建／show 逻辑锚点；③ 19 页各含 `class="inline-error"` 元素≥1、showInlineError 调用次数与改前该页 alert 数对应（提示类两页另含 inline-notice 与 showInlineNotice 锚点：qrcode、my_test_app），19 页均引用 inline-feedback.js 且其 script 标签位于页内首个业务 script 之前，inline-feedback.js 含四个 window 函数锚点且无 innerHTML 赋值；④ style.css 含 `.inline-error`／`.inline-notice`／`.show` 规则锚点（配色逐字）；⑤ ping／quicksort／shorturl 各恰 1 个 `<h1` 且标题文案逐字锚定，qrcode.html 动态 img 含 `alt="生成的二维码"`；⑥ 模板内 `confirm(` 计数与改前实测一致（不动语义锚点，开发轮记录实测值）；未注释 Path 327、sitemap `<loc>` 329 口径不变（沿用 seo_routes 锚点，本测试不起服务）。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 234→235、总覆盖 952→953，注释同步述明第 36 轮新增（沿 34／35 轮先例）；其余断言逐字不动。
+- **不动**：19 页的其余 HTML／脚本逻辑与文案（仅 alert 分支、错误区插入、助手 script 行、h1／alt 三处顺带）；其余 308 个活页模板；confirm()（删除类破坏性操作确认，原生语义恰当）；html_to_markdown.js:488 演示字符串；Go 代码（main.go／mount.go／tools/categories.go）、Path 注册与 sitemap；postman 模板（维持留档 404）；label for=（第 37 轮）；clipboard writeText（第 38 轮候选）；calendar.js 的 console.log（附记另议）；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准，sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：label 未关联 for= 补齐 252 处／60 页（**本轮不选，指定第 37 轮首位候选**：点击聚焦与读屏可达收益属实、只动模板属性难度小至中，但 252 处须逐页复核 label 与相邻控件的语义对应不得盲配，工时与回归面高于本轮，且链位在 alert 之后——35 轮已指定其为第 37 轮，本轮兑现后直接取用巡检口径与头部页清单）／30 处 clipboard.writeText 无失败处理（**本轮不选，指定第 38 轮候选**：本轮新确立、复制静默失败属实，但链位在 label 之后，且须先抽共享 copy 助手再逐页替换 27 页复制主路径；本轮 barcode 复制失败改内联区后，38 轮可复用本轮 inline-error 呈现其失败提示，不与本轮并行）／Go 工具链升级 1.25.14→1.26.11（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 19 个模板（templates/barcode_generator.html／base64toimg.html／dns_lookup.html／domain_check.html／img2base64.html／img_compress.html／img_convert.html／img_resize.html／ip_lookup.html／markdown_preview.html／my_test_app.html／ping.html／port_scan.html／qrcode.html／quicksort.html／rsa.html／shorturl.html／ssl_check.html／watermark.html）；改 static/css/style.css（末尾追加共享规则）与 static/js/image-preview.js（onerror 改内联）；新增 static/js/inline-feedback.js 与 tests/alert_inline_feedback.test.js；同步修订 tests/canonical_domain.test.js 扫描计数 234→235、952→953 与注释；BACKLOG.md 本轮记录。`git status` 仅此 25 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——模板 alert 27 处／19 文件（逐文件计数与上表一致）、image-preview.js:162 真实 alert 1 处、html_to_markdown.js:488 演示串 1 处、ping／quicksort／shorturl h1 各 0、qrcode 动态 img 无 alt、19 页 style.css 引用各恰 1、模板 confirm( 实测计数；改后模板 alert 恰 0、static/js alert 恰 1（演示串）、19 页 inline-error 元素与 showInlineError 调用次数逐页对应（合计 error 调用 25＋notice 调用 2＝27，原 alert 全数转化）、三页 h1 各恰 1、qrcode img alt 在位、style.css 既有规则逐字未动（git diff 仅尾部新增）、canonical_domain.test.js 全过（tests 235、覆盖 953）；未注释 Path 327、sitemap `<loc>` 329、/tools/postman 仍 404 不变。
+  - 本地实测：自建服务抽查 qrcode（空内容提交→字段旁错误「请输入内容」可见且无弹窗；填内容＋勾 Logo 生成→二维码 img alt 在位、Logo 提示 notice 可见）／ping（空提交→「请输入主机」；标题为 h1 且视觉不变）／dns-lookup（空提交→「请输入域名」）／img-convert（未选文件点转换→「请先选择图片文件」；选一张坏图触发 image-preview onerror→预览旁内联错误）／shorturl（空提交或失败路径→内联错误、标题 h1 在位）／quicksort（空数组→「请输入有效的整数数组」、标题 h1 在位）六页 GET 200；每页重试成功路径后旧错误区隐藏（清除语义复核）；挂载形态 /tool-web/qrcode 的 inline-feedback.js 引用已改写为 /tool-web/static/js/inline-feedback.js 且该资产 GET 200。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 qrcode＋ping＋img-convert 三页）：触发上述错误路径时页面内联错误可见、浏览器 dialog 事件为 0（无原生弹窗）、控制台报错 0、HTTP≥400 为 0、无横向溢出；功能抽查——qrcode 正常生成二维码、ping 正常输入后错误区清除、img-convert 选图后预览正常；三页 h1 在 DOM 中各恰 1 个。
+  - 回退验证：临时恢复任一页一处 alert 后新测试须失败；临时删除 style.css 的 .inline-error 规则后新测试须失败；临时去掉 qrcode img 的 alt 后新测试须失败；恢复后全过。
+- **改动文件**：上述 19 个模板／static/css/style.css／static/js/image-preview.js／static/js/inline-feedback.js（新增）／tests/alert_inline_feedback.test.js（新增）／tests/canonical_domain.test.js（扫描计数 234→235、952→953 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（234 个文件基线＋新增 1＝235，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地六页实测与真浏览器三页双宽合规（dialog 0 为硬指标）；部署后线上 /tool-web 同标准复核（/tool-web/qrcode 与 /tool-web/ping 错误路径内联可见无弹窗、/tool-web/static/js/inline-feedback.js 200、真浏览器控制台 0 报错、功能抽查正常）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：27 处 alert 内联化＋3 页 h1＋qrcode alt→本轮交付（32 轮记附记、35 轮指定第 36 轮首位，PM 定序兑现承诺并顺带同页重叠的 h1／alt）／label for= 补齐 252 处／60 页→第 37 轮首位候选（紧邻口径与头部页清单可直接取用）／30 处 clipboard.writeText 失败处理→第 38 轮候选（本轮新确立，失败提示可复用本轮 inline-error）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–35 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD 8f4e7bd 与远端 origin/muse/dev-20260929 同步；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：模板 alert 恰 27 处／19 文件逐文件计数与文案行号核对无误、image-preview.js:162 真实 alert 1 处且其 5 个使用页均在 19 页内、html_to_markdown.js:488 为演示字符串、19 页 style.css 引用各恰 1、percentage_calc .pc-error 配色范本在位、ping div.ping-title／quicksort h2／shorturl card-header h4 三处无 h1 定位无误、qrcode.html:129 动态 img 无 alt、canonical_domain.test.js 扫描计数 234／952 须同步更新、tests/*.test.js 234 个文件）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-11 · 34 轮交付后复巡轮 · 第 35 轮候选）
 
 ## 已知缺陷清单复核

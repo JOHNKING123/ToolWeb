@@ -52,13 +52,16 @@
                 <input id="ip-input" type="text" placeholder="请输入IP地址，如 8.8.8.8" style="width:70%;padding:0.5rem;">
                 <button id="lookup-btn" class="btn-primary" style="padding:0.5rem 1.2rem;">查询</button>
             </div>
+            <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
             <div id="result" class="result-box" style="display:none;"></div>
         </div>
     </main>
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
     document.getElementById('lookup-btn').onclick = function() {
+        hideInlineError('inline-error');
         var ip = document.getElementById('ip-input').value.trim();
-        if(!ip) { alert('请输入IP地址'); return; }
+        if(!ip) { showInlineError('inline-error', '请输入IP地址'); return; }
         var resultBox = document.getElementById('result');
         resultBox.style.display = 'block';
         resultBox.innerHTML = '查询中...';

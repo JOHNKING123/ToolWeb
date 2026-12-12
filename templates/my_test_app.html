@@ -329,6 +329,8 @@
         </div>
         
         <!-- 应用列表 -->
+        <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
+        <div class="inline-notice" id="inline-notice" role="status" aria-live="polite"></div>
         <div id="apps-container">
             {{range $category, $apps := .AppCategories}}
             <div class="category-section" data-category="{{ $category }}">
@@ -404,6 +406,7 @@
         </div>
     </footer>
     
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
         // 格式化文件大小
         function formatFileSize(bytes) {
@@ -457,6 +460,8 @@
         
         // 显示应用详情
         async function showAppInfo(appId, appName) {
+            hideInlineError('inline-error');
+            hideInlineNotice('inline-notice');
             try {
                 const response = await fetch(`/tools/api/my-test-app?action=detail&id=${appId}`);
                 const data = await response.json();
@@ -466,11 +471,11 @@
                     window.open(`/tools/my-test-app/detail/${appId}`, '_blank');
                 } else {
                     // 没有详情文件，显示弹窗
-                    alert(`${appName} 暂无详细信息`);
+                    showInlineNotice('inline-notice', `${appName} 暂无详细信息`);
                 }
             } catch (error) {
                 console.error('获取应用详情失败:', error);
-                alert('获取应用详情失败，请稍后重试');
+                showInlineError('inline-error', '获取应用详情失败，请稍后重试');
             }
         }
         

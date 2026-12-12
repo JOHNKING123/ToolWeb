@@ -110,10 +110,11 @@
 <body>
     {{template "nav" .}}
     <main class="container">
-        <h2>快速排序算法可视化演示</h2>
+        <h1>快速排序算法可视化演示</h1>
         <div class="card">
             <label for="inputArray">请输入要排序的整数数组（用逗号分隔）：</label>
             <input id="inputArray" type="text" value="5,2,9,1,5,6" style="width: 300px;">
+            <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
             <button id="startSort" class="btn-primary">开始演示</button>
         </div>
         <div class="bar-chart-legend">
@@ -152,6 +153,7 @@
             </p>
         </section>
     </main>
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
     // 快排+步骤记录
     function quickSortWithSteps(arr) {
@@ -203,9 +205,10 @@
         container.innerHTML = html;
     }
     document.getElementById('startSort').onclick = function() {
+        hideInlineError('inline-error');
         const arrStr = document.getElementById('inputArray').value;
         const arr = arrStr.split(',').map(s=>parseInt(s.trim())).filter(x=>!isNaN(x));
-        if(arr.length === 0) { alert('请输入有效的整数数组'); return; }
+        if(arr.length === 0) { showInlineError('inline-error', '请输入有效的整数数组'); return; }
         const steps = quickSortWithSteps(arr);
         let idx = 0;
         const visual = document.getElementById('sort-visual');

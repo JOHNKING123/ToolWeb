@@ -366,6 +366,7 @@
 
                 <!-- 右侧：信息区域 -->
                 <div class="barcode-right">
+                    <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
                     <div class="barcode-info" id="barcodeInfo">
                         <h4>使用说明</h4>
                         <p>• 选择适合的条形码类型</p>
@@ -378,6 +379,7 @@
         </div>
     </div>
 
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
         // 条形码类型数据
         const barcodeTypes = [
@@ -617,6 +619,7 @@
         // 复制图片
         async function copyImage() {
             if (!currentBarcodeImage) return;
+            hideInlineError('inline-error');
             
             try {
                 const response = await fetch(currentBarcodeImage);
@@ -637,7 +640,7 @@
                 }, 2000);
             } catch (error) {
                 console.error('复制失败:', error);
-                alert('复制失败，请手动下载图片');
+                showInlineError('inline-error', '复制失败，请手动下载图片');
             }
         }
     </script>

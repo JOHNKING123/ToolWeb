@@ -62,9 +62,11 @@
                 <button id="check-btn" class="btn-primary" style="padding:0.5rem 1.2rem;">查询</button>
             </div>
             <div style="text-align:center;margin:0.5rem 0 0;color:#666;font-size:14px;">还没想好名字？用<a href="/tools/domain-name-ideas" style="color:#2196f3;">域名创意生成器</a>组合一批试试</div>
+            <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
             <div id="result" class="result-box" style="display:none;"></div>
         </div>
     </main>
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
     function parseWhois(whois) {
         // 常见字段正则
@@ -92,8 +94,9 @@
         return info;
     }
     document.getElementById('check-btn').onclick = function() {
+        hideInlineError('inline-error');
         var domain = document.getElementById('domain-input').value.trim();
-        if(!domain) { alert('请输入域名'); return; }
+        if(!domain) { showInlineError('inline-error', '请输入域名'); return; }
         var resultBox = document.getElementById('result');
         resultBox.style.display = 'block';
         resultBox.innerHTML = '查询中...';

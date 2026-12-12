@@ -97,6 +97,7 @@
             </div>
             <div class="tool-card" style="display:flex;align-items:flex-start;gap:2em;margin-bottom:1.5em;">
                 <button type="button" class="btn btn-secondary genkey-btn"><i class="material-icons">autorenew</i> 生成RSA密钥对</button>
+                <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
                 <div id="rsa-keypair-card" style="display:none; min-width:320px; max-width:520px; background:#f8fafc; border-radius:8px; box-shadow:0 1px 4px #e5e7eb; padding:0.7em 1em;">
                     <div style="font-weight:600;font-size:1em;margin-bottom:0.3em;">密钥对生成区</div>
                     <div style="margin-bottom:0.7em;">
@@ -123,6 +124,7 @@
             </div>
         </div>
     </div>
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         function showArea() {
@@ -195,9 +197,10 @@
             document.getElementById('rsa-copy-btn').style.display = 'none';
         }
         window.genRSAKeyPair = async function() {
+            hideInlineError('inline-error');
             console.log("genRSAKeyPair start")
             if(!window.crypto || !window.crypto.subtle) {
-                alert('当前浏览器不支持Web Crypto API，无法生成RSA密钥对');
+                showInlineError('inline-error', '当前浏览器不支持Web Crypto API，无法生成RSA密钥对');
                 return;
             }
             try {
@@ -222,7 +225,7 @@
                             '-----BEGIN PRIVATE KEY-----\n' + b64.match(/.{1,64}/g).join('\n') + '\n-----END PRIVATE KEY-----';
                         return pem;
                     } catch(e) {
-                        alert('密钥导出失败: ' + e);
+                        showInlineError('inline-error', '密钥导出失败: ' + e);
                         throw e;
                     }
                 };
@@ -234,7 +237,7 @@
                 document.getElementById('rsa-gen-public').value = pub;
                 document.getElementById('rsa-gen-private').value = pri;
             } catch(e) {
-                alert('密钥对生成失败: ' + e);
+                showInlineError('inline-error', '密钥对生成失败: ' + e);
                 console.error(e);
             }
         }

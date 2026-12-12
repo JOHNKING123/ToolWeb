@@ -59,6 +59,7 @@
                         <textarea id="b64" name="b64" class="result-textarea" rows="6" placeholder="粘贴Base64字符串，可带data:image头" required></textarea>
                     </div>
                     <div class="form-actions" style="margin-top:1.5rem;display:flex;gap:1rem;">
+                        <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
                         <button type="submit" class="btn btn-primary"><i class="material-icons">image</i> 生成图片</button>
                         <button type="button" class="btn btn-secondary" id="clearBtn"><i class="material-icons">clear</i> 清空</button>
                     </div>
@@ -83,6 +84,7 @@
     </div>
     {{template "image_preview_modal" .}}
     <script src="/tools/static/js/image-preview.js"></script>
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
     document.getElementById('clearBtn').onclick = function() {
         document.getElementById('b64').value = '';
@@ -90,9 +92,10 @@
     };
     document.getElementById('b64imgForm').onsubmit = function(e) {
         e.preventDefault();
+        hideInlineError('inline-error');
         const b64 = document.getElementById('b64').value.trim();
         if(!b64) {
-            alert('请输入Base64字符串');
+            showInlineError('inline-error', '请输入Base64字符串');
             return;
         }
         const formData = new FormData();

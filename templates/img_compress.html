@@ -59,6 +59,7 @@
                         <label for="img-file">选择图片：</label>
                         <input type="file" id="img-file" name="file" accept="image/*" required>
                     </div>
+                    <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
                     <div class="form-group upload-preview" id="imgCompressPreviewWrap" data-upload-preview="img-file" data-preview-image="imgCompressPreviewImg" data-preview-size="imgCompressPreviewSize" style="display:none;">
                         <label>原图预览</label>
                         <img id="imgCompressPreviewImg" class="image-preview-open" alt="原图预览" draggable="false">
@@ -105,6 +106,7 @@
     </div>
     {{template "image_preview_modal" .}}
     <script src="/tools/static/js/image-preview.js"></script>
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
     function formatImgBytes(bytes) {
         if (bytes < 1024) return bytes + ' B';
@@ -118,11 +120,12 @@
     }
     document.getElementById('img-compress-form').onsubmit = function(e) {
         e.preventDefault();
+        hideInlineError('inline-error');
         const fileInput = document.getElementById('img-file');
         const format = document.getElementById('img-format').value;
         const quality = document.getElementById('img-quality').value;
         if(!fileInput.files || fileInput.files.length === 0) {
-            alert('请先选择图片文件');
+            showInlineError('inline-error', '请先选择图片文件');
             return;
         }
         const originalFile = fileInput.files[0];

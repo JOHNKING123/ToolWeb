@@ -78,10 +78,12 @@
     <div>
         <div class="section-title">生成二维码</div>
         <div class="row"><label>内容</label><input type="text" id="qrText" placeholder="输入文本或链接..." style="width:70%;padding:0.5rem;"></div>
+        <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
         <div class="row"><label>大小</label><input type="number" id="qrSize" value="256" min="128" max="1024" step="8" style="width:80px;"> px</div>
         <div class="row"><label>前景色</label><input type="color" id="qrFgColor" value="#000000"> <label>背景色</label><input type="color" id="qrBgColor" value="#ffffff"></div>
         <div class="row"><label>Logo</label><input type="file" id="qrLogo" accept="image/*"></div>
         <button id="genBtn" class="btn btn-primary"><i class="material-icons">auto_fix_high</i> 生成</button>
+        <div class="inline-notice" id="inline-notice" role="status" aria-live="polite"></div>
         <div id="qrResult"></div>
     </div>
     <div>
@@ -94,18 +96,21 @@
         <b>💬 沟通一条龙：</b>需要把手机号做成「点一下就开聊」的 WhatsApp 聊天链接，用 <a href="/tools/whatsapp-link-generator" style="color:#0d9488;font-weight:600;">WhatsApp 链接生成器</a>（wa.me 链接＋预填消息＋内嵌二维码）—— 生成聊天入口、分享二维码，一套流程。
     </div>
 </div>
+<script src="/tools/static/js/inline-feedback.js"></script>
 <script>
 // 生成二维码
 const genBtn = document.getElementById('genBtn');
 genBtn.onclick = async function() {
+    hideInlineError('inline-error');
+    hideInlineNotice('inline-notice');
     const text = document.getElementById('qrText').value.trim();
     const size = parseInt(document.getElementById('qrSize').value) || 256;
     const fgColor = document.getElementById('qrFgColor').value;
     const bgColor = document.getElementById('qrBgColor').value;
-    if (!text) return alert('请输入内容');
+    if (!text) { showInlineError('inline-error', '请输入内容'); return; }
     if (document.getElementById('qrLogo').files[0]) {
         // 当前后端生成接口不支持叠加 Logo，先如实提示再生成普通二维码
-        alert('提示：Logo 叠加暂未启用，本次将生成不带 Logo 的二维码');
+        showInlineNotice('inline-notice', '提示：Logo 叠加暂未启用，本次将生成不带 Logo 的二维码');
     }
     // 后端接口为 POST /tools/api/qrcode（JSON 入参，返回 PNG 图片）；
     // 此前页面误用不存在的 /tools/api/qrcode/generate 且发 FormData，恒失败。
@@ -126,7 +131,7 @@ genBtn.onclick = async function() {
         }
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
-        document.getElementById('qrResult').innerHTML = `<img src="${url}" class="qrcode-img">`;
+        document.getElementById('qrResult').innerHTML = `<img src="${url}" class="qrcode-img" alt="生成的二维码">`;
     } catch (err) {
         document.getElementById('qrResult').innerHTML = `<span style='color:red'>生成失败：${err.message}</span>`;
     }
