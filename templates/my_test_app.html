@@ -472,10 +472,12 @@
                 } else {
                     // 没有详情文件，显示弹窗
                     showInlineNotice('inline-notice', `${appName} 暂无详细信息`);
+                    document.getElementById('inline-notice').scrollIntoView({behavior:'smooth',block:'center'});
                 }
             } catch (error) {
                 console.error('获取应用详情失败:', error);
                 showInlineError('inline-error', '获取应用详情失败，请稍后重试');
+                document.getElementById('inline-error').scrollIntoView({behavior:'smooth',block:'center'});
             }
         }
         

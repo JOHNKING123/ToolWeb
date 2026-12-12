@@ -187,6 +187,16 @@ ok(TPLS["shorturl.html"].indexOf('<h1 class="h4 mb-0">') !== -1, "shorturl h1 �
 ok(TPLS["shorturl.html"].indexOf("短链接生成器") !== -1, "shorturl h1 文案「短链接生成器」");
 eq(count(TPLS["qrcode.html"], 'alt="生成的二维码"'), 1, "qrcode 动态 img alt=\"生成的二维码\" 恰 1 处");
 
+/* ---------- 6b. 评审小修锚点（第 36 轮复审） ---------- */
+eq(count(TPLS["my_test_app.html"], "scrollIntoView({behavior:'smooth',block:'center'})"), 2, "my_test_app showAppInfo 两处提示后滚动入视口");
+ok(TPLS["my_test_app.html"].indexOf("document.getElementById('inline-notice').scrollIntoView") !== -1, "my_test_app notice 滚动目标为 inline-notice");
+ok(TPLS["my_test_app.html"].indexOf("document.getElementById('inline-error').scrollIntoView") !== -1, "my_test_app error 滚动目标为 inline-error");
+var b64 = TPLS["base64toimg.html"];
+ok(b64.indexOf(ERR_DIV) < b64.indexOf('<div class="form-actions"'), "base64toimg 错误区在 form-actions 之前（已移出 flex）");
+ok(b64.indexOf('id="b64"') < b64.indexOf(ERR_DIV), "base64toimg 错误区紧邻 Base64 字段之后");
+ok(TPLS["quicksort.html"].indexOf("main h1{font-size:1.5em;margin:.83em 0}") !== -1, "quicksort h1 同步原 h2 视觉（1.5em）");
+ok(TPLS["shorturl.html"].indexOf(".card-header h1{font-size:1em}") !== -1, "shorturl h1 还原原 h4 视觉（1em）");
+
 /* ---------- 7. confirm 不变与注册口径 ---------- */
 var confirmTotal = 0;
 tplNames.forEach(function (f) { confirmTotal += count(TPLS[f], "confirm("); });
