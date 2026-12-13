@@ -111,11 +111,11 @@
 <label><input type="radio" name="dbc-thrmode" id="dbc-manual"> 手动阈值 <b id="dbc-thr-val" style="color:#1d4ed8;"></b></label>
 </div>
 <div class="dbc-field disabled" id="dbc-thr-row">
-<label><span>手动阈值（灰度 ≤ 阈值视为文字保留）</span></label>
+<label for="dbc-thr"><span>手动阈值（灰度 ≤ 阈值视为文字保留）</span></label>
 <input type="range" id="dbc-thr" min="0" max="255" value="128" disabled aria-label="手动阈值">
 </div>
 <div class="dbc-field">
-<label><span>背景漂白强度</span><b id="dbc-strength-val">70%</b></label>
+<label for="dbc-strength"><span>背景漂白强度</span><b id="dbc-strength-val">70%</b></label>
 <input type="range" id="dbc-strength" min="0" max="100" value="70" aria-label="背景漂白强度">
 </div>
 <label class="dbc-check"><input type="checkbox" id="dbc-denoise" checked> 中值滤波去噪（去除孤立噪点，推荐开启）</label>
@@ -133,7 +133,7 @@
 <span class="dbc-tag" style="right:.6rem;">处理后</span>
 </div>
 <div class="dbc-field" style="margin-top:.9rem;">
-<label><span>对比位置</span><b id="dbc-pos-label">50%</b></label>
+<label for="dbc-pos"><span>对比位置</span><b id="dbc-pos-label">50%</b></label>
 <input type="range" id="dbc-pos" min="0" max="100" value="50" aria-label="对比位置">
 </div>
 <div class="dbc-readout" id="dbc-readout" aria-live="polite"></div>

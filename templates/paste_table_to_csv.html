@@ -100,12 +100,12 @@ transition:all .25s;z-index:9999;max-width:90vw;text-align:center;border:2px sol
 <div class="ptc-panel">
 <h3><i class="material-icons">content_paste</i> 1. 粘贴表格文本</h3>
 <div class="ptc-field">
-<label>原始文本 <b>（从网页／Excel／WPS 复制表格后直接粘贴）</b></label>
+<label for="ptc-input">原始文本 <b>（从网页／Excel／WPS 复制表格后直接粘贴）</b></label>
 <textarea id="ptc-input" placeholder="示例（制表符分隔）：&#10;姓名&#9;年龄&#9;城市&#10;张三&#9;28&#9;深圳&#10;李四&#9;35&#9;广州" spellcheck="false"></textarea>
 </div>
 <div class="ptc-row">
 <div class="ptc-field">
-<label>列分隔符 <b>（复制来源决定：Excel/网页表格多为制表符）</b></label>
+<label for="ptc-delim">列分隔符 <b>（复制来源决定：Excel/网页表格多为制表符）</b></label>
 <select id="ptc-delim">
 <option value="tab" selected>制表符 Tab（\t，Excel／网页表格默认）</option>
 <option value="comma">逗号 ,（CSV 文本）</option>
@@ -134,7 +134,7 @@ transition:all .25s;z-index:9999;max-width:90vw;text-align:center;border:2px sol
 <div class="ptc-panel">
 <h3><i class="material-icons">description</i> 3. CSV 输出</h3>
 <div class="ptc-field">
-<label>生成的 CSV <b>（RFC4180：含逗号／引号／换行的字段已加引号转义）</b></label>
+<label for="ptc-csv">生成的 CSV <b>（RFC4180：含逗号／引号／换行的字段已加引号转义）</b></label>
 <textarea id="ptc-csv" class="ptc-csv" readonly spellcheck="false" placeholder="列数校验通过后在此生成标准 CSV"></textarea>
 </div>
 <div class="ptc-actions">

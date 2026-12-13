@@ -89,17 +89,17 @@
             <div class="cgd-card">
                 <h3>网格尺寸与间距 <span class="cgd-hint">（改动即同步画布、预览与代码）</span></h3>
                 <div class="cgd-row">
-                    <label>列数（1–12）</label>
+                    <label for="cgd-cols">列数（1–12）</label>
                     <input type="number" id="cgd-cols" min="1" max="12" step="1" value="3">
-                    <label>行数（1–12）</label>
+                    <label for="cgd-rows">行数（1–12）</label>
                     <input type="number" id="cgd-rows" min="1" max="12" step="1" value="3">
                     <span class="cgd-hint">列数／行数变化时区域按新尺寸裁剪／补空，裁剪后非矩形区域会红字提示并禁用复制／下载直至修复。</span>
                 </div>
                 <div class="cgd-row">
-                    <label>column-gap（px）</label>
+                    <label for="cgd-col-gap">column-gap（px）</label>
                     <input type="range" id="cgd-col-gap" min="0" max="64" step="1" value="16">
                     <input type="number" id="cgd-col-gap-num" min="0" max="64" step="1" value="16">
-                    <label>row-gap（px）</label>
+                    <label for="cgd-row-gap">row-gap（px）</label>
                     <input type="range" id="cgd-row-gap" min="0" max="64" step="1" value="16">
                     <input type="number" id="cgd-row-gap-num" min="0" max="64" step="1" value="16">
                 </div>
@@ -121,7 +121,7 @@
                 </div>
                 <p class="cgd-hint" id="cgd-rect-info" style="margin:.7rem 0;">在画布上拖拽圈选矩形，再输入区域名生成区域；点击已命名单元格可选中该区域。</p>
                 <div class="cgd-row">
-                    <label>区域名</label>
+                    <label for="cgd-area-name">区域名</label>
                     <input type="text" id="cgd-area-name" placeholder="如 header" style="width:160px;">
                     <button class="cgd-btn" id="cgd-create-area" type="button">生成区域</button>
                     <span class="cgd-hint">区域名须字母开头＋字母数字下划线连字符；每个区域须为完整矩形，圈选内已有其它区域名时生成失败。</span>

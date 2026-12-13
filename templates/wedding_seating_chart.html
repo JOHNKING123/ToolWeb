@@ -153,19 +153,19 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 <div class="seat-panel">
 <h3><i class="material-icons">favorite</i> 婚宴信息</h3>
 <div class="seat-grid2">
-<div class="seat-field"><label>新郎姓名</label><input id="seat-couple1" placeholder="例：陈子涵"></div>
-<div class="seat-field"><label>新娘姓名</label><input id="seat-couple2" placeholder="例：林欣怡"></div>
+<div class="seat-field"><label for="seat-couple1">新郎姓名</label><input id="seat-couple1" placeholder="例：陈子涵"></div>
+<div class="seat-field"><label for="seat-couple2">新娘姓名</label><input id="seat-couple2" placeholder="例：林欣怡"></div>
 </div>
 <div class="seat-grid2">
-<div class="seat-field"><label>婚礼日期</label><input id="seat-date" type="date"></div>
-<div class="seat-field"><label>场地（可选）</label><input id="seat-venue" placeholder="例：深圳湾万丽酒店宴会厅"></div>
+<div class="seat-field"><label for="seat-date">婚礼日期</label><input id="seat-date" type="date"></div>
+<div class="seat-field"><label for="seat-venue">场地（可选）</label><input id="seat-venue" placeholder="例：深圳湾万丽酒店宴会厅"></div>
 </div>
 </div>
 
 <div class="seat-panel">
 <h3><i class="material-icons">groups</i> 宾客名单</h3>
 <div class="seat-field">
-<label>每行「姓名」或「姓名,组别」（兼容逗号/分号/Tab/空格分隔，可直接从 Excel 复制粘贴）</label>
+<label for="seat-guests">每行「姓名」或「姓名,组别」（兼容逗号/分号/Tab/空格分隔，可直接从 Excel 复制粘贴）</label>
 <textarea id="seat-guests" rows="10" placeholder="张三,男方亲友&#10;李四,男方亲友&#10;王芳,女方亲友&#10;赵磊&#10;……"></textarea>
 </div>
 <div class="seat-count" id="seat-count">共 <b>0</b> 位宾客</div>
@@ -179,9 +179,9 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 <div class="seat-panel">
 <h3><i class="material-icons">table_restaurant</i> 桌设置</h3>
 <div class="seat-grid3">
-<div class="seat-field"><label>桌数</label><input id="seat-tables" type="number" min="1" max="200" value="8"></div>
-<div class="seat-field"><label>每桌人数</label><input id="seat-pertable" type="number" min="1" max="60" value="10"></div>
-<div class="seat-field"><label>主桌预留席位</label><input id="seat-reserved" type="number" min="0" max="60" value="2"></div>
+<div class="seat-field"><label for="seat-tables">桌数</label><input id="seat-tables" type="number" min="1" max="200" value="8"></div>
+<div class="seat-field"><label for="seat-pertable">每桌人数</label><input id="seat-pertable" type="number" min="1" max="60" value="10"></div>
+<div class="seat-field"><label for="seat-reserved">主桌预留席位</label><input id="seat-reserved" type="number" min="0" max="60" value="2"></div>
 </div>
 <div class="seat-caliber">1 号桌默认为主桌，可安排宾客容量 = 每桌人数 − 主桌预留席位（预留给新人/双方父母，在海报主桌卡上明示）。改动桌设置后请重新点「一键自动分桌」。</div>
 </div>

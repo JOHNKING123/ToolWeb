@@ -79,14 +79,14 @@
             <div class="wcc-card">
                 <h3>颜色输入 <span class="wcc-hint">（取色器、HEX 文本、RGB 文本三路双向同步；非法输入会明确报错，不静默改值）</span></h3>
                 <div class="wcc-row">
-                    <label>前景色</label>
+                    <label for="wcc-fg-picker">前景色</label>
                     <input type="color" id="wcc-fg-picker" value="#000000">
                     <input type="text" id="wcc-fg-hex" value="#000000" placeholder="#RRGGBB 或 #RGB">
                     <input type="text" id="wcc-fg-rgb" value="rgb(0, 0, 0)" placeholder="rgb(r, g, b)">
                 </div>
                 <p class="wcc-error" id="wcc-fg-error"></p>
                 <div class="wcc-row">
-                    <label>背景色</label>
+                    <label for="wcc-bg-picker">背景色</label>
                     <input type="color" id="wcc-bg-picker" value="#FFFFFF">
                     <input type="text" id="wcc-bg-hex" value="#FFFFFF" placeholder="#RRGGBB 或 #RGB">
                     <input type="text" id="wcc-bg-rgb" value="rgb(255, 255, 255)" placeholder="rgb(r, g, b)">
@@ -105,7 +105,7 @@
                     <label class="wcc-check"><input type="radio" name="wcc-size" id="wcc-size-large"> 大号字（≥18pt 或 14pt 加粗）</label>
                 </div>
                 <div class="wcc-row">
-                    <label>修正建议目标档</label>
+                    <label for="wcc-target">修正建议目标档</label>
                     <select class="wcc-select" id="wcc-target">
                         <option value="aaNormal" selected>AA 正常（≥4.5）</option>
                         <option value="aaLarge">AA 大号（≥3.0）</option>

@@ -128,45 +128,45 @@
             <div class="rf-presets">
                 <div class="rf-card on" id="rf-card-kodak">
                     <label class="rf-card-head"><input type="checkbox" id="rf-kodak-on" checked> 📷 柯达暖黄</label>
-                    <div class="rf-row"><label>强度：</label>
+                    <div class="rf-row"><label for="rf-kodak-s">强度：</label>
                         <input type="range" id="rf-kodak-s" min="0" max="100" step="1" value="70">
                         <span class="rf-val" id="rf-kodak-val">70 %</span></div>
                     <div class="rf-hint">Kodak Gold 风格：暖黄调色矩阵，暖色上扬、冷色压低</div>
                 </div>
                 <div class="rf-card" id="rf-card-fuji">
                     <label class="rf-card-head"><input type="checkbox" id="rf-fuji-on"> 🎞️ 富士胶片</label>
-                    <div class="rf-row"><label>强度：</label>
+                    <div class="rf-row"><label for="rf-fuji-s">强度：</label>
                         <input type="range" id="rf-fuji-s" min="0" max="100" step="1" value="70">
                         <span class="rf-val" id="rf-fuji-val">70 %</span></div>
                     <div class="rf-hint">Fuji 风格：绿色调柔和，绿通道上扬、对比稍低</div>
                 </div>
                 <div class="rf-card" id="rf-card-ccd">
                     <label class="rf-card-head"><input type="checkbox" id="rf-ccd-on"> 📟 CCD 数码风</label>
-                    <div class="rf-row"><label>强度：</label>
+                    <div class="rf-row"><label for="rf-ccd-s">强度：</label>
                         <input type="range" id="rf-ccd-s" min="0" max="100" step="1" value="70">
                         <span class="rf-val" id="rf-ccd-val">70 %</span></div>
                     <div class="rf-hint">老数码相机味：高对比 + 冷色偏，蓝通道上扬</div>
                 </div>
                 <div class="rf-card" id="rf-card-faded">
                     <label class="rf-card-head"><input type="checkbox" id="rf-faded-on"> 🕰️ 褪色老照片</label>
-                    <div class="rf-row"><label>强度：</label>
+                    <div class="rf-row"><label for="rf-faded-s">强度：</label>
                         <input type="range" id="rf-faded-s" min="0" max="100" step="1" value="70">
                         <span class="rf-val" id="rf-faded-val">70 %</span></div>
                     <div class="rf-hint">岁月感：提黑降对比 + 暖调 + 轻微去饱和</div>
                 </div>
                 <div class="rf-card" id="rf-card-bw">
                     <label class="rf-card-head"><input type="checkbox" id="rf-bw-on"> ⬛ 黑白胶片</label>
-                    <div class="rf-row"><label>强度：</label>
+                    <div class="rf-row"><label for="rf-bw-s">强度：</label>
                         <input type="range" id="rf-bw-s" min="0" max="100" step="1" value="85">
                         <span class="rf-val" id="rf-bw-val">85 %</span></div>
                     <div class="rf-hint">经典黑白：亮度灰度 + 轻对比，配颗粒更出片</div>
                 </div>
                 <div class="rf-card" id="rf-card-leak">
                     <label class="rf-card-head"><input type="checkbox" id="rf-leak-on"> 🌞 漏光叠加</label>
-                    <div class="rf-row"><label>强度：</label>
+                    <div class="rf-row"><label for="rf-leak-s">强度：</label>
                         <input type="range" id="rf-leak-s" min="0" max="100" step="1" value="60">
                         <span class="rf-val" id="rf-leak-val">60 %</span></div>
-                    <div class="rf-row"><label>位置：</label>
+                    <div class="rf-row"><label for="rf-leak-pos">位置：</label>
                         <select class="rf-sel" id="rf-leak-pos">
                             <option value="auto">自动（多角）</option>
                             <option value="tl">左上</option>
@@ -179,17 +179,17 @@
                 </div>
                 <div class="rf-card" id="rf-card-vig">
                     <label class="rf-card-head"><input type="checkbox" id="rf-vig-on" checked> 🌑 Vignette 暗角</label>
-                    <div class="rf-row"><label>强度：</label>
+                    <div class="rf-row"><label for="rf-vig-s">强度：</label>
                         <input type="range" id="rf-vig-s" min="0" max="100" step="1" value="30">
                         <span class="rf-val" id="rf-vig-val">30 %</span></div>
                     <div class="rf-hint">四周径向压暗，突出画面中心</div>
                 </div>
                 <div class="rf-card on" id="rf-card-grain">
                     <label class="rf-card-head"><input type="checkbox" id="rf-grain-on" checked> ✨ 胶片颗粒</label>
-                    <div class="rf-row"><label>强度：</label>
+                    <div class="rf-row"><label for="rf-grain-int">强度：</label>
                         <input type="range" id="rf-grain-int" min="0" max="100" step="1" value="25">
                         <span class="rf-val" id="rf-grain-int-val">25 %</span></div>
-                    <div class="rf-row"><label>粒度：</label>
+                    <div class="rf-row"><label for="rf-grain-size">粒度：</label>
                         <input type="range" id="rf-grain-size" min="1" max="8" step="1" value="2">
                         <span class="rf-val" id="rf-grain-size-val">2 px</span></div>
                     <div class="rf-hint">纯前端生成的噪点，粒度越大颗粒越粗；强度 0 即关闭</div>

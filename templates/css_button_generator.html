@@ -108,11 +108,11 @@
                     <div class="cbg-group">
                         <h4>🎨 背景色</h4>
                         <div class="cbg-row">
-                            <label>背景颜色</label>
+                            <label for="cbg-bg-color">背景颜色</label>
                             <input type="color" id="cbg-bg-color" value="#2563eb">
                         </div>
                         <div class="cbg-row">
-                            <label>不透明度</label>
+                            <label for="cbg-bg-opacity">不透明度</label>
                             <input type="range" id="cbg-bg-opacity" min="0" max="100" step="1" value="100">
                             <input type="number" id="cbg-bg-opacity-num" min="0" max="100" step="1" value="100">
                             <span class="cbg-unit">%</span>
@@ -121,27 +121,27 @@
                     <div class="cbg-group">
                         <h4>🖼 边框</h4>
                         <div class="cbg-row">
-                            <label>宽度</label>
+                            <label for="cbg-border-width">宽度</label>
                             <input type="range" id="cbg-border-width" min="0" max="12" step="1" value="0">
                             <input type="number" id="cbg-border-width-num" min="0" max="12" step="1" value="0">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
-                            <label>样式</label>
+                            <label for="cbg-border-style">样式</label>
                             <select id="cbg-border-style">
                                 <option value="solid">solid 实线</option>
                                 <option value="dashed">dashed 虚线</option>
                                 <option value="dotted">dotted 点线</option>
                                 <option value="none">none 无边框</option>
                             </select>
-                            <label>颜色</label>
+                            <label for="cbg-border-color">颜色</label>
                             <input type="color" id="cbg-border-color" value="#1d4ed8">
                         </div>
                     </div>
                     <div class="cbg-group">
                         <h4>⭕ 圆角</h4>
                         <div class="cbg-row">
-                            <label>圆角半径</label>
+                            <label for="cbg-radius">圆角半径</label>
                             <input type="range" id="cbg-radius" min="0" max="64" step="1" value="8">
                             <input type="number" id="cbg-radius-num" min="0" max="64" step="1" value="8">
                             <span class="cbg-unit">px</span>
@@ -150,13 +150,13 @@
                     <div class="cbg-group">
                         <h4>📐 内边距</h4>
                         <div class="cbg-row">
-                            <label>上下</label>
+                            <label for="cbg-pad-y">上下</label>
                             <input type="range" id="cbg-pad-y" min="0" max="40" step="1" value="12">
                             <input type="number" id="cbg-pad-y-num" min="0" max="40" step="1" value="12">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
-                            <label>左右</label>
+                            <label for="cbg-pad-x">左右</label>
                             <input type="range" id="cbg-pad-x" min="0" max="64" step="1" value="24">
                             <input type="number" id="cbg-pad-x-num" min="0" max="64" step="1" value="24">
                             <span class="cbg-unit">px</span>
@@ -165,22 +165,22 @@
                     <div class="cbg-group">
                         <h4>🔤 字体</h4>
                         <div class="cbg-row">
-                            <label>文字颜色</label>
+                            <label for="cbg-font-color">文字颜色</label>
                             <input type="color" id="cbg-font-color" value="#ffffff">
-                            <label>字号</label>
+                            <label for="cbg-font-size">字号</label>
                             <input type="range" id="cbg-font-size" min="10" max="32" step="1" value="16">
                             <input type="number" id="cbg-font-size-num" min="10" max="32" step="1" value="16">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
-                            <label>字重</label>
+                            <label for="cbg-font-weight">字重</label>
                             <select id="cbg-font-weight">
                                 <option value="400">400 常规</option>
                                 <option value="500">500 中等</option>
                                 <option value="600" selected>600 半粗</option>
                                 <option value="700">700 粗体</option>
                             </select>
-                            <label>字间距</label>
+                            <label for="cbg-letter-spacing">字间距</label>
                             <input type="range" id="cbg-letter-spacing" min="0" max="8" step="1" value="0">
                             <input type="number" id="cbg-letter-spacing-num" min="0" max="8" step="1" value="0">
                             <span class="cbg-unit">px</span>
@@ -189,31 +189,31 @@
                     <div class="cbg-group">
                         <h4>🌑 阴影</h4>
                         <div class="cbg-row">
-                            <label>水平偏移</label>
+                            <label for="cbg-shadow-x">水平偏移</label>
                             <input type="range" id="cbg-shadow-x" min="-20" max="20" step="1" value="0">
                             <input type="number" id="cbg-shadow-x-num" min="-20" max="20" step="1" value="0">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
-                            <label>垂直偏移</label>
+                            <label for="cbg-shadow-y">垂直偏移</label>
                             <input type="range" id="cbg-shadow-y" min="-20" max="20" step="1" value="4">
                             <input type="number" id="cbg-shadow-y-num" min="-20" max="20" step="1" value="4">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
-                            <label>模糊</label>
+                            <label for="cbg-shadow-blur">模糊</label>
                             <input type="range" id="cbg-shadow-blur" min="0" max="40" step="1" value="12">
                             <input type="number" id="cbg-shadow-blur-num" min="0" max="40" step="1" value="12">
                             <span class="cbg-unit">px</span>
-                            <label>扩散</label>
+                            <label for="cbg-shadow-spread">扩散</label>
                             <input type="range" id="cbg-shadow-spread" min="-10" max="20" step="1" value="0">
                             <input type="number" id="cbg-shadow-spread-num" min="-10" max="20" step="1" value="0">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
-                            <label>阴影颜色</label>
+                            <label for="cbg-shadow-color">阴影颜色</label>
                             <input type="color" id="cbg-shadow-color" value="#000000">
-                            <label>不透明度</label>
+                            <label for="cbg-shadow-opacity">不透明度</label>
                             <input type="range" id="cbg-shadow-opacity" min="0" max="100" step="1" value="20">
                             <input type="number" id="cbg-shadow-opacity-num" min="0" max="100" step="1" value="20">
                             <span class="cbg-unit">%</span>

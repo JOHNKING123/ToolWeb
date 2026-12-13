@@ -115,7 +115,7 @@
         <div class="px-panel" id="px-controls" style="display:none;">
             <h3>2️⃣ 调整像素化参数（实时预览）</h3>
             <div class="px-row">
-                <label>📐 像素宽度：</label>
+                <label for="px-width">📐 像素宽度：</label>
                 <input type="range" id="px-width" min="16" max="256" step="1" value="64">
                 <span class="px-val" id="px-width-val">64 px</span>
             </div>
@@ -130,7 +130,7 @@
                 <button type="button" class="px-pal" data-pal="custom">🎚️ 自定义色数</button>
             </div>
             <div class="px-row" id="px-custom-row" style="display:none;">
-                <label>🎚️ 色数（中位切分量化）：</label>
+                <label for="px-colors">🎚️ 色数（中位切分量化）：</label>
                 <input type="range" id="px-colors" min="2" max="64" step="1" value="16">
                 <span class="px-val" id="px-colors-val">16 色</span>
             </div>

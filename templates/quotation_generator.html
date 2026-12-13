@@ -136,23 +136,23 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 <div class="qt-panel">
 <h3><i class="material-icons">store</i> 报价方信息</h3>
 <div class="qt-grid2">
-<div class="qt-field"><label>公司名称 *</label><input id="qt-seller-company" placeholder="例：深圳市某某科技有限公司"></div>
-<div class="qt-field"><label>联系人</label><input id="qt-seller-contact" placeholder="例：李工"></div>
+<div class="qt-field"><label for="qt-seller-company">公司名称 *</label><input id="qt-seller-company" placeholder="例：深圳市某某科技有限公司"></div>
+<div class="qt-field"><label for="qt-seller-contact">联系人</label><input id="qt-seller-contact" placeholder="例：李工"></div>
 </div>
 <div class="qt-grid2">
-<div class="qt-field"><label>电话</label><input id="qt-seller-phone" placeholder="联系电话"></div>
-<div class="qt-field"><label>地址</label><input id="qt-seller-address" placeholder="公司地址"></div>
+<div class="qt-field"><label for="qt-seller-phone">电话</label><input id="qt-seller-phone" placeholder="联系电话"></div>
+<div class="qt-field"><label for="qt-seller-address">地址</label><input id="qt-seller-address" placeholder="公司地址"></div>
 </div>
 </div>
 <div class="qt-panel">
 <h3><i class="material-icons">person</i> 客户方信息</h3>
 <div class="qt-grid2">
-<div class="qt-field"><label>公司名称 *</label><input id="qt-buyer-company" placeholder="客户公司名称"></div>
-<div class="qt-field"><label>联系人</label><input id="qt-buyer-contact" placeholder="例：张经理"></div>
+<div class="qt-field"><label for="qt-buyer-company">公司名称 *</label><input id="qt-buyer-company" placeholder="客户公司名称"></div>
+<div class="qt-field"><label for="qt-buyer-contact">联系人</label><input id="qt-buyer-contact" placeholder="例：张经理"></div>
 </div>
 <div class="qt-grid2">
-<div class="qt-field"><label>电话</label><input id="qt-buyer-phone" placeholder="联系电话"></div>
-<div class="qt-field"><label>地址</label><input id="qt-buyer-address" placeholder="客户地址"></div>
+<div class="qt-field"><label for="qt-buyer-phone">电话</label><input id="qt-buyer-phone" placeholder="联系电话"></div>
+<div class="qt-field"><label for="qt-buyer-address">地址</label><input id="qt-buyer-address" placeholder="客户地址"></div>
 </div>
 </div>
 <div class="qt-panel">
@@ -165,16 +165,16 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 <button type="button" class="qt-btn qt-btn-secondary" id="qt-add-row"><i class="material-icons">add</i> 增加行</button>
 </div>
 <div class="qt-grid2" style="margin-top:.9rem">
-<div class="qt-field"><label>整单折扣率 %</label><input id="qt-discount" type="number" min="0" max="100" step="any" value="0"></div>
-<div class="qt-field"><label>税率</label><select id="qt-tax"></select></div>
+<div class="qt-field"><label for="qt-discount">整单折扣率 %</label><input id="qt-discount" type="number" min="0" max="100" step="any" value="0"></div>
+<div class="qt-field"><label for="qt-tax">税率</label><select id="qt-tax"></select></div>
 </div>
 <div class="qt-grid2">
-<div class="qt-field"><label>报价日期</label><input id="qt-date" type="date"></div>
-<div class="qt-field"><label>有效期至</label><input id="qt-valid" type="date"></div>
+<div class="qt-field"><label for="qt-date">报价日期</label><input id="qt-date" type="date"></div>
+<div class="qt-field"><label for="qt-valid">有效期至</label><input id="qt-valid" type="date"></div>
 </div>
-<div class="qt-field"><label>报价单编号（可选）</label><input id="qt-no" placeholder="例：QT-20261021-001"></div>
-<div class="qt-field"><label>备注</label><textarea id="qt-remark" rows="2" placeholder="付款方式、交货期、质保等补充说明"></textarea></div>
-<div class="qt-field"><label>报价人</label><input id="qt-signer" placeholder="报价人姓名（签章区落款）"></div>
+<div class="qt-field"><label for="qt-no">报价单编号（可选）</label><input id="qt-no" placeholder="例：QT-20261021-001"></div>
+<div class="qt-field"><label for="qt-remark">备注</label><textarea id="qt-remark" rows="2" placeholder="付款方式、交货期、质保等补充说明"></textarea></div>
+<div class="qt-field"><label for="qt-signer">报价人</label><input id="qt-signer" placeholder="报价人姓名（签章区落款）"></div>
 <div class="qt-caliber">计算口径：行小计 = 数量 × 单价（保留到分、四舍五入）；折前合计 = 各行小计和；整单折扣后不含税金额 = 折前合计 ×（1 − 折扣率）；税额 = 不含税金额 × 税率；价税合计 = 不含税金额 ＋ 税额。</div>
 </div>
 <div class="qt-panel">

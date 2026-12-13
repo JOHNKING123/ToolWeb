@@ -72,25 +72,25 @@
             <div class="csr-card">
                 <h3>阴影参数 <span class="csr-hint">（任一输入变化，预览与代码实时同步）</span></h3>
                 <div class="csr-row">
-                    <label>水平偏移</label>
+                    <label for="csr-ox">水平偏移</label>
                     <input type="range" id="csr-ox" min="-100" max="100" step="1" value="0">
                     <span class="csr-val" id="csr-ox-val">0px</span>
-                    <label>垂直偏移</label>
+                    <label for="csr-oy">垂直偏移</label>
                     <input type="range" id="csr-oy" min="-100" max="100" step="1" value="8">
                     <span class="csr-val" id="csr-oy-val">8px</span>
                 </div>
                 <div class="csr-row">
-                    <label>模糊半径</label>
+                    <label for="csr-blur">模糊半径</label>
                     <input type="range" id="csr-blur" min="0" max="100" step="1" value="24">
                     <span class="csr-val" id="csr-blur-val">24px</span>
-                    <label>扩散半径</label>
+                    <label for="csr-spread">扩散半径</label>
                     <input type="range" id="csr-spread" min="-50" max="100" step="1" value="0">
                     <span class="csr-val" id="csr-spread-val">0px</span>
                 </div>
                 <div class="csr-row">
-                    <label>阴影颜色</label>
+                    <label for="csr-color">阴影颜色</label>
                     <input type="color" id="csr-color" value="#000000">
-                    <label>透明度</label>
+                    <label for="csr-opacity">透明度</label>
                     <input type="range" id="csr-opacity" min="0" max="100" step="1" value="15">
                     <span class="csr-val" id="csr-opacity-val">15%</span>
                     <label class="csr-check"><input type="checkbox" id="csr-inset"> inset 内阴影</label>
@@ -105,53 +105,53 @@
                     <label class="csr-check"><input type="checkbox" id="csr-ellipse"> 椭圆模式（每角另有垂直半径，输出斜杠语法）</label>
                 </div>
                 <div class="csr-row">
-                    <label>联动圆角</label>
+                    <label for="csr-h-all">联动圆角</label>
                     <input type="range" id="csr-h-all" min="0" max="150" step="1" value="12">
                     <span class="csr-val" id="csr-h-all-val">12px</span>
-                    <label>联动垂直</label>
+                    <label for="csr-v-all">联动垂直</label>
                     <input type="range" id="csr-v-all" min="0" max="150" step="1" value="12">
                     <span class="csr-val" id="csr-v-all-val">12px</span>
                 </div>
                 <div id="csr-radius-independent" style="display:none;">
                     <div class="csr-row">
-                        <label>左上</label>
+                        <label for="csr-h-tl">左上</label>
                         <input type="range" id="csr-h-tl" min="0" max="150" step="1" value="12">
                         <span class="csr-val" id="csr-h-tl-val">12px</span>
-                        <label>右上</label>
+                        <label for="csr-h-tr">右上</label>
                         <input type="range" id="csr-h-tr" min="0" max="150" step="1" value="12">
                         <span class="csr-val" id="csr-h-tr-val">12px</span>
                     </div>
                     <div class="csr-row">
-                        <label>右下</label>
+                        <label for="csr-h-br">右下</label>
                         <input type="range" id="csr-h-br" min="0" max="150" step="1" value="12">
                         <span class="csr-val" id="csr-h-br-val">12px</span>
-                        <label>左下</label>
+                        <label for="csr-h-bl">左下</label>
                         <input type="range" id="csr-h-bl" min="0" max="150" step="1" value="12">
                         <span class="csr-val" id="csr-h-bl-val">12px</span>
                     </div>
                 </div>
                 <div id="csr-radius-vertical" style="display:none;">
                     <div class="csr-row">
-                        <label>垂直左上</label>
+                        <label for="csr-v-tl">垂直左上</label>
                         <input type="range" id="csr-v-tl" min="0" max="150" step="1" value="12">
                         <span class="csr-val" id="csr-v-tl-val">12px</span>
-                        <label>垂直右上</label>
+                        <label for="csr-v-tr">垂直右上</label>
                         <input type="range" id="csr-v-tr" min="0" max="150" step="1" value="12">
                         <span class="csr-val" id="csr-v-tr-val">12px</span>
                     </div>
                     <div class="csr-row">
-                        <label>垂直右下</label>
+                        <label for="csr-v-br">垂直右下</label>
                         <input type="range" id="csr-v-br" min="0" max="150" step="1" value="12">
                         <span class="csr-val" id="csr-v-br-val">12px</span>
-                        <label>垂直左下</label>
+                        <label for="csr-v-bl">垂直左下</label>
                         <input type="range" id="csr-v-bl" min="0" max="150" step="1" value="12">
                         <span class="csr-val" id="csr-v-bl-val">12px</span>
                     </div>
                 </div>
                 <div class="csr-row">
-                    <label>预览盒背景</label>
+                    <label for="csr-box-bg">预览盒背景</label>
                     <input type="color" id="csr-box-bg" value="#ffffff">
-                    <label>页面背景</label>
+                    <label for="csr-page-bg">页面背景</label>
                     <input type="color" id="csr-page-bg" value="#f3f4f6">
                 </div>
             </div>

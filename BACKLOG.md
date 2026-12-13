@@ -1,3 +1,56 @@
+# 体验巡检（2026-12-13 09:00 · 36 轮交付后复巡轮 · 第 37 轮候选）
+
+## 已知缺陷清单复核
+- 36 轮 alert 内联化已提交（9f17c21＋评审小修 3603ace，分支 muse/dev-20260929）；本轮模板内 alert( 复测 0 处、img 无 alt 0 处、活页无 h1 0 页（仅 base/home/nav 等非活页模板），顺带项闭环。
+- 任务书历史缺陷（音乐可视化器旧播放、sitemap 空 body、色盲 undefined、GPA 文案、percentage_calc 首屏红错、Shell --include、GB/T 7714 双句点）沿 12-12 结论已修复，本轮未复现。
+- 本轮走查：公网 https://www.it-tool.eu.cc/tool-web/ 首页与 /tool-web/json-parser 文本抓取正常渲染（卡片/分类齐全、无 undefined 字面、JSON-LD Price 0 CNY 可解析）；全仓代码普查复核 label/clipboard/onclick 非按钮元素三项（见下）。子代理无真浏览器，390px 视口与控制台回归以代码普查为准，开发轮 QA 须真浏览器复核（沿历轮惯例）。
+
+## 今日 Top3 候选（不提议新工具）
+1. **label 未关联 for=：紧邻口径 250 处／59 页（点击标签不聚焦、读屏无法关联）**（36 轮预定顺位，本轮复测）：口径「label 无 for、不包裹控件、其后仅空白/简单容器即紧邻带 id 的 input/select/textarea」，复测 250 处／59 页（12-12 为 252 处／60 页，口径微差；头部页 css_button_generator/css_shadow_radius_generator 各 18、quotation_generator 15、countdown_timer/css_clip_path_generator/css_flexbox_generator 各 13、invoice_generator 11）。影响面：移动端点标签不能聚焦输入框、辅助技术读不出字段名，表单密集的 CSS 生成器类页面受累最重。难度小至中（机械补 for= 与相邻控件 id 对齐、逐页复核语义不得盲配＋一致性测试锚点；只动模板 HTML 属性，不改 JS 逻辑）。
+2. **30 处 navigator.clipboard.writeText 无失败处理：复制被拒时静默失败**（12-12 新确立，本轮复测不变）：27 个模板共 30 处 writeText 无 .catch（markdown_preview/rsa/xml_formatter 各 2 处，aes/base64/json_parser 等 24 页各 1 处）；剪贴板权限被拒、非安全上下文或浏览器不支持时 Promise rejection 无人处理——无失败提示、用户以为已复制、粘贴出旧内容，旗舰页均在列。影响面：27 个工具页复制主路径在异常环境下静默失效。难度小至中（抽共享 copy 助手：clipboard 优先＋execCommand 回退＋失败内联提示，逐页替换 30 处＋测试锚点）。
+3. **15 处 span 点击元素无键盘可达性（3 个活页示例/展开入口）**（本轮新确立）：relationship_calculator 10 处示例 span（templates/relationship_calculator.html:102-129）、random_decision 4 处预设 span、domain_check 1 处「显示/隐藏原始Whois信息」span 均以 onclick 绑定、无 role="button"/tabindex/键盘事件；鼠标/触摸可点，但键盘 Tab 无法到达、Enter/Space 无法触发，读屏不播报为可操作元素。影响面：3 页的示例填充与信息展开入口对键盘/辅助技术用户不可用。难度小（span 改 button type="button" 并保留原 class 样式，或补 role/tabindex/键盘处理；前者语义更正，逐页核对样式不回归＋测试锚点）。
+
+## 附记
+- console.log 残留 5 个模板（ebook_index/postman/rsa/text_diff/markdown_publish_formatter，用户不可见）；confirm() 多为破坏性操作确认，不列缺陷。button 无 type 共 711 处但 form 内 0 处，无误提交风险，不列候选。
+- /tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD 3603ace；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-13 · PM 选定轮，体验打磨第 37 轮）
+
+**选定：label 未关联 for= 补齐——250 处／59 个活页模板点击标签聚焦对应控件** — 本轮唯一任务（非新工具）。
+
+**顺位**：巡检 Top3 中 PM 选定候选 1，兑现顺位链预定。方向（2026-11-07 用户决定：停新工具、只做页面编排与体验完善）下本项合规：改的是既有表单页的标签语义与点击聚焦，不新增工具、不改 Path 注册。硬依据如下：
+1. **链上预定到期**：label for= 自 35 轮巡检确立（33 页 172 处严口径）、35 轮 PM 指定第 37 轮候选、36 轮 PM 明文指定「第 37 轮首位候选（紧邻口径与头部页清单可直接取用）」；36 轮 alert 内联化已交付（9f17c21＋3603ace），本轮即第 37 轮，兑现预定。
+2. **PM 本轮代码级复核实锤且配对干净**：按紧邻口径「label 无 for、不包裹控件、其后仅空白/简单容器（div/span 开标签）即紧邻带 id 的 input/select/textarea」全仓复算恰 252 处／60 页，其中 postman.html 2 处为留档 404 模板不计，活页恰 **250 处／59 页**，与巡检数字逐字吻合。头部页：css_button_generator／css_shadow_radius_generator 各 18、quotation_generator 15、countdown_timer／css_clip_path_generator／css_flexbox_generator 各 13、invoice_generator 11、css_gradient_generator／img_retro_filter 各 10。控件构成：range 83、number 39、select 38、text 22、无 type 的 input 22、color 17、textarea 16、date 6、password 4、file 3。配对质量实测：250 个目标 id 在本页内无一重复、无 hidden/submit/button 类不可聚焦控件、无一控件被两个 label 指向——一一对应，可机械补 for= 而不盲配。影响面：移动端点标签不能聚焦输入框（有效点击区缩小）、辅助技术读不出字段名，表单密集的 CSS 生成器类页面受累最重。
+3. **一日可高质量完成且风险最低**：只给 250 个既有 label 各加一个 for= 属性（值＝紧邻控件既有 id），不改控件 id、不改 JS、不改样式与文案；git diff 应为 250 行 label 行内增属性。clipboard 助手涉及 27 页复制主路径与回退逻辑、span 键盘化涉及 3 页样式回归核对，两者回归面均高于本项，且链位在本项之后。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **59 页 250 处 label 各补 `for="<紧邻控件 id>"`**：for 值逐字取紧邻控件既有 id；label 既有 class 等属性与内文逐字保留（250 处中 246 处为裸 `<label>`、4 处带 class，均只增 for 属性）。逐页计数锚点（合计 250）：css_button_generator:18, css_shadow_radius_generator:18, quotation_generator:15, countdown_timer:13, css_clip_path_generator:13, css_flexbox_generator:13, invoice_generator:11, css_gradient_generator:10, img_retro_filter:10, wedding_seating_chart:8, final_grade:6, video_frame_extractor:6, batch_random_generator:5, bcrypt_generator:5, css_grid_generator:5, placeholder_image_generator:5, qrcode:5, screenshot_3d_mockup:5, og_card_preview:4, teleprompter:4, text_to_card:4, whatsapp_link_generator:4, cross_stitch_pattern:3, doc_bg_cleaner:3, json_yaml:3, paste_table_to_csv:3, running_pace_calc:3, serp_snippet_preview:3, wcag_contrast_checker:3, enigma_simulator:2, image_steganography:2, img_resize:2, meeting_invite_generator:2, pindou_blueprint:2, pixel_art_converter:2, resume_checker:2, scan_effect_generator:2, scrolling_subtitle_generator:2, shorturl:2, slowed_reverb:2, sql_formatter:2, big_sign_display:1, color_converter:1, htaccess_generator:1, img2base64:1, json_parser:1, json_yaml_converter:1, jwt_parser:1, long_image_slice:1, markdown:1, markdown_preview:1, nat_type_detector:1, negative_film_restorer:1, random_decision:1, resume_builder:1, subnet_calculator:1, url_codec:1, vocal_remover:1, xml_formatter:1（均为 templates/<名>.html）。
+- **语义复核（不得纯盲配）**：脚本生成配对表后逐页抽读 label 文案与控件用途是否对应（头部 9 页全读、其余页至少抽 1 处）；发现文案与紧邻控件明显不对应的，记录并跳过该处、同步修订本节计数，不得硬配。预期零跳过（PM 复核未见异常），如有跳过须在交付报告逐处说明。
+- **新增 tests/label_for_association.test.js**（零依赖，循既有 tests 风格）：① 按同一紧邻口径复算全仓 templates：活页（除 postman.html）无 for 紧邻 label 恰 0 处；postman.html 恰 2 处（留档锚点）；② 59 页名单与逐页计数表逐字锚定，断言每页 `for=` 新增数与表一致、且每个 for 值在本页恰对应一个带该 id 的 input/select/textarea（无悬空 for、无重复 id 指向）；③ 全仓 label for= 悬空检查：任一模板内 for 值必须在本页存在对应 id（防手误）；④ 未注释 Path 327、sitemap `<loc>` 329 口径不变（沿用 seo_routes 锚点，本测试不起服务）。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 235→236、总覆盖 954→955，注释同步述明第 37 轮新增（沿 34／35／36 轮先例）；其余断言逐字不动。
+- **不动**：59 页的控件 id／name／type、JS 逻辑、样式与文案（仅 label 行增 for 属性）；已有关联（已有 for 或包裹控件）的 label；非紧邻口径的 label（如 label 后隔多层结构、控件无 id 者——本轮口径外，另议不扩围）；postman 模板（维持留档 404，其 2 处不补）；其余 268 个活页模板；Go 代码（main.go／mount.go／tools/categories.go）、Path 注册与 sitemap；clipboard writeText（第 38 轮候选）；span 键盘可达性（第 39 轮候选）；console.log 附记项；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准，sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：30 处 clipboard.writeText 无失败处理（**本轮不选，指定第 38 轮首位候选**：复制静默失败属实、旗舰页在列，但链位在 label 之后，且须抽共享 copy 助手＋execCommand 回退＋失败内联提示再逐页替换 27 页复制主路径，失败提示可复用 36 轮 inline-error）／15 处 span 点击元素无键盘可达性（**本轮不选，指定第 39 轮候选**：本轮新确立、难度小，但仅 3 页且链位最后；random_decision 页本轮只补其 1 处 label for=，其 4 处预设 span 不在本轮并行）／Go 工具链升级 1.25.14→1.26.11（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改上述 59 个模板（仅 label 行增 for=，合计 250 处）；新增 tests/label_for_association.test.js；同步修订 tests/canonical_domain.test.js 扫描计数 235→236、954→955 与注释；BACKLOG.md 本轮记录。`git status` 仅此 62 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——紧邻口径活页 250 处／59 页逐页计数与上表一致、postman 2 处、目标 id 无重复／无不可聚焦类型／一一对应；改后活页无 for 紧邻 label 恰 0、59 页 for= 新增合计恰 250 且逐页与表一致、悬空 for 恰 0、postman 仍 2 处未动、canonical_domain.test.js 全过（tests 236、覆盖 955）；git diff 模板部分仅 label 行变更（无控件/JS/样式行变更）；未注释 Path 327、sitemap `<loc>` 329、/tools/postman 仍 404 不变。
+  - 本地实测：自建服务抽查 css-button-generator（18 处 label，至少抽 range／color／select 各 1 点击）／quotation-generator（15 处抽 3）／qrcode（5 处抽 2，含 color）／json-parser（1 处）四页 GET 200，DOM 中 label.htmlFor 与控件 id 对应、label.click() 后 document.activeElement 为目标控件（range/color/select 以 click 激活或聚焦为准，记录实测行为）。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 css-button-generator＋qrcode 两页）：点击标签聚焦/激活对应控件、控制台报错 0、HTTP≥400 为 0、无横向溢出；功能抽查——css-button 调参预览仍更新、qrcode 正常生成。
+  - 回退验证：临时去掉任一页一处 for= 后新测试须失败；临时把一处 for 改为不存在的 id 后新测试须失败；恢复后全过。
+- **改动文件**：上述 59 个模板／tests/label_for_association.test.js（新增）／tests/canonical_domain.test.js（扫描计数 235→236、954→955 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（235 个文件基线＋新增 1＝236，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地四页实测与真浏览器两页双宽合规（点击标签聚焦为硬指标）；部署后线上 /tool-web 同标准复核（/tool-web/css-button-generator 与 /tool-web/qrcode 标签点击聚焦、真浏览器控制台 0 报错、功能抽查正常）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：label for= 补齐 250 处／59 页→本轮交付（35 轮确立、36 轮指定第 37 轮首位，PM 定序兑现承诺）／30 处 clipboard.writeText 失败处理→第 38 轮首位候选（失败提示复用 36 轮 inline-error）／15 处 span 键盘可达性→第 39 轮候选（本轮新确立）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–36 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD 3603ace 与远端 origin/muse/dev-20260929 同步；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：紧邻口径复算 252 处／60 页含 postman 2 处、活页 250 处／59 页逐页计数与巡检头部页一致、控件类型构成 range 83／number 39／select 38／text 22／无 type 22／color 17／textarea 16／date 6／password 4／file 3、目标 id 无重复无不可聚焦无多 label 指向同一控件、tests/*.test.js 235 个文件、canonical_domain.test.js 扫描计数 235／954 须同步更新）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-12 · 35 轮交付后复巡轮 · 第 36 轮候选）
 
 ## 已知缺陷清单复核

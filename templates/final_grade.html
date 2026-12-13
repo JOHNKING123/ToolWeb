@@ -85,12 +85,12 @@
             <div class="tool-card" style="margin-bottom:1.2rem;">
                 <h3>② 输入分数与权重</h3>
                 <div class="fg-grid">
-                    <div><label>平时分（0~100）</label><input id="fg-usual" type="number" min="0" max="100" step="0.1" placeholder="如 85"></div>
-                    <div><label>平时权重（%）</label><input id="fg-w-usual" type="number" min="0" max="100" step="1" placeholder="如 30"></div>
-                    <div><label>期中分数（0~100，可空）</label><input id="fg-mid" type="number" min="0" max="100" step="0.1" placeholder="如 70"></div>
-                    <div><label>期中权重（%）</label><input id="fg-w-mid" type="number" min="0" max="100" step="1" placeholder="如 30"></div>
-                    <div><label>期末权重（%）</label><input id="fg-w-final" type="number" min="0" max="100" step="1" placeholder="如 40"></div>
-                    <div><label>目标总评（0~100）</label><input id="fg-target" type="number" min="0" max="100" step="0.1" placeholder="如 80"></div>
+                    <div><label for="fg-usual">平时分（0~100）</label><input id="fg-usual" type="number" min="0" max="100" step="0.1" placeholder="如 85"></div>
+                    <div><label for="fg-w-usual">平时权重（%）</label><input id="fg-w-usual" type="number" min="0" max="100" step="1" placeholder="如 30"></div>
+                    <div><label for="fg-mid">期中分数（0~100，可空）</label><input id="fg-mid" type="number" min="0" max="100" step="0.1" placeholder="如 70"></div>
+                    <div><label for="fg-w-mid">期中权重（%）</label><input id="fg-w-mid" type="number" min="0" max="100" step="1" placeholder="如 30"></div>
+                    <div><label for="fg-w-final">期末权重（%）</label><input id="fg-w-final" type="number" min="0" max="100" step="1" placeholder="如 40"></div>
+                    <div><label for="fg-target">目标总评（0~100）</label><input id="fg-target" type="number" min="0" max="100" step="0.1" placeholder="如 80"></div>
                 </div>
                 <label class="fg-check"><input type="checkbox" id="fg-no-mid"> 无期中考试（期中分数留空，期中权重强制为 0）</label>
                 <div class="fg-weightsum" id="fg-weightsum">权重合计：0%（须为 100%）</div>

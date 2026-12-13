@@ -113,16 +113,16 @@
 
                 <div id="ccp-panel-circle" style="display:none;">
                     <div class="ccp-row">
-                        <label>半径</label>
+                        <label for="ccp-circle-radius">半径</label>
                         <input type="range" id="ccp-circle-radius" min="1" max="100" step="1" value="50">
                         <span class="ccp-val" id="ccp-circle-radius-val">50%</span>
                         <span class="ccp-hint">半径须大于 0，最大 100%</span>
                     </div>
                     <div class="ccp-row">
-                        <label>中心横坐标</label>
+                        <label for="ccp-circle-cx">中心横坐标</label>
                         <input type="range" id="ccp-circle-cx" min="0" max="100" step="1" value="50">
                         <span class="ccp-val" id="ccp-circle-cx-val">50%</span>
-                        <label>中心纵坐标</label>
+                        <label for="ccp-circle-cy">中心纵坐标</label>
                         <input type="range" id="ccp-circle-cy" min="0" max="100" step="1" value="50">
                         <span class="ccp-val" id="ccp-circle-cy-val">50%</span>
                     </div>
@@ -130,18 +130,18 @@
 
                 <div id="ccp-panel-ellipse" style="display:none;">
                     <div class="ccp-row">
-                        <label>横半径</label>
+                        <label for="ccp-ellipse-rx">横半径</label>
                         <input type="range" id="ccp-ellipse-rx" min="1" max="100" step="1" value="50">
                         <span class="ccp-val" id="ccp-ellipse-rx-val">50%</span>
-                        <label>纵半径</label>
+                        <label for="ccp-ellipse-ry">纵半径</label>
                         <input type="range" id="ccp-ellipse-ry" min="1" max="100" step="1" value="40">
                         <span class="ccp-val" id="ccp-ellipse-ry-val">40%</span>
                     </div>
                     <div class="ccp-row">
-                        <label>中心横坐标</label>
+                        <label for="ccp-ellipse-cx">中心横坐标</label>
                         <input type="range" id="ccp-ellipse-cx" min="0" max="100" step="1" value="50">
                         <span class="ccp-val" id="ccp-ellipse-cx-val">50%</span>
-                        <label>中心纵坐标</label>
+                        <label for="ccp-ellipse-cy">中心纵坐标</label>
                         <input type="range" id="ccp-ellipse-cy" min="0" max="100" step="1" value="50">
                         <span class="ccp-val" id="ccp-ellipse-cy-val">50%</span>
                     </div>
@@ -149,24 +149,24 @@
 
                 <div id="ccp-panel-inset" style="display:none;">
                     <div class="ccp-row">
-                        <label>上</label>
+                        <label for="ccp-inset-top">上</label>
                         <input type="range" id="ccp-inset-top" min="0" max="100" step="1" value="10">
                         <span class="ccp-val" id="ccp-inset-top-val">10%</span>
-                        <label>右</label>
+                        <label for="ccp-inset-right">右</label>
                         <input type="range" id="ccp-inset-right" min="0" max="100" step="1" value="10">
                         <span class="ccp-val" id="ccp-inset-right-val">10%</span>
                     </div>
                     <div class="ccp-row">
-                        <label>下</label>
+                        <label for="ccp-inset-bottom">下</label>
                         <input type="range" id="ccp-inset-bottom" min="0" max="100" step="1" value="10">
                         <span class="ccp-val" id="ccp-inset-bottom-val">10%</span>
-                        <label>左</label>
+                        <label for="ccp-inset-left">左</label>
                         <input type="range" id="ccp-inset-left" min="0" max="100" step="1" value="10">
                         <span class="ccp-val" id="ccp-inset-left-val">10%</span>
                     </div>
                     <div class="ccp-row">
                         <label class="ccp-check"><input type="checkbox" id="ccp-inset-round-enabled"> 启用 round 圆角（单值）</label>
-                        <label>圆角</label>
+                        <label for="ccp-inset-round">圆角</label>
                         <input type="range" id="ccp-inset-round" min="0" max="50" step="1" value="10" disabled>
                         <span class="ccp-val" id="ccp-inset-round-val">10%</span>
                     </div>
@@ -186,7 +186,7 @@
                     </div>
                 </div>
                 <div class="ccp-row">
-                    <label>本地背景图</label>
+                    <label for="ccp-bg-file">本地背景图</label>
                     <input type="file" id="ccp-bg-file" accept="image/*">
                     <button class="ccp-btn" id="ccp-bg-clear" type="button">清除背景图</button>
                     <span class="ccp-hint">仅 image/*、≤ 5MB，走 FileReader 本地读取，不上传。</span>

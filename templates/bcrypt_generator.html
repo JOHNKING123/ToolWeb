@@ -84,18 +84,18 @@
             <div class="bg-card">
                 <h3>生成模式 <span class="bg-hint">（口令＋成本滑杆＋可选固定盐，生成 60 字符 $2b$ 哈希）</span></h3>
                 <div class="bg-row">
-                    <label>口令</label>
+                    <label for="bg-gen-password">口令</label>
                     <input type="password" id="bg-gen-password" placeholder="输入要哈希的口令（仅测试用，勿贴真实生产口令）" autocomplete="off">
                     <label class="bg-check"><input type="checkbox" id="bg-gen-show"> 显示口令</label>
                 </div>
                 <div class="bg-row">
-                    <label>成本因子</label>
+                    <label for="bg-cost">成本因子</label>
                     <input type="range" id="bg-cost" min="4" max="15" step="1" value="10">
                     <span class="bg-cost-val" id="bg-cost-val">10</span>
                     <span class="bg-hint">成本每 +1，耗时约翻倍；成本 15 在低端设备上可达数秒。</span>
                 </div>
                 <div class="bg-row">
-                    <label>固定盐（可选）</label>
+                    <label for="bg-gen-salt">固定盐（可选）</label>
                     <input type="text" id="bg-gen-salt" placeholder="留空 = 随机盐；填 22 字符 bcrypt Base64 可复现同一哈希" autocomplete="off">
                 </div>
                 <p class="bg-error" id="bg-gen-error"></p>
@@ -113,12 +113,12 @@
             <div class="bg-card">
                 <h3>验证模式 <span class="bg-hint">（只给匹配 / 不匹配二值结论，不回显口令、不输出新哈希）</span></h3>
                 <div class="bg-row">
-                    <label>口令</label>
+                    <label for="bg-verify-password">口令</label>
                     <input type="password" id="bg-verify-password" placeholder="输入待验证的口令" autocomplete="off">
                     <label class="bg-check"><input type="checkbox" id="bg-verify-show"> 显示口令</label>
                 </div>
                 <div class="bg-row">
-                    <label>已有哈希</label>
+                    <label for="bg-verify-hash">已有哈希</label>
                     <input type="text" id="bg-verify-hash" placeholder="粘贴 60 字符 $2b$ 哈希" autocomplete="off">
                 </div>
                 <p class="bg-error" id="bg-verify-error"></p>

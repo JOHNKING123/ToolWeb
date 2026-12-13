@@ -158,11 +158,11 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:.3rem;padding:.05r
 <label class="vfe-radio"><input type="radio" name="vfe-even-sub" id="vfe-even-mode-interval"> 每 X 秒一帧</label>
 </div>
 <div class="vfe-field" id="vfe-even-count-row">
-<label>抽取帧数 N（均匀分布在全片时长内）</label>
+<label for="vfe-even-n">抽取帧数 N（均匀分布在全片时长内）</label>
 <input type="number" id="vfe-even-n" value="12" min="1" max="200" step="1">
 </div>
 <div class="vfe-field" id="vfe-even-interval-row" style="display:none">
-<label>间隔 X（秒）</label>
+<label for="vfe-every-x">间隔 X（秒）</label>
 <input type="number" id="vfe-every-x" value="5" min="0.5" max="3600" step="0.5">
 </div>
 <div class="vfe-actions">
@@ -172,7 +172,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:.3rem;padding:.05r
 
 <div class="vfe-pane" data-pane="exact" style="display:none">
 <div class="vfe-field">
-<label>时间点列表（每行 / 逗号 / 分号分隔一个）</label>
+<label for="vfe-exact-list">时间点列表（每行 / 逗号 / 分号分隔一个）</label>
 <textarea id="vfe-exact-list" rows="6" placeholder="00:01:23.500&#10;01:23&#10;83.5"></textarea>
 <div class="vfe-hint" id="vfe-exact-hint">支持 hh:mm:ss.mmm、mm:ss.mmm、mm:ss、纯秒小数四种写法</div>
 </div>
@@ -184,11 +184,11 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:.3rem;padding:.05r
 <div class="vfe-pane" data-pane="scan" style="display:none">
 <div class="vfe-row">
 <div class="vfe-field" style="flex:1;min-width:140px">
-<label>采样间隔（秒）</label>
+<label for="vfe-scan-step">采样间隔（秒）</label>
 <input type="number" id="vfe-scan-step" value="1" min="0.2" max="60" step="0.1">
 </div>
 <div class="vfe-field" style="flex:1;min-width:140px">
-<label>取差异最大 K 帧</label>
+<label for="vfe-scan-k">取差异最大 K 帧</label>
 <input type="number" id="vfe-scan-k" value="12" min="1" max="200" step="1">
 </div>
 </div>
@@ -206,7 +206,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:.3rem;padding:.05r
 <label class="vfe-radio"><input type="radio" name="vfe-format" value="jpeg"> JPEG（体积小）</label>
 </div>
 <div class="vfe-field" id="vfe-quality-row" style="display:none">
-<label>JPEG 质量（0.5 - 1）</label>
+<label for="vfe-quality">JPEG 质量（0.5 - 1）</label>
 <input type="number" id="vfe-quality" value="0.92" min="0.5" max="1" step="0.01">
 </div>
 <div class="vfe-caliber">输出帧最大边 1280px（超则等比缩小）；文件名形如 <kbd>原文件名_frame_01-02-03-456.png</kbd>，时间戳取实际抓帧时刻。</div>

@@ -98,36 +98,36 @@
                 </div>
                 <div id="cg-params-linear" class="cg-params">
                     <div class="cg-param-row">
-                        <label>角度</label>
+                        <label for="cg-angle">角度</label>
                         <input type="range" id="cg-angle" min="0" max="360" value="135">
                         <span class="cg-val" id="cg-angle-val">135°</span>
                     </div>
                 </div>
                 <div id="cg-params-radial" class="cg-params" style="display:none;">
                     <div class="cg-param-row">
-                        <label>形状</label>
+                        <label for="cg-radial-shape">形状</label>
                         <select id="cg-radial-shape">
                             <option value="ellipse">ellipse 椭圆</option>
                             <option value="circle">circle 正圆</option>
                         </select>
-                        <label>位置</label>
+                        <label for="cg-radial-pos">位置</label>
                         <select id="cg-radial-pos"></select>
                     </div>
                     <div class="cg-param-row" id="cg-radial-xy" style="display:none;">
-                        <label>水平</label>
+                        <label for="cg-radial-x">水平</label>
                         <input type="range" id="cg-radial-x" min="0" max="100" value="50">
                         <span class="cg-val" id="cg-radial-x-val">50%</span>
-                        <label>垂直</label>
+                        <label for="cg-radial-y">垂直</label>
                         <input type="range" id="cg-radial-y" min="0" max="100" value="50">
                         <span class="cg-val" id="cg-radial-y-val">50%</span>
                     </div>
                 </div>
                 <div id="cg-params-conic" class="cg-params" style="display:none;">
                     <div class="cg-param-row">
-                        <label>起始角</label>
+                        <label for="cg-conic-from">起始角</label>
                         <input type="range" id="cg-conic-from" min="0" max="360" value="0">
                         <span class="cg-val" id="cg-conic-from-val">0°</span>
-                        <label>中心位置</label>
+                        <label for="cg-conic-pos">中心位置</label>
                         <select id="cg-conic-pos"></select>
                     </div>
                 </div>
@@ -136,13 +136,13 @@
                     <div class="cg-bar-tip">💡 至少保留 2 个色标；双击色标也可删除</div>
                 </div>
                 <div class="cg-editor" id="cg-editor">
-                    <label>颜色</label>
+                    <label for="cg-color">颜色</label>
                     <input type="color" id="cg-color" value="#ff6b6b">
                     <input class="cg-hex" id="cg-hex" value="#FF6B6B" maxlength="7" spellcheck="false" placeholder="#RRGGBB">
-                    <label>不透明度</label>
+                    <label for="cg-alpha">不透明度</label>
                     <input type="range" id="cg-alpha" min="0" max="100" value="100">
                     <span class="cg-val" id="cg-alpha-val">100%</span>
-                    <label>位置</label>
+                    <label for="cg-pos">位置</label>
                     <input type="range" id="cg-pos" min="0" max="100" value="0">
                     <span class="cg-val" id="cg-pos-val">0%</span>
                     <button class="cg-btn danger" id="cg-remove-stop">删除色标</button>

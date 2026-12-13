@@ -182,9 +182,9 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <div class="ct-panel">
 <h3><i class="material-icons">edit_note</i> 设置时长</h3>
 <div class="ct-row">
-<div class="ct-field"><label>时</label><input type="number" id="ct-cd-h" min="0" max="99" value="0"></div>
-<div class="ct-field"><label>分</label><input type="number" id="ct-cd-m" min="0" max="59" value="5"></div>
-<div class="ct-field"><label>秒</label><input type="number" id="ct-cd-s" min="0" max="59" value="0"></div>
+<div class="ct-field"><label for="ct-cd-h">时</label><input type="number" id="ct-cd-h" min="0" max="99" value="0"></div>
+<div class="ct-field"><label for="ct-cd-m">分</label><input type="number" id="ct-cd-m" min="0" max="59" value="5"></div>
+<div class="ct-field"><label for="ct-cd-s">秒</label><input type="number" id="ct-cd-s" min="0" max="59" value="0"></div>
 </div>
 <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0">
 <button type="button" class="ct-quick" data-min="1">1 分钟</button>
@@ -206,7 +206,7 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <div class="ct-panel">
 <h3><i class="material-icons">bookmark</i> 倒计时预设（最多 5 组）</h3>
 <div class="ct-row">
-<div class="ct-field"><label>预设名称</label><input type="text" id="ct-preset-name-cd" placeholder="如：健身 45" maxlength="20"></div>
+<div class="ct-field"><label for="ct-preset-name-cd">预设名称</label><input type="text" id="ct-preset-name-cd" placeholder="如：健身 45" maxlength="20"></div>
 </div>
 <div class="ct-actions"><button type="button" class="ct-btn ct-btn-secondary" id="ct-save-preset-cd"><i class="material-icons">save</i>保存当前时长为预设</button></div>
 <div id="ct-preset-countdown" style="margin-top:.9rem"></div>
@@ -235,10 +235,10 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <div class="ct-panel">
 <h3><i class="material-icons">tune</i> 番茄参数</h3>
 <div class="ct-row">
-<div class="ct-field"><label>专注（分钟）</label><input type="number" id="ct-pomo-focus" min="1" max="180" value="25"></div>
-<div class="ct-field"><label>短休息（分钟）</label><input type="number" id="ct-pomo-short" min="1" max="120" value="5"></div>
-<div class="ct-field"><label>长休息（分钟）</label><input type="number" id="ct-pomo-long" min="1" max="120" value="15"></div>
-<div class="ct-field"><label>几轮后长休息</label><input type="number" id="ct-pomo-rounds" min="1" max="12" value="4"></div>
+<div class="ct-field"><label for="ct-pomo-focus">专注（分钟）</label><input type="number" id="ct-pomo-focus" min="1" max="180" value="25"></div>
+<div class="ct-field"><label for="ct-pomo-short">短休息（分钟）</label><input type="number" id="ct-pomo-short" min="1" max="120" value="5"></div>
+<div class="ct-field"><label for="ct-pomo-long">长休息（分钟）</label><input type="number" id="ct-pomo-long" min="1" max="120" value="15"></div>
+<div class="ct-field"><label for="ct-pomo-rounds">几轮后长休息</label><input type="number" id="ct-pomo-rounds" min="1" max="12" value="4"></div>
 </div>
 <div class="ct-actions">
 <button type="button" class="ct-btn ct-btn-primary" id="ct-pomo-start"><i class="material-icons">play_arrow</i>开始专注</button>
@@ -253,7 +253,7 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <div class="ct-panel">
 <h3><i class="material-icons">bookmark</i> 番茄钟预设（最多 5 组）</h3>
 <div class="ct-row">
-<div class="ct-field"><label>预设名称</label><input type="text" id="ct-preset-name-pomo" placeholder="如：深度工作 50" maxlength="20"></div>
+<div class="ct-field"><label for="ct-preset-name-pomo">预设名称</label><input type="text" id="ct-preset-name-pomo" placeholder="如：深度工作 50" maxlength="20"></div>
 </div>
 <div class="ct-actions"><button type="button" class="ct-btn ct-btn-secondary" id="ct-save-preset-pomo"><i class="material-icons">save</i>保存当前参数为预设</button></div>
 <div id="ct-preset-pomodoro" style="margin-top:.9rem"></div>
@@ -266,9 +266,9 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <div class="ct-panel">
 <h3><i class="material-icons">alarm</i> 闹钟设定</h3>
 <div class="ct-row">
-<div class="ct-field"><label>时（0–23）</label><input type="number" id="ct-al-hour" min="0" max="23" value="7"></div>
-<div class="ct-field"><label>分（0–59）</label><input type="number" id="ct-al-min" min="0" max="59" value="0"></div>
-<div class="ct-field"><label>重复</label><select id="ct-al-repeat">
+<div class="ct-field"><label for="ct-al-hour">时（0–23）</label><input type="number" id="ct-al-hour" min="0" max="23" value="7"></div>
+<div class="ct-field"><label for="ct-al-min">分（0–59）</label><input type="number" id="ct-al-min" min="0" max="59" value="0"></div>
+<div class="ct-field"><label for="ct-al-repeat">重复</label><select id="ct-al-repeat">
 <option value="daily">每天</option>
 <option value="weekdays">仅工作日</option>
 <option value="once">仅一次</option>
@@ -287,7 +287,7 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <div class="ct-panel">
 <h3><i class="material-icons">volume_up</i> 结束音效</h3>
 <div class="ct-row">
-<div class="ct-field"><label>音效类型（WebAudio 本地合成，零音频文件）</label><select id="ct-sound">
+<div class="ct-field"><label for="ct-sound">音效类型（WebAudio 本地合成，零音频文件）</label><select id="ct-sound">
 <option value="beep">蜂鸣（默认）</option>
 <option value="bell">铃铛</option>
 <option value="chime">风铃</option>
