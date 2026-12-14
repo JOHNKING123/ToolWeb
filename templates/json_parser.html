@@ -381,6 +381,7 @@
                         <textarea id="jsonResult" class="json-textarea" style="display: none;" readonly></textarea>
                         <div class="spinner"></div>
                         <div class="copy-tooltip">已复制到剪贴板</div>
+                        <div class="inline-error" id="copy-inline-error" role="alert" aria-live="polite"></div>
                     </div>
                 </div>
             </div>
@@ -418,6 +419,7 @@
     </div>
 
     <script src="/tools/static/vendor/jsoneditor/jsoneditor.min.js?v=1"></script>
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
         let editor = null;
         let editorAvailable = false;
@@ -782,11 +784,16 @@
             }
             if (!textToCopy) return;
 
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                document.querySelector('.copy-tooltip').classList.add('show');
-                setTimeout(() => {
-                    document.querySelector('.copy-tooltip').classList.remove('show');
-                }, 2000);
+            hideInlineError('copy-inline-error');
+            copyToClipboard(textToCopy).then(function (ok) {
+                if (ok) {
+                    document.querySelector('.copy-tooltip').classList.add('show');
+                    setTimeout(() => {
+                        document.querySelector('.copy-tooltip').classList.remove('show');
+                    }, 2000);
+                } else {
+                    showInlineError('copy-inline-error', '复制失败，请手动复制');
+                }
             });
         }
 

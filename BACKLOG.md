@@ -1,3 +1,55 @@
+# 体验巡检（2026-12-14 09:00 · 37 轮交付后复巡轮 · 第 38 轮候选）
+
+## 已知缺陷清单复核
+- 37 轮 label for= 补齐已提交（0ac7223，分支 muse/dev-20260929）；本轮复测模板内 alert( 0 处、img 无 alt 0 处，顺带项闭环。任务书历史缺陷（音乐可视化器旧播放、sitemap 空 body、色盲 undefined、GPA 文案、percentage_calc 首屏红错、Shell --include、GB/T 7714 双句点）沿 12-13 结论已修复，本轮未复现：公网 sitemap.xml 200/60180B 非空、首页（302→/tool-web/index）200/566571B 无 undefined 字面、/tool-web/json-parser 200（undefined 仅 typeof 判断代码）。
+- 本轮走查：公网首页与 json-parser 页抓取正常渲染；全仓代码普查复核 clipboard/span/label 三项（见下）。子代理无真浏览器，390px 视口与控制台回归以代码普查为准，开发轮 QA 须真浏览器复核（沿历轮惯例）。
+
+## 今日 Top3 候选（不提议新工具）
+1. **30 处 navigator.clipboard.writeText 无失败处理：复制被拒时静默失败**（第 38 轮预定首位，本轮复测不变）：27 个模板共 30 处 writeText 无 .catch（markdown_preview/rsa/xml_formatter 各 2 处，aes/base64/json_parser 等 24 页各 1 处）；剪贴板权限被拒、非安全上下文或浏览器不支持时 Promise rejection 无人处理——无失败提示、用户以为已复制、粘贴出旧内容，旗舰页均在列。影响面：27 个工具页复制主路径在异常环境下静默失效。难度小至中（抽共享 copy 助手：clipboard 优先＋execCommand 回退＋失败内联提示复用 36 轮 inline-error，逐页替换 30 处＋测试锚点）。
+2. **16 处 span 点击元素无键盘可达性（4 个活页，含截图弹窗关闭钮）**（第 39 轮预定候选，本轮扩围复测）：relationship_calculator 10 处示例 span、random_decision 4 处预设 span、domain_check 1 处「显示/隐藏原始Whois信息」span，另本轮新查 app_detail 1 处截图弹窗关闭 span（templates/app_detail.html:542，× 关闭钮；postman 1 处留档不计）；均以 onclick 绑定、无 role="button"/tabindex/键盘事件，键盘 Tab 无法到达、Enter/Space 无法触发，读屏不播报为可操作元素，弹窗关闭钮键盘用户更无路可退。影响面：4 页示例填充/信息展开/弹窗关闭入口对键盘与辅助技术用户不可用。难度小（span 改 button type="button" 并保留原 class 样式，逐页核对样式不回归＋测试锚点）。
+3. **剩余 78 处 label 未关联（43 页）：37 轮紧邻口径外遗留**（本轮新确立）：全仓 label 无 for 共 758 处，其中 671 处包裹控件（隐式关联合规），剩余 78 处／43 页既无 for 也不包裹——构成：43 处其后控件无 id（须先补 id 再补 for，如 resume_builder 11 处 data-rbf 字段）、10 处其后有带 id 控件但非紧邻、25 处为按钮组/选项组组标签（如 metronome BPM 预设/拍号/节拍音色、img_stitch 拼接方向/对齐方式，应改 fieldset+legend 或非 label 标题元素）。影响面：43 页点标签不聚焦、读屏读不出字段名，37 轮修完后此为表单语义最后一块。难度中（逐处分类处置：补 id+for／补 for／组标签语义化，不得盲配＋测试锚点）。
+
+## 附记
+- console.log 残留模板（ebook_index 1/markdown_publish_formatter 1/rsa 4/text_diff 32，postman 39 留档不计，用户不可见）；confirm() 多为破坏性操作确认，不列缺陷。button 无 type 共 711 处但 form 内 0 处（沿历轮结论），不列候选。
+- textarea 228 个中 156 个无 spellcheck 属性（113 页），代码类输入拼写红波浪线风险未经真浏览器证实，暂记附记不列候选。
+- /tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD 0ac7223；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-14 · PM 选定轮，体验打磨第 38 轮）
+
+**选定：复制静默失败修复——8 个旗舰页 10 处 writeText 无失败处理，抽共享 copy 助手（clipboard 优先＋execCommand 回退＋失败内联提示）** — 本轮唯一任务（非新工具）。
+
+**顺位与口径修正**：巡检 Top3 中 PM 选定候选 1，兑现顺位链预定（36 轮指定第 38 轮候选、37 轮指定第 38 轮首位；37 轮 label for= 已交付 0ac7223）。方向（停新工具、只做页面编排与体验完善）下合规：改既有工具页复制主路径的失败反馈，不新增工具、不改 Path 注册。**PM 本轮逐处代码级复核修正巡检口径**：全仓模板 `navigator.clipboard.writeText` 恰 30 处／27 页属实，但「无 .catch」不等于「无失败处理」——其中 20 处已有处理：await＋try/catch 7 处（aes/des/md5/sha1/sha256/regex_tester/rsa 各 1，失败显示「请手动复制」，regex_tester 还降级选区）、`.then(成功, 失败)` 双参 12 处（chmod_calculator/color_converter/csv_json/html_entities/text_tools/password_generator/relationship_calculator/timestamp/uuid_generator/rsa/og_card_preview/serp_snippet_preview 各 1，失败 toast，后四者另有 execCommand 回退）、personal_files 1 处 return 给调用方 try/catch（失败 toast 且非安全上下文走 execCommand）。**真静默失败恰 10 处／8 页**：base64、json_parser、json_yaml_converter、jwt_parser、sql_formatter、url_codec 各 1，markdown_preview、xml_formatter 各 2——均为 `.then(成功 tooltip)` 单参：权限被拒时 Promise rejection 无人处理（控制台 unhandled rejection、用户无任何提示、粘贴出旧内容）；非安全上下文下 `navigator.clipboard` 为 undefined 更直接同步抛 TypeError。旗舰页 json_parser/base64/markdown_preview 均在列。本轮只修这 10 处真缺陷，已有处理的 20 处逐字不动（不为统一而重构）。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **共享助手（扩展 static/js/inline-feedback.js，不新建文件）**：新增 `window.copyToClipboard(text)`，返回 `Promise<boolean>` 且**永不 reject、永不抛错**：① `navigator.clipboard && navigator.clipboard.writeText` 存在时先试 writeText，成功 resolve(true)；② 失败或不存在时回退 execCommand：建临时 textarea（position:fixed、opacity:0）、赋值、append、select、`document.execCommand('copy')` 以其布尔返回值判定、移除 textarea；③ 两路皆败 resolve(false)；text 为空/null/undefined 直接 resolve(false)。不使用 innerHTML。既有 showInlineError 等四函数逐字不动。
+- **8 页逐页替换（10 处，成功路径逐字保留）**：base64/json_parser/json_yaml_converter/jwt_parser/markdown_preview×2/sql_formatter/url_codec/xml_formatter×2 的 `navigator.clipboard.writeText(X).then(成功逻辑)` 改为 `copyToClipboard(X).then(function (ok) { if (ok) { 原成功逻辑逐字（copy-tooltip show＋2 秒移除） } else { showInlineError('copy-inline-error', '复制失败，请手动复制'); } });`；每次复制尝试前先 `hideInlineError('copy-inline-error')` 清旧错误。原有空内容守卫（如 `if (!outputText.value) return;`）逐字保留。
+- **每页加错误区**：复制按钮／结果区旁加 `<div class="inline-error" id="copy-inline-error" role="alert" aria-live="polite"></div>`（复用 36 轮 style.css 共享类，不新增 CSS；markdown_preview 已有 id="inline-error" 渲染错误区，复制错误用独立 id 避免互相覆盖）。
+- **引入助手脚本**：base64/json_parser/json_yaml_converter/jwt_parser/sql_formatter/url_codec/xml_formatter 7 页在页内业务 script 之前各插入一行 `<script src="/tools/static/js/inline-feedback.js"></script>`（循 36 轮形态）；markdown_preview 已引用，不重复加。8 页均已引用 style.css（PM 实测各 1 处）。
+- **新增 tests/clipboard_copy_fallback.test.js**（零依赖，循既有 tests 风格）：① 8 页名单与调用数逐字锚定（markdown_preview/xml_formatter 各 2、余 6 页各 1，合计 copyToClipboard 调用恰 10），8 页内 `navigator.clipboard.writeText` 恰 0；② 全仓模板 writeText 总数恰 20（30→20），且分布于已有处理的 19 页（名单逐字锚定，防误删既有处理）；③ inline-feedback.js 含 copyToClipboard／execCommand／resolve(false) 等锚点且无 innerHTML，既有四函数锚点仍在；④ 8 页各含 id="copy-inline-error" 恰 1、showInlineError 复制失败文案锚点、inline-feedback.js 引用恰 1 且位于页内首个业务 script 之前；⑤ 未注释 Path 327、sitemap `<loc>` 329 不变。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 236→237、总覆盖 955→956，注释同步述明第 38 轮新增；其余断言逐字不动。
+- **不动**：已有失败处理的 20 处 writeText 及其 19 页；8 页的其余 HTML／脚本逻辑／文案（仅复制分支、错误区插入、助手 script 行）；style.css（复用既有 inline-error 类）；Go 代码、Path 注册与 sitemap；postman 模板（维持留档 404）；span 键盘可达性（第 39 轮候选）；剩余 78 处 label（第 40 轮候选）；console.log 附记项；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准，sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：16 处 span 点击元素无键盘可达性（**本轮不选，指定第 39 轮候选**：含 app_detail 截图弹窗关闭钮，难度小，但链位在本项之后）／剩余 78 处 label 未关联 43 页（**本轮不选，指定第 40 轮候选**：须逐处分类处置不得盲配，工时与判断量高于本轮）／Go 工具链升级 1.25.14→1.26.11（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 8 个模板（templates/base64.html／json_parser.html／json_yaml_converter.html／jwt_parser.html／markdown_preview.html／sql_formatter.html／url_codec.html／xml_formatter.html）；改 static/js/inline-feedback.js（追加 copyToClipboard）；新增 tests/clipboard_copy_fallback.test.js；同步修订 tests/canonical_domain.test.js 扫描计数 236→237、955→956 与注释；BACKLOG.md 本轮记录。`git status` 仅此 12 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——模板 writeText 30 处／27 页、真静默 10 处／8 页逐页计数与上表一致、已有处理 20 处分类（await try/catch 7／then 双参 12／return 调用方 1）；改后 8 页 writeText 恰 0、copyToClipboard 调用恰 10、全仓模板 writeText 恰 20、8 页 copy-inline-error 各恰 1、inline-feedback.js 引用各恰 1、canonical_domain.test.js 全过（tests 237、覆盖 956）；未注释 Path 327、sitemap `<loc>` 329、/tools/postman 仍 404 不变。
+  - 本地实测：自建服务抽查 json-parser／base64／markdown-preview／xml-formatter 四页 GET 200，copyToClipboard 已定义、错误区元素在位；模拟失败（注入 `navigator.clipboard.writeText=()=>Promise.reject(new Error())` 且 `document.execCommand=()=>false` 后触发复制）须显示「复制失败，请手动复制」内联错误且无 unhandled rejection；模拟 clipboard 失败但 execCommand 成功须走成功 tooltip；正常路径 tooltip 行为与改前一致。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 json-parser＋base64 两页）：正常复制 tooltip 出现、模拟双路失败内联错误出现、控制台报错 0、HTTP≥400 为 0、无横向溢出；功能抽查——json 格式化、base64 编解码正常。
+  - 回退验证：临时把任一页一处 copyToClipboard 改回 writeText 后新测试须失败；临时删一页错误区后新测试须失败；恢复后全过。
+- **改动文件**：上述 8 个模板／static/js/inline-feedback.js／tests/clipboard_copy_fallback.test.js（新增）／tests/canonical_domain.test.js（扫描计数 236→237、955→956 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（236 个文件基线＋新增 1＝237，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地四页实测与真浏览器两页双宽合规（模拟双路失败出内联错误、无 unhandled rejection 为硬指标）；部署后线上 /tool-web 同标准复核（/tool-web/json-parser 与 /tool-web/base64 正常复制＋模拟失败内联错误、真浏览器控制台 0 报错）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：复制静默失败 10 处／8 页→本轮交付（36 轮确立、37 轮指定第 38 轮首位，PM 复核修正口径 30 处→真静默 10 处）／16 处 span 键盘可达性→第 39 轮候选／剩余 78 处 label 未关联→第 40 轮候选（本轮新确立）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–37 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD 0ac7223 与远端 origin/muse/dev-20260929 同步；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：模板 writeText 30 处／27 页逐页分布与巡检一致、逐处分类真静默 10 处／8 页＋已有处理 20 处、8 页 style.css 引用各 1 且仅 markdown_preview 已引用 inline-feedback.js、tests/*.test.js 236 个文件、canonical_domain.test.js 扫描计数 236／955 须同步更新）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-13 09:00 · 36 轮交付后复巡轮 · 第 37 轮候选）
 
 ## 已知缺陷清单复核

@@ -104,7 +104,8 @@ PAGES.forEach(function (f) {
   eq(count(s, ERR_DIV), 1, f + " inline-error 区逐字恰 1 处");
   eq(count(s, SCRIPT_TAG), 1, f + " inline-feedback.js 引用恰 1 处");
   ok(s.indexOf(SCRIPT_TAG) < s.indexOf("showInline"), f + " 助手引用在首次调用之前");
-  eq(count(s, "showInlineError("), ERR_CALLS[f], f + " showInlineError 调用 " + ERR_CALLS[f] + " 处");
+  /* 第 38 轮起复制失败另用 id copy-inline-error，本轮计数只锚 36 轮的 inline-error */
+  eq(count(s, "showInlineError('inline-error'"), ERR_CALLS[f], f + " showInlineError(inline-error) 调用 " + ERR_CALLS[f] + " 处");
   eq(count(s, "showInlineNotice("), NOTICE_CALLS[f] || 0, f + " showInlineNotice 调用 " + (NOTICE_CALLS[f] || 0) + " 处");
   eq(count(s, NOTICE_DIV), NOTICE_CALLS[f] ? 1 : 0, f + " inline-notice 区 " + (NOTICE_CALLS[f] ? 1 : 0) + " 处");
   ok(count(s, "hideInlineError(") >= 1, f + " 新操作先 hide 旧错误（hideInlineError ≥1）");
@@ -117,7 +118,7 @@ eq(errTotal + noticeTotal, 27, "error 25＋notice 2＝27，原 alert 全数转�
 /* 非本轮页不得出现助手调用 */
 tplNames.forEach(function (f) {
   if (PAGES.indexOf(f) === -1) {
-    eq(count(TPLS[f], "showInlineError(") + count(TPLS[f], "showInlineNotice("), 0, f + " 非本轮页无助手调用");
+    eq(count(TPLS[f], "showInlineError('inline-error'") + count(TPLS[f], "showInlineNotice("), 0, f + " 非本轮页无 36 轮助手调用（38 轮 copy-inline-error 除外）");
   }
 });
 

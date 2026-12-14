@@ -337,6 +337,7 @@
                     </div>
                 </div>
             </div>
+            <div class="inline-error" id="copy-inline-error" role="alert" aria-live="polite"></div>
 
             <div class="form-actions">
                 <button type="button" class="btn btn-primary" id="jsonToYamlBtn">
@@ -367,6 +368,7 @@
         </div>
     </div>
 
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const jsonInput = document.getElementById('jsonInput');
@@ -507,11 +509,16 @@
                 textarea.addEventListener('dblclick', () => {
                     if (!textarea.value.trim()) return;
                     
-                    navigator.clipboard.writeText(textarea.value).then(() => {
-                        copyTooltip.classList.add('show');
-                        setTimeout(() => {
-                            copyTooltip.classList.remove('show');
-                        }, 2000);
+                    hideInlineError('copy-inline-error');
+                    copyToClipboard(textarea.value).then(function (ok) {
+                        if (ok) {
+                            copyTooltip.classList.add('show');
+                            setTimeout(() => {
+                                copyTooltip.classList.remove('show');
+                            }, 2000);
+                        } else {
+                            showInlineError('copy-inline-error', '复制失败，请手动复制');
+                        }
                     });
                 });
             };

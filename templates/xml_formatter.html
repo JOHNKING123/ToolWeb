@@ -352,6 +352,7 @@
                             <div class="textarea-with-lines">
                                 <div class="line-numbers" id="resultLineNumbers"></div>
                                 <textarea id="xmlResult" readonly></textarea>
+                                <div class="copy-tooltip">已复制到剪贴板</div>
                             </div>
                         </div>
                         <div class="result-actions">
@@ -359,6 +360,7 @@
                                 <i class="material-icons">content_copy</i> 复制结果
                             </button>
                         </div>
+                        <div class="inline-error" id="copy-inline-error" role="alert" aria-live="polite"></div>
                     </div>
                 </div>
 
@@ -419,6 +421,7 @@
         </div>
     </div>
 
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const xmlInput = document.getElementById('xmlInput');
@@ -427,6 +430,7 @@
             const minifyBtn = document.getElementById('minifyBtn');
             const clearBtn = document.getElementById('clearBtn');
             const copyBtn = document.getElementById('copyBtn');
+            const copyTooltip = document.querySelector('.copy-tooltip');
             const originalSize = document.getElementById('originalSize');
             const compressedSize = document.getElementById('compressedSize');
             const lineCount = document.getElementById('lineCount');
@@ -551,11 +555,16 @@
             copyBtn.addEventListener('click', () => {
                 if (!xmlOutput.value.trim()) return;
                 
-                navigator.clipboard.writeText(xmlOutput.value).then(() => {
-                    copyTooltip.classList.add('show');
-                    setTimeout(() => {
-                        copyTooltip.classList.remove('show');
-                    }, 2000);
+                hideInlineError('copy-inline-error');
+                copyToClipboard(xmlOutput.value).then(function (ok) {
+                    if (ok) {
+                        copyTooltip.classList.add('show');
+                        setTimeout(() => {
+                            copyTooltip.classList.remove('show');
+                        }, 2000);
+                    } else {
+                        showInlineError('copy-inline-error', '复制失败，请手动复制');
+                    }
                 });
             });
 
@@ -591,11 +600,16 @@
             xmlOutput.addEventListener('dblclick', () => {
                 if (!xmlOutput.value.trim()) return;
                 
-                navigator.clipboard.writeText(xmlOutput.value).then(() => {
-                    copyTooltip.classList.add('show');
-                    setTimeout(() => {
-                        copyTooltip.classList.remove('show');
-                    }, 2000);
+                hideInlineError('copy-inline-error');
+                copyToClipboard(xmlOutput.value).then(function (ok) {
+                    if (ok) {
+                        copyTooltip.classList.add('show');
+                        setTimeout(() => {
+                            copyTooltip.classList.remove('show');
+                        }, 2000);
+                    } else {
+                        showInlineError('copy-inline-error', '复制失败，请手动复制');
+                    }
                 });
             });
         });

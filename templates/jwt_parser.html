@@ -347,6 +347,7 @@
                     </div>
                     <div class="jwt-content">
                         <textarea id="jwtInput" class="jwt-textarea" placeholder="在此粘贴您的JWT Token，或点击 Demo 按钮查看示例..."></textarea>
+                        <div class="copy-tooltip">已复制到剪贴板</div>
                     </div>
                 </div>
 
@@ -377,6 +378,7 @@
                     <i class="material-icons">content_copy</i> 复制解析结果
                 </button>
             </div>
+            <div class="inline-error" id="copy-inline-error" role="alert" aria-live="polite"></div>
 
             <div class="jwt-info">
                 <h3><i class="material-icons">info</i> 功能说明</h3>
@@ -395,6 +397,7 @@
         </div>
     </div>
 
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const jwtInput = document.getElementById('jwtInput');
@@ -514,11 +517,16 @@
                     signature: signatureResult.textContent
                 };
                 
-                navigator.clipboard.writeText(JSON.stringify(result, null, 2)).then(() => {
-                    copyTooltip.classList.add('show');
-                    setTimeout(() => {
-                        copyTooltip.classList.remove('show');
-                    }, 2000);
+                hideInlineError('copy-inline-error');
+                copyToClipboard(JSON.stringify(result, null, 2)).then(function (ok) {
+                    if (ok) {
+                        copyTooltip.classList.add('show');
+                        setTimeout(() => {
+                            copyTooltip.classList.remove('show');
+                        }, 2000);
+                    } else {
+                        showInlineError('copy-inline-error', '复制失败，请手动复制');
+                    }
                 });
             });
 

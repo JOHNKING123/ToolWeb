@@ -386,6 +386,7 @@
                     <div class="url-content">
                         <textarea id="urlOutput" class="url-textarea" readonly></textarea>
                         <div class="copy-tooltip">已复制到剪贴板</div>
+                        <div class="inline-error" id="copy-inline-error" role="alert" aria-live="polite"></div>
                     </div>
                 </div>
             </div>
@@ -461,6 +462,7 @@
         </div>
     </div>
 
+    <script src="/tools/static/js/inline-feedback.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const urlInput = document.getElementById('urlInput');
@@ -556,11 +558,16 @@
             copyBtn.addEventListener('click', () => {
                 if (!urlOutput.value.trim()) return;
                 
-                navigator.clipboard.writeText(urlOutput.value).then(() => {
-                    copyTooltip.classList.add('show');
-                    setTimeout(() => {
-                        copyTooltip.classList.remove('show');
-                    }, 2000);
+                hideInlineError('copy-inline-error');
+                copyToClipboard(urlOutput.value).then(function (ok) {
+                    if (ok) {
+                        copyTooltip.classList.add('show');
+                        setTimeout(() => {
+                            copyTooltip.classList.remove('show');
+                        }, 2000);
+                    } else {
+                        showInlineError('copy-inline-error', '复制失败，请手动复制');
+                    }
                 });
             });
 
