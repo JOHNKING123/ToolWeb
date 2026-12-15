@@ -1,3 +1,57 @@
+# 体验巡检（2026-12-15 09:00 · 38 轮交付后复巡轮 · 第 39 轮候选）
+
+## 已知缺陷清单复核
+- 38 轮复制静默失败修复已提交（6b63eba，分支 muse/dev-20260929）：本轮复测全仓模板 navigator.clipboard.writeText 恰 20 处／19 页（均为已有失败处理者）、alert( 0 处、img 无 alt 0 处；公网 /tool-web/json-parser 200 且 copyToClipboard 在位，38 轮闭环。
+- 任务书历史缺陷（音乐可视化器旧播放、sitemap 空 body、色盲 undefined、GPA 文案、percentage_calc 首屏红错、Shell --include、GB/T 7714 双句点）沿历轮结论已修复，本轮未复现：公网首页 302→/tool-web/index 200/566563B 无 undefined 字面、sitemap.xml 200/60180B 非空、json-parser 200。
+- 本轮走查：公网首页与 json-parser 页抓取正常渲染（卡片/分类齐全）；全仓代码普查复核 span/div 点击元素、剩余 label、textarea spellcheck 三项（见下）。子代理无真浏览器，390px 视口与控制台回归以代码普查为准，开发轮 QA 须真浏览器复核（沿历轮惯例）。
+
+## 今日 Top3 候选（不提议新工具）
+1. **17 处非交互元素点击入口无键盘可达性（4 个活页，含截图弹窗开/关）**（第 39 轮预定候选，本轮扩围复测）：16 处 span onclick（relationship_calculator 10 处示例、random_decision 4 处预设、domain_check 1 处「显示/隐藏原始Whois信息」、app_detail 1 处截图弹窗关闭钮 templates/app_detail.html:542），另本轮新查 app_detail 1 处 div.screenshot-item onclick 开弹窗（:518，模板内 1 处、按截图数运行时重复）；均无 role="button"/tabindex/键盘事件，键盘 Tab 无法到达、Enter/Space 无法触发，读屏不播报为可操作元素，截图弹窗键盘用户既打不开也关不掉（Esc 关闭已在位 :665-669，但关闭钮本身不可聚焦）。postman 1 处 span＋1 处 div 留档不计。影响面：4 页示例填充/预设/信息展开/截图查看入口对键盘与辅助技术用户不可用。难度小（span/div 改 button type="button" 并保留原 class 样式，截图项保留 img+overlay 结构，逐页核对样式不回归＋测试锚点）。
+2. **剩余 78 处 label 未关联（43 页）：37 轮紧邻口径外遗留**（第 40 轮预定候选，本轮复测不变）：全仓 label 无 for 且不包裹控件共 81 处，扣 postman 留档 3 处，活页恰 78 处／43 页；构成沿 12-14 结论：43 处其后控件无 id（须先补 id 再补 for，如 resume_builder 11 处）、10 处其后有带 id 控件但非紧邻、25 处为按钮组/选项组组标签（应改 fieldset+legend 或非 label 标题元素）。影响面：43 页点标签不聚焦、读屏读不出字段名，37 轮修完后此为表单语义最后一块。难度中（逐处分类处置：补 id+for／补 for／组标签语义化，不得盲配＋测试锚点）。
+3. **120 个可编辑 textarea 无 spellcheck 属性（103 页）：代码/数据输入被拼写红波浪线干扰**（本轮新确立，12-14 附记项精确化）：活页 textarea 共 228 个，其中只读/禁用 53 个、可编辑 175 个；可编辑者中仅 55 个带 spellcheck="false"、120 个无 spellcheck 属性（103 页），全站既有 spellcheck 取值全为 false（72 处含只读），无一页主动开启拼写检查——即全站实际口径是「不应拼写检查」，只是 120 处漏标。JSON/SQL/Base64/名单等代码数据类输入在开启拼写检查的浏览器里满屏红波浪线，与已标 false 的同类页面体验不一致。影响面：103 页文本输入区的视觉干扰与跨页一致性。难度小至中（逐页分类：代码/数据类补 spellcheck="false"，确属散文写作类者保留默认并记录清单，不得无脑全加＋测试锚点）。
+
+## 附记
+- console.log 残留模板（ebook_index 1/markdown_publish_formatter 1/rsa 4/text_diff 32，postman 39 留档不计，用户不可见）；button 无 type 共 711 处但 form 内 0 处（沿历轮结论），不列候选。
+- href="#" 死链 10 处／7 页（app_detail 2/ebook_index 2/my_test_app 2 等，多为页脚「意见反馈/联系我们」占位），点击跳回页首；量级小，可随任一轮顺手处置，不单独占候选。
+- /tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD 6b63eba；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-15 · PM 选定轮，体验打磨第 39 轮）
+
+**选定：17 处非交互元素点击入口键盘可达化（4 个活页 span/div 改 button，含截图弹窗开/关），同页动态选项芯片一并修复** — 本轮唯一任务（非新工具）。
+
+**顺位与口径修正**：巡检 Top3 中 PM 选定候选 1，兑现顺位链预定（36 轮确立、37 轮指定第 39 轮、38 轮指定第 39 轮候选；38 轮复制静默失败已交付 6b63eba）。方向（停新工具、只做页面编排与体验完善）下合规：改既有入口的语义与键盘可达性，不新增工具、不改 Path 注册。**PM 本轮逐处代码级复核**：全仓模板 `<span/div … onclick>` 恰 19 处，扣 postman 留档 2 处（span.close:689、div.history-item:1306），活页恰 **17 处／4 页**，与巡检逐字吻合——relationship_calculator 10 处 span.rel-example（:102-106 fillExample×5、:125-129 fillRevExample×5）、random_decision 4 处 span.rd-preset（:108-111）、domain_check 1 处 JS 字符串内 span.whois-raw-toggle（:113，展开原始 Whois）、app_detail 2 处（div.screenshot-item:518 开弹窗、模板内 1 处按截图数运行时重复；span.screenshot-modal-close:542 关弹窗，Esc 关闭已在位 :665-669）。均无 role/tabindex/键盘事件。**PM 扩围修正一处同类遗漏**：巡检口径只扫模板，static/js 另有 2 处动态生成 span onclick 且就在本轮页内——static/js/random_decision.js:106-107 renderChips 生成的 span.rd-chip（点击编辑，嵌套 span.rd-del × 删除），键盘用户同样无法编辑/删除选项；与本轮同页同缺陷类，一并修（每选项运行时 2 个入口），不另开任务。同弹窗顺带：app_detail 截图弹窗 prev/next 导航已是 button 但只有 material-icons 图标文本、无 aria-label，读屏播报为「chevron_left」之类无意义名称，本轮补 aria-label（同弹窗键盘路径完整化，非新范围）。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **总则**：17 处一律改原生 `<button type="button">`（不用 role="button"+tabindex+键盘事件模拟），保留原 class、onclick 处理函数与可见文案逐字不变；逐页在原 class 规则补 button UA 默认样式重置（font-family:inherit、line-height:inherit，及各页所需的 background/border/padding 重置），保证视觉与改前一致；每类入口补 `:focus-visible` 可见焦点轮廓（outline:2px solid #2563eb; outline-offset:2px，弹窗内深色背景用 #fff）。不改 JS 业务逻辑（domain_check 的 aria-expanded 同步与 random_decision 芯片结构除外，见下）。
+- **relationship_calculator（10 处）**：span.rel-example→button type="button" class="rel-example"，onclick（fillExample/fillRevExample 及参数）与文案逐字保留；.rel-example 规则补 font-family:inherit;line-height:inherit（既有 background/border/padding/font-size/color 不动），新增 .rel-example:focus-visible 轮廓。
+- **random_decision 预设（4 处）＋动态芯片**：span.rd-preset→button type="button" class="rd-preset"，onclick/文案（含 emoji）逐字保留；.rd-preset 同上补字体继承与 :focus-visible。renderChips（static/js/random_decision.js:106-107）改结构防嵌套 button：外层保留 span.rd-chip 容器（去 onclick 与 title、CSS 去 cursor:pointer），内含两个并列 button——`<button type="button" class="rd-chip-edit" title="点击编辑" aria-label="编辑选项：'+esc(o)+'" onclick="rdEditOption('+i+')">esc(o)</button>` 与 `<button type="button" class="rd-del" title="删除" aria-label="删除选项：'+esc(o)+'" onclick="rdDelOption('+i+')">×</button>`（esc 已转义引号，aria-label 安全；容器不再可点，rd-del 的 event.stopPropagation 随之去掉）。CSS 新增 .rd-chip-edit/.rd-del 重置（background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer，.rd-del 保留 margin-left:.4rem 与既有 color/hover），两者补 :focus-visible 轮廓（offset 1px 即可）；芯片外观（容器 background/border-radius/padding）逐字不变。
+- **domain_check（1 处，JS 字符串）**：span.whois-raw-toggle→`<button type="button" class="whois-raw-toggle" aria-expanded="false" onclick="…">显示/隐藏原始Whois信息</button>`，onclick 改为同步 aria-expanded：`var r=this.nextElementSibling;var open=r.style.display!=='block';r.style.display=open?'block':'none';this.setAttribute('aria-expanded',open?'true':'false')`（在模板单引号 JS 字符串内单引号须转义，循既有写法；nextElementSibling 仍为紧随的 div.whois-raw，结构不变）。CSS .whois-raw-toggle 补 background:none;border:none;padding:0;font-family:inherit;text-align:left（既有 color/cursor/font-size/margin/display 不动），新增 :focus-visible 轮廓。
+- **app_detail（2 处＋同弹窗导航）**：div.screenshot-item→`<button type="button" class="screenshot-item" aria-label="查看截图 {{ add $index 1 }}" onclick="openScreenshotModal('{{ $screenshot }}', {{ $index }})">`，内 img（src/alt/loading/onerror 逐字）与 div.screenshot-overlay 结构保留，overlay 加 aria-hidden="true"（zoom_in 图标文本不进可访问名）；CSS .screenshot-item 补 display:block;width:100%;padding:0;border:none;font:inherit;text-align:left（既有 position/border-radius/overflow/cursor/transition/aspect-ratio/background 不动），.screenshot-item img 补 display:block 防基线间隙，hover 规则扩为 `.screenshot-item:hover, .screenshot-item:focus-visible` 同 transform/shadow、overlay 显示规则扩为 hover 与 :focus-visible 并列，另加 :focus-visible 轮廓。span.screenshot-modal-close→`<button type="button" class="screenshot-modal-close" aria-label="关闭截图" onclick="closeScreenshotModal()">&times;</button>`；CSS 补 background:none;border:none;padding:0;font-family:inherit;line-height:1（既有 position/color/font-size/font-weight/cursor/z-index 与 hover/focus 变色不动），新增 :focus-visible 白色轮廓。截图弹窗 prev/next 两 button 补 type="button" 与 aria-label="上一张截图"/"下一张截图"；#screenshotModal 补 role="dialog" aria-modal="true" aria-label="应用截图"（焦点陷阱不在本轮，Esc 与关闭钮已可达）。
+- **新增 tests/keyboard_clickable_entries.test.js**（零依赖，循既有 tests 风格）：① 全仓 templates `<span/div … onclick>` 活页恰 0、postman.html 恰 2（1 span＋1 div 留档锚点）；static/js 同口径恰 0；② 逐页计数锚定：relationship_calculator button.rel-example 恰 10（fillExample 5／fillRevExample 5）、random_decision button.rd-preset 恰 4、domain_check button.whois-raw-toggle 恰 1 且含 aria-expanded、app_detail button.screenshot-item 恰 1（模板口径）含 aria-label 查看截图、button.screenshot-modal-close 恰 1 含 aria-label 关闭截图、prev/next aria-label 各 1、role="dialog" 1；static/js/random_decision.js 含 rd-chip-edit/rd-del 两 button 模板串各 1 且无 span onclick；③ 四页 CSS 锚点：各入口类 :focus-visible 规则在位、button 重置声明在位（font-family:inherit 等逐字）；④ 未注释 Path 327、sitemap `<loc>` 329 不变。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 237→238、总覆盖 956→957，注释同步述明第 39 轮新增；其余断言逐字不动。
+- **不动**：4 页其余 HTML/脚本逻辑/文案（仅入口标签、aria 属性、原 class 规则补重置与焦点样式）；random_decision.js 其余逻辑（仅 renderChips 标记串）；其余活页模板与 static/js；postman 模板（维持留档 404，其 2 处不改）；style.css（四页样式均为页内 <style>，不新增共享规则）；Go 代码、Path 注册与 sitemap；剩余 78 处 label（第 40 轮候选）；textarea spellcheck（新候选，顺位在 label 之后另议）；console.log/href="#" 附记项；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准，sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：剩余 78 处 label 未关联 43 页（**本轮不选，指定第 40 轮候选**：须逐处分类处置不得盲配，工时与判断量高于本轮，链位在本项之后）／120 个可编辑 textarea 无 spellcheck 103 页（**本轮不选，本轮新确立记候选池**：须逐页分类代码/数据类与散文类，不得无脑全加，顺位排在第 40 轮 label 之后再定序）／Go 工具链升级（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 4 个模板（templates/relationship_calculator.html／random_decision.html／domain_check.html／app_detail.html）；改 static/js/random_decision.js（仅 renderChips 标记串）；新增 tests/keyboard_clickable_entries.test.js；同步修订 tests/canonical_domain.test.js 扫描计数 237→238、956→957 与注释；BACKLOG.md 本轮记录。`git status` 仅此 8 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——templates span/div onclick 19 处（活页 17／4 页＋postman 2）、static/js 2 处（random_decision.js 芯片）与上表一致；改后活页与 static/js 同口径恰 0、postman 仍 2、逐页 button 计数与 aria 锚点全对、canonical_domain.test.js 全过（tests 238、覆盖 957）；未注释 Path 327、sitemap `<loc>` 329、/tools/postman 仍 404 不变。
+  - 本地实测：自建服务抽查 /tools/relationship-calculator、/tools/random-decision、/tools/domain-check 三页 GET 200，DOM 中入口均为 BUTTON 且 type=button；键盘模拟（focus＋Enter/Space 或 dispatch keydown/click 语义验证）：示例填充、预设载入、芯片编辑/删除按钮可聚焦、Whois 展开 aria-expanded 在 false/true 间切换；app_detail 以既有应用详情页（/tools/my-test-app/detail/<id>，取本地数据中带截图者，无数据则以模板渲染断言代替并记录）验证截图项/关闭钮为 BUTTON 且 aria-label 正确、Enter 开弹窗、关闭钮 Enter 与 Esc 均可关。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 relationship-calculator＋random-decision 两页）：Tab 顺序可达全部示例/预设/芯片按钮且焦点轮廓可见、Enter/Space 触发与鼠标点击等效、入口视觉与改前一致（芯片/预设/示例胶囊外观无回归）、控制台报错 0、HTTP≥400 为 0、无横向溢出；功能抽查——亲戚称谓查询、随机抽取正常。
+  - 回退验证：临时把任一处 button 改回 span 后新测试须失败；临时删一处 aria-label 后新测试须失败；恢复后全过。
+- **改动文件**：上述 4 个模板／static/js/random_decision.js／tests/keyboard_clickable_entries.test.js（新增）／tests/canonical_domain.test.js（扫描计数 237→238、956→957 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（237 个文件基线＋新增 1＝238，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地三页＋详情页实测与真浏览器两页双宽合规（Tab 可达＋Enter/Space 触发＋焦点轮廓可见为硬指标，视觉无回归）；部署后线上 /tool-web 同标准复核（/tool-web/relationship-calculator 与 /tool-web/random-decision 键盘路径、真浏览器控制台 0 报错）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：17 处非交互点击入口键盘可达化（＋同页动态芯片）→本轮交付（36 轮确立、37/38 轮指定第 39 轮，PM 复核扩围 static/js 芯片 2 处）／剩余 78 处 label 未关联→第 40 轮候选／120 个 textarea spellcheck→候选池新确立（第 40 轮后定序）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–38 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD 6b63eba 与远端 origin/muse/dev-20260929 同步；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：templates span/div onclick 19 处＝活页 17／4 页逐行号核对＋postman 2 处、static/js 动态 span onclick 2 处同在 random_decision 页、4 页入口 class 样式均为页内 <style> 且已核 button 重置需求、app_detail Esc 关闭与导航 button 现状、tests/*.test.js 237 个文件、canonical_domain.test.js 扫描计数 237／956 须同步更新）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-14 09:00 · 37 轮交付后复巡轮 · 第 38 轮候选）
 
 ## 已知缺陷清单复核

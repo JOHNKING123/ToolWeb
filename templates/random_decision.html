@@ -41,11 +41,14 @@
         .rd-tabs { display:flex; gap:.6rem; margin-bottom:1.2rem; }
         .rd-tab { flex:1; padding:.8rem .4rem; font-size:1.05rem; border:2px solid #e5e7eb; background:#fff; border-radius:.6rem; cursor:pointer; }
         .rd-tab.active { border-color:#2563eb; color:#2563eb; font-weight:600; background:#eff6ff; }
-        .rd-chip { display:inline-block; background:#dbeafe; color:#1d4ed8; border-radius:999px; padding:.25rem .8rem; margin:.2rem; font-size:.95rem; cursor:pointer; }
-        .rd-chip .rd-del { margin-left:.4rem; color:#93c5fd; font-weight:700; }
+        .rd-chip { display:inline-block; background:#dbeafe; color:#1d4ed8; border-radius:999px; padding:.25rem .8rem; margin:.2rem; font-size:.95rem; }
+        .rd-chip-edit { background:none; border:none; padding:0; font:inherit; color:inherit; cursor:pointer; }
+        .rd-chip .rd-del { background:none; border:none; padding:0; font:inherit; color:#93c5fd; cursor:pointer; margin-left:.4rem; font-weight:700; }
         .rd-chip .rd-del:hover { color:#dc2626; }
-        .rd-preset { display:inline-block; background:#fff; border:1px dashed #9ca3af; border-radius:999px; padding:.35rem 1rem; margin:.25rem; font-size:.9rem; color:#4b5563; cursor:pointer; }
+        .rd-chip-edit:focus-visible, .rd-chip .rd-del:focus-visible { outline:2px solid #2563eb; outline-offset:1px; }
+        .rd-preset { font-family:inherit; line-height:inherit; display:inline-block; background:#fff; border:1px dashed #9ca3af; border-radius:999px; padding:.35rem 1rem; margin:.25rem; font-size:.9rem; color:#4b5563; cursor:pointer; }
         .rd-preset:active { background:#eff6ff; border-color:#2563eb; color:#2563eb; }
+        .rd-preset:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
         .rd-actions { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem; }
         .rd-draw-box { background:linear-gradient(135deg,#eff6ff,#f0fdf4); border:2px solid #bfdbfe; border-radius:.8rem; min-height:6rem; display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:700; color:#1d4ed8; padding:1rem; text-align:center; word-break:break-all; transition:border-color .2s; }
         .rd-draw-box.win { border-color:#16a34a; color:#15803d; background:linear-gradient(135deg,#f0fdf4,#ecfdf5); animation:rd-pop .5s ease; }
@@ -105,10 +108,10 @@
                     </div>
                     <div style="margin-top:.9rem;">
                         <span style="color:#9ca3af;font-size:.9rem;">预设清单：</span>
-                        <span class="rd-preset" onclick="rdLoadPreset('中餐')">🍜 中餐</span>
-                        <span class="rd-preset" onclick="rdLoadPreset('西餐')">🍔 西餐</span>
-                        <span class="rd-preset" onclick="rdLoadPreset('轻食')">🥗 轻食</span>
-                        <span class="rd-preset" onclick="rdLoadPreset('奶茶')">🧋 奶茶店</span>
+                        <button type="button" class="rd-preset" onclick="rdLoadPreset('中餐')">🍜 中餐</button>
+                        <button type="button" class="rd-preset" onclick="rdLoadPreset('西餐')">🍔 西餐</button>
+                        <button type="button" class="rd-preset" onclick="rdLoadPreset('轻食')">🥗 轻食</button>
+                        <button type="button" class="rd-preset" onclick="rdLoadPreset('奶茶')">🧋 奶茶店</button>
                     </div>
                     <div class="form-group" style="margin-top:.9rem;">
                         <label for="rd-batch" style="color:#6b7280;font-size:.9rem;">批量输入（每行一个选项）：</label>

@@ -36,7 +36,8 @@
         .whois-status { font-weight:bold; font-size:1.1em; }
         .whois-status.available { color:#43a047; }
         .whois-status.registered { color:#e53935; }
-        .whois-raw-toggle { color:#2196f3; cursor:pointer; font-size:14px; margin-top:1rem; display:inline-block; }
+        .whois-raw-toggle { background:none; border:none; padding:0; font-family:inherit; line-height:inherit; text-align:left; color:#2196f3; cursor:pointer; font-size:14px; margin-top:1rem; display:inline-block; }
+        .whois-raw-toggle:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
         .whois-raw { background:#222; color:#fff; border-radius:0.5rem; padding:1rem; margin-top:0.5rem; font-size:13px; max-height:260px; overflow:auto; display:none; }
     </style>
     <script type="application/ld+json">
@@ -110,7 +111,7 @@
                     if(info[k]) table += `<tr><th>${k}</th><td>${info[k]}</td></tr>`;
                 }
                 table += '</table>';
-                let rawToggle = '<span class="whois-raw-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==\'block\'?\'none\':\'block\'">显示/隐藏原始Whois信息</span>';
+                let rawToggle = '<button type="button" class="whois-raw-toggle" aria-expanded="false" onclick="var r=this.nextElementSibling;var open=r.style.display!==\'block\';r.style.display=open?\'block\':\'none\';this.setAttribute(\'aria-expanded\',open?\'true\':\'false\')">显示/隐藏原始Whois信息</button>';
                 let raw = `<div class="whois-raw">${res.whois?res.whois.replace(/</g,'&lt;').replace(/\n/g,'<br>'):''}</div>`;
                 resultBox.innerHTML = table + rawToggle + raw;
             } else {

@@ -49,8 +49,9 @@
         .rel-result-main { font-size:2rem; font-weight:700; color:#2563eb; margin:.6rem 0; }
         .rel-alias { display:inline-block; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:999px; padding:.2rem .8rem; margin:.2rem; font-size:.95rem; color:#374151; }
         .rel-row { display:flex; align-items:center; justify-content:space-between; gap:.6rem; background:#f9fafb; border:1px solid #e5e7eb; border-radius:.6rem; padding:.7rem 1rem; margin:.5rem 0; font-size:1.05rem; }
-        .rel-example { display:inline-block; background:#fff; border:1px dashed #9ca3af; border-radius:999px; padding:.3rem .9rem; margin:.25rem; font-size:.9rem; color:#4b5563; cursor:pointer; }
+        .rel-example { font-family:inherit; line-height:inherit; display:inline-block; background:#fff; border:1px dashed #9ca3af; border-radius:999px; padding:.3rem .9rem; margin:.25rem; font-size:.9rem; color:#4b5563; cursor:pointer; }
         .rel-example:active { background:#eff6ff; border-color:#2563eb; color:#2563eb; }
+        .rel-example:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
         .rel-sex label { margin-right:1.2rem; font-size:1rem; }
         .rel-actions { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem; }
         @media (max-width:480px) {
@@ -99,11 +100,11 @@
                     </div>
                     <div style="margin-top:.8rem;">
                         <span style="color:#9ca3af;font-size:.9rem;">试试：</span>
-                        <span class="rel-example" onclick="fillExample('爸爸的爸爸')">爸爸的爸爸</span>
-                        <span class="rel-example" onclick="fillExample('妈妈的姐妹')">妈妈的姐妹</span>
-                        <span class="rel-example" onclick="fillExample('爸爸的哥哥')">爸爸的哥哥</span>
-                        <span class="rel-example" onclick="fillExample('妻子的弟弟')">妻子的弟弟</span>
-                        <span class="rel-example" onclick="fillExample('老公的妈妈')">老公的妈妈</span>
+                        <button type="button" class="rel-example" onclick="fillExample('爸爸的爸爸')">爸爸的爸爸</button>
+                        <button type="button" class="rel-example" onclick="fillExample('妈妈的姐妹')">妈妈的姐妹</button>
+                        <button type="button" class="rel-example" onclick="fillExample('爸爸的哥哥')">爸爸的哥哥</button>
+                        <button type="button" class="rel-example" onclick="fillExample('妻子的弟弟')">妻子的弟弟</button>
+                        <button type="button" class="rel-example" onclick="fillExample('老公的妈妈')">老公的妈妈</button>
                     </div>
                     <div class="result-section" style="margin-top:1rem;">
                         <div id="rel-result" class="result-area" style="min-height:2.5em;"></div>
@@ -122,11 +123,11 @@
                     </div>
                     <div style="margin-top:.8rem;">
                         <span style="color:#9ca3af;font-size:.9rem;">试试：</span>
-                        <span class="rel-example" onclick="fillRevExample('舅妈')">舅妈</span>
-                        <span class="rel-example" onclick="fillRevExample('婆婆')">婆婆</span>
-                        <span class="rel-example" onclick="fillRevExample('小舅子')">小舅子</span>
-                        <span class="rel-example" onclick="fillRevExample('嫂子')">嫂子</span>
-                        <span class="rel-example" onclick="fillRevExample('表哥')">表哥</span>
+                        <button type="button" class="rel-example" onclick="fillRevExample('舅妈')">舅妈</button>
+                        <button type="button" class="rel-example" onclick="fillRevExample('婆婆')">婆婆</button>
+                        <button type="button" class="rel-example" onclick="fillRevExample('小舅子')">小舅子</button>
+                        <button type="button" class="rel-example" onclick="fillRevExample('嫂子')">嫂子</button>
+                        <button type="button" class="rel-example" onclick="fillRevExample('表哥')">表哥</button>
                     </div>
                     <div class="result-section" style="margin-top:1rem;">
                         <div id="rel-rev-result" class="result-area" style="min-height:2.5em;"></div>

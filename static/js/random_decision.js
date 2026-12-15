@@ -103,8 +103,9 @@
         }
         var html = '';
         options.forEach(function (o, i) {
-            html += '<span class="rd-chip" title="点击编辑" onclick="rdEditOption(' + i + ')">' +
-                esc(o) + '<span class="rd-del" title="删除" onclick="event.stopPropagation();rdDelOption(' + i + ')">×</span></span>';
+            html += '<span class="rd-chip">' +
+                '<button type="button" class="rd-chip-edit" title="点击编辑" aria-label="编辑选项：' + esc(o) + '" onclick="rdEditOption(' + i + ')">' + esc(o) + '</button>' +
+                '<button type="button" class="rd-del" title="删除" aria-label="删除选项：' + esc(o) + '" onclick="rdDelOption(' + i + ')">×</button></span>';
         });
         box.innerHTML = html;
     }

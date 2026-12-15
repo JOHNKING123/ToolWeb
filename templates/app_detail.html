@@ -278,6 +278,12 @@
         }
         
         .screenshot-item {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: none;
+            font: inherit;
+            text-align: left;
             position: relative;
             border-radius: 8px;
             overflow: hidden;
@@ -287,12 +293,19 @@
             background: var(--bg-color);
         }
         
-        .screenshot-item:hover {
+        .screenshot-item:hover,
+        .screenshot-item:focus-visible {
             transform: translateY(-2px);
             box-shadow: 0 4px 16px rgba(0,0,0,0.15);
         }
+
+        .screenshot-item:focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
         
         .screenshot-item img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -314,7 +327,8 @@
             border-radius: 8px;
         }
         
-        .screenshot-item:hover .screenshot-overlay {
+        .screenshot-item:hover .screenshot-overlay,
+        .screenshot-item:focus-visible .screenshot-overlay {
             opacity: 1;
         }
         
@@ -357,6 +371,11 @@
         }
         
         .screenshot-modal-close {
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            line-height: 1;
             position: absolute;
             top: 15px;
             right: 35px;
@@ -371,6 +390,11 @@
         .screenshot-modal-close:focus {
             color: #bbb;
             text-decoration: none;
+        }
+
+        .screenshot-modal-close:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
         }
         
         .screenshot-nav {
@@ -515,15 +539,15 @@
             </h2>
             <div class="screenshots-gallery">
                 {{range $index, $screenshot := .App.Screenshots}}
-                <div class="screenshot-item" onclick="openScreenshotModal('{{ $screenshot }}', {{ $index }})">
+                <button type="button" class="screenshot-item" aria-label="查看截图 {{ add $index 1 }}" onclick="openScreenshotModal('{{ $screenshot }}', {{ $index }})">
                     <img src="/tools/my-test-app/screenshots/{{ $screenshot }}" 
                          alt="截图 {{ add $index 1 }}" 
                          loading="lazy"
                          onerror="this.style.display='none'">
-                    <div class="screenshot-overlay">
+                    <div class="screenshot-overlay" aria-hidden="true">
                         <span class="material-icons">zoom_in</span>
                     </div>
-                </div>
+                </button>
                 {{end}}
             </div>
         </div>
@@ -538,14 +562,14 @@
     </main>
     
     <!-- 图片模态框 -->
-    <div id="screenshotModal" class="screenshot-modal">
-        <span class="screenshot-modal-close" onclick="closeScreenshotModal()">&times;</span>
+    <div id="screenshotModal" class="screenshot-modal" role="dialog" aria-modal="true" aria-label="应用截图">
+        <button type="button" class="screenshot-modal-close" aria-label="关闭截图" onclick="closeScreenshotModal()">&times;</button>
         <div class="screenshot-modal-content">
-            <button class="screenshot-nav prev" onclick="changeScreenshot(-1)">
+            <button type="button" class="screenshot-nav prev" aria-label="上一张截图" onclick="changeScreenshot(-1)">
                 <span class="material-icons">chevron_left</span>
             </button>
             <img id="modalImage" src="" alt="应用截图">
-            <button class="screenshot-nav next" onclick="changeScreenshot(1)">
+            <button type="button" class="screenshot-nav next" aria-label="下一张截图" onclick="changeScreenshot(1)">
                 <span class="material-icons">chevron_right</span>
             </button>
             <div class="screenshot-counter" id="screenshotCounter"></div>
