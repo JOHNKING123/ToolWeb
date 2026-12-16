@@ -58,7 +58,7 @@
         .mt-dot.mt-on-accent { background: #ef4444; border-color: #ef4444; }
         .mt-beat-label { font-size: .9rem; color: #6b7280; min-height: 1.4em; }
         .mt-row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: .7rem 0; }
-        .mt-row label { font-size: .92rem; color: #374151; }
+        .mt-row label, .mt-row .group-label { font-size: .92rem; color: #374151; }
         .mt-btn { display: inline-block; padding: .55rem 1.3rem; border-radius: .55rem; border: 1px solid var(--primary-color);
             background: var(--primary-color); color: #fff; font-size: .93rem; cursor: pointer; transition: filter .15s; }
         .mt-btn:hover { filter: brightness(.93); }
@@ -142,8 +142,8 @@
             </div>
 
             <div class="mt-row">
-                <label><b>⚡ BPM 预设</b></label>
-                <div class="mt-group" id="mt-presets">
+                <span class="group-label"><b>⚡ BPM 预设</b></span>
+                <div class="mt-group" id="mt-presets" role="group" aria-label="BPM 预设">
                     <button class="mt-btn mt-btn-ghost" data-bpm="60">慢练 60</button>
                     <button class="mt-btn mt-btn-ghost" data-bpm="80">慢练 80</button>
                     <button class="mt-btn mt-btn-ghost" data-bpm="100">常规 100</button>
@@ -154,8 +154,8 @@
             </div>
 
             <div class="mt-row">
-                <label><b>🥁 拍号</b></label>
-                <div class="mt-group" id="mt-sig">
+                <span class="group-label"><b>🥁 拍号</b></span>
+                <div class="mt-group" id="mt-sig" role="group" aria-label="拍号">
                     <button class="mt-btn mt-btn-ghost" data-beats="2">2/4</button>
                     <button class="mt-btn mt-btn-ghost" data-beats="3">3/4</button>
                     <button class="mt-btn mt-btn-ghost mt-active" data-beats="4">4/4</button>
@@ -165,8 +165,8 @@
             </div>
 
             <div class="mt-row">
-                <label><b>🔔 节拍音色</b></label>
-                <div class="mt-group" id="mt-timbre">
+                <span class="group-label"><b>🔔 节拍音色</b></span>
+                <div class="mt-group" id="mt-timbre" role="group" aria-label="节拍音色">
                     <button class="mt-btn mt-btn-ghost mt-active" data-timbre="click">Click</button>
                     <button class="mt-btn mt-btn-ghost" data-timbre="woodblock">木鱼</button>
                     <button class="mt-btn mt-btn-ghost" data-timbre="drum">鼓</button>

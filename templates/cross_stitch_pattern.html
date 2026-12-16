@@ -46,7 +46,7 @@
         .cs-info { color: #6b7280; font-size: .88rem; margin-top: .6rem; line-height: 1.7; }
         .cs-status { color: var(--primary-color); font-size: .9rem; min-height: 1.4em; }
         .cs-row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: .7rem 0; }
-        .cs-row label { font-size: .92rem; color: #374151; }
+        .cs-row label, .cs-row .group-label { font-size: .92rem; color: #374151; }
         .cs-row input[type=range] { flex: 1; min-width: 160px; max-width: 360px; }
         .cs-row input[type=number] { width: 5em; padding: .3rem .5rem; border: 1px solid #d1d5db; border-radius: .4rem; }
         .cs-row input[type=number]:disabled { background: #f3f4f6; color: #9ca3af; }
@@ -158,8 +158,8 @@
         <div class="cs-panel" id="cs-result" style="display:none;">
             <h3 class="cs-no-print">3️⃣ 图案预览</h3>
             <div class="cs-row cs-no-print">
-                <label>👁️ 预览模式：</label>
-                <span class="cs-scale" id="cs-viewmode">
+                <span class="group-label">👁️ 预览模式：</span>
+                <span class="cs-scale" id="cs-viewmode" role="group" aria-label="预览模式">
                     <label class="on"><input type="radio" name="csview" value="symbol" checked> 符号图</label>
                     <label><input type="radio" name="csview" value="color"> 纯色块</label>
                 </span>

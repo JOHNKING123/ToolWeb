@@ -1,3 +1,60 @@
+# 体验巡检（2026-12-16 09:00 · 39 轮交付后复巡轮 · 第 40 轮候选）
+
+## 已知缺陷清单复核
+- 39 轮非交互点击入口键盘可达化已提交（0d7d713，分支 muse/dev-20260929，与远端同步）；本轮复测活页模板 span/div onclick 恰 0 处、alert( 0 处、img 无 alt 0 处、navigator.clipboard.writeText 恰 20 处（均为已有失败处理者），39 轮闭环。
+- 任务书历史缺陷（音乐可视化器旧播放、sitemap 空 body、色盲 undefined、GPA 文案、percentage_calc 首屏红错、Shell --include、GB/T 7714 双句点）沿历轮结论已修复，本轮未复现：公网首页正常渲染（卡片/分类齐全）、sitemap.xml 非空且 lastmod 为 2026-12-16、/tool-web/relationship-calculator 正常渲染。
+- 本轮走查：公网首页、relationship-calculator、sitemap.xml 文本抓取正常；全仓代码普查复核 label/textarea/canvas 三项（见下）。子代理无真浏览器，390px 视口与控制台回归以代码普查为准，开发轮 QA 须真浏览器复核（沿历轮惯例）。
+
+## 今日 Top3 候选（不提议新工具）
+1. **剩余 78 处 label 未关联（43 页）：37 轮紧邻口径外遗留**（第 40 轮预定候选，本轮复测不变）：全仓 label 无 for 且不包裹控件共 81 处，扣 postman 留档 3 处，活页恰 78 处／43 页（头部 resume_builder 11、img_stitch 4、pdf_to_word/lorem_ipsum_generator/text_to_card/long_image_slice/metronome 各 3）；构成沿 12-14 结论：43 处其后控件无 id（须先补 id 再补 for）、10 处其后有带 id 控件但非紧邻、25 处为按钮组/选项组组标签（应改 fieldset+legend 或非 label 标题元素）。影响面：43 页点标签不聚焦、读屏读不出字段名，37 轮修完后此为表单语义最后一块。难度中（逐处分类处置：补 id+for／补 for／组标签语义化，不得盲配＋测试锚点）。
+2. **120 个可编辑 textarea 无 spellcheck 属性（103 页）：代码/数据输入被拼写红波浪线干扰**（候选池顺位第 2，本轮复测不变）：活页 textarea 共 228 个，其中只读/禁用 53 个、可编辑 175 个；可编辑者中仅 55 个带 spellcheck="false"、120 个无 spellcheck 属性（103 页），全站既有 spellcheck 取值全为 false、无一页主动开启拼写检查——即全站实际口径是「不应拼写检查」，只是 120 处漏标。JSON/SQL/Base64/名单等代码数据类输入在开启拼写检查的浏览器里满屏红波浪线，与已标 false 的同类页面体验不一致。影响面：103 页文本输入区的视觉干扰与跨页一致性。难度小至中（逐页分类：代码/数据类补 spellcheck="false"，确属散文写作类者保留默认并记录清单，不得无脑全加＋测试锚点）。
+3. **54 个 canvas 无 role/aria-label（35 页）：预览/图表/签名画布对读屏无名**（本轮新确立）：活页 canvas 共 66 个／45 页，其中 54 个／35 页无 role 与 aria-label（如 img_mosaic 预览、pdf_watermark/pdf_annotate 页预览与 overlay、pet_weight_tracker 图表 pwt-chart、pdf_sign 签名垫 pgs-pad、image_annotator 画布）；读屏用户 Tab/浏览到画布时只听到无名图形或直接跳过，分不清是预览、图表还是可操作区，与 img 已全量补 alt 的口径不一致。影响面：35 页核心视觉输出区对辅助技术用户无名称。难度小至中（逐个分类：信息型预览/图表补 role="img"＋aria-label 说明内容，纯 overlay/装饰层补 aria-hidden="true"，交互型签名/涂鸦画布补 aria-label 说明用途，不得无脑全加 role="img"＋测试锚点）。
+
+## 附记
+- outline:none 普查：模板 style 内 218 条规则含 outline:none/0，其中 :focus 规则 189 条、仅 1 条（unit_calc_notepad #uc-input:focus）同规则无 border/box-shadow/background/color 替代指示，其余均有替代焦点样式，不列候选，可随任一轮顺手补。
+- 图标按钮无 aria-label/title 共 12 处／4 页（pet_weight_tracker 8 个宠物 emoji 按钮、json_yaml arrow_forward/swap_vert 2 处、shorturl content_copy 1 处、robots_txt_validator * 1 处），量级小，可随任一轮顺手处置，不单独占候选。
+- 标题层级 h1→h3 跳级 316 处／318 页（卡片头 h3 共 1705 处、模板内 h3 样式选择器 346 处／229 页），系统性存量、改动视觉回归面大，暂记附记不列候选。
+- console.log 残留、href="#" 死链 10 处／7 页沿历轮附记；/tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD 0d7d713；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+
+## 今日任务（2026-12-16 · PM 选定轮，体验打磨第 40 轮）
+
+**选定：剩余 78 处 label 未关联清零（43 页）——单控件补 for、组/标题标签语义化、占位标签去 label 化，表单语义收尾** — 本轮唯一任务（非新工具）。
+
+**顺位与口径修正**：巡检 Top3 中 PM 选定候选 1，兑现顺位链预定（38 轮确立、38/39 轮指定第 40 轮候选；39 轮键盘可达化已交付 0d7d713）。方向（停新工具、只做页面编排与体验完善）下合规：改既有表单标签语义与点击聚焦，不新增工具、不改 Path 注册。**PM 本轮逐处代码级复核**：全仓模板 label 无 for 且不包裹控件恰 81 处，扣 postman 留档 3 处，活页恰 **78 处／43 页**，与巡检总数逐字吻合（头部 resume_builder 11、img_stitch 4、pdf_to_word/lorem_ipsum_generator/text_to_card/long_image_slice/metronome 各 3）；但巡检的构成估计（43 处控件无 id／10 处非紧邻／25 处组标签）是按「其后第一个控件」推的，逐处看结构后**真实构成是 13／63／2**：①单控件标签 13 处（resume_builder 11 处控件无 id、gif_maker「循环播放」与 long_image_slice「智能微调」控件已有 id）；②组标签/区块标题 63 处／40 页（单选组、按钮组、复选组、预览标题等，其后第一个控件多为组内首个 radio/button，盲配 for 反而错误——如 metronome 三组、img_stitch 四组本就是组名）；③纯占位标签 2 处（countdown_timer 两处 `&nbsp;`，只为撑齐字段行高）。开发轮按真实构成处置，不得按巡检估计盲配。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **① 单控件 13 处补 for**：resume_builder 11 处控件各补 id 并 label 补 for，id 循本页既有 `rb-intention-type` 命名：`rb-basic-name`（姓名）/`rb-basic-gender`（性别）/`rb-basic-birth`（出生年月）/`rb-basic-city`（所在城市）/`rb-basic-phone`（手机号）/`rb-basic-email`（邮箱）/`rb-intention-position`（期望职位）/`rb-intention-city`（期望城市）/`rb-intention-salary`（期望薪资）/`rb-skills`（专业技能 textarea）/`rb-honors`（荣誉证书 textarea）；`data-rbf` 属性逐字保留（JS 按 data-rbf 读写，不得改名）。gif_maker「循环播放」补 `for="gm-loop"`、long_image_slice「智能微调」补 `for="lis-tune"`（点标题即切换开关，与开关本体文案并存不冲突）。
+- **② 组/标题 63 处改非 label 标题元素**：`<label>` 改 `<span class="group-label">`（meeting_invite_generator 保留 `mi-label`、search_router 保留 `sr-label`，即 class 合并为 `mi-label group-label`/`sr-label group-label`），内文（含 emoji、`<b>`、冒号）逐字保留。**视觉零回归规则**：凡页内 CSS 以元素选择器样式化该标签的（如 `.st-row > label`、`.pcz-field>label`、`.tc-field label b`），在同一规则旁加并列 `.group-label` 选择器、声明逐字共用（如 `.st-row > label, .st-row > .group-label`）；只扩字段/行标题规则，**不扩**包裹选项的 label 规则（如 `.pcz-radio label`、`.lig-radio label` 仍只管选项）。无页内 label 规则的旧页（csv_json/html_entities/timestamp/uuid_generator 及五页「原图预览」等）label 本为行内默认样式，span 行内等价，不加 CSS。`static/css/style.css` 无 label 元素规则（PM 实测），不动共享样式。
+- **② 附带组命名（有界清单）**：已有 `role="group"/"radiogroup"`＋aria-label 的容器逐字不动（img_stitch 4 组、long_image_slice 2 组、img_resize 尺寸单位、pixel_art_converter 调色板）。下列 17 个动态/独立容器补 `role="group"`＋`aria-label="<组标题原文>"`（标题去 emoji/冒号的纯文本即可，开发轮记录实值）：aa_bill_splitter `#aa-exp-parts`（参与分摊人）、barcode_generator `#typeSelector`（条形码类型）、chart_generator `#cg-vcols`（数值列）、cross_stitch_pattern `#cs-viewmode`（预览模式）、img_retro_filter `#rf-quality`（JPEG 质量）、llms_txt_generator `#llg-sections`（内容分节）、meeting_invite_generator `#mi-reminders`（提醒）、mental_math_quiz `#mmq-grades`/`#mmq-counts`（年级/题数）、metronome `#mt-presets`/`#mt-sig`/`#mt-timbre`（BPM 预设/拍号/节拍音色）、pindou_blueprint `#pd-beadsize`/`#pd-view`（豆子规格/预览模式）、pixel_art_converter `#px-scale`（导出放大倍数）、search_router `#sr-boards`（社区板块）、slowed_reverb `#sr-reverb-cards`（混响预设）。其余组（静态 radio 组等）各选项已有包裹 label 播报、组标题 span 在阅读顺序中紧邻在前，不再逐组加 aria，避免与 form-group 容器语义打架。
+- **③ 占位 2 处**：countdown_timer 两处 `<label>&nbsp;</label>` 改 `<span class="group-label" aria-hidden="true">&nbsp;</span>`，`.ct-field label` 规则按上条扩 `.ct-field .group-label` 保行高对齐；读屏不再读到空标签。
+- **新增 tests/label_unassociated_zero.test.js**（零依赖，循既有 tests 风格）：① 全仓 templates label 无 for 且不包裹控件：活页恰 0、postman.html 恰 3（留档锚点）；② 13 处 for 值逐字锚定（resume_builder 11 个新 id 各恰出现 1 次 id＋1 次 for、gif_maker gm-loop、long_image_slice lis-tune），且每个 for 在本页对应唯一控件 id、无悬空；③ `class="group-label"`（含合并 class 形态）活页合计恰 65（63 组/标题＋2 占位）、逐页计数表锚定（img_stitch 4、pdf_to_word/lorem_ipsum_generator/text_to_card/metronome 各 3、long_image_slice 2、countdown_timer 2、余页按实测表），countdown 两处含 aria-hidden；④ 17 个容器 role="group"＋aria-label 锚点逐字在位，既有 img_stitch 等组 aria-label 不变；⑤ 未注释 Path 327、sitemap `<loc>` 329 不变。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 238→239、总覆盖 957→958，注释同步述明第 40 轮新增；其余断言逐字不动。既有 tests/label_for_association.test.js（37 轮）断言不变且须继续全过。
+- **不动**：43 页其余 HTML/JS 逻辑/文案（仅上述 label 标签名与属性、容器 role/aria-label、页内 label 规则并列选择器）；已有关联的 label 与包裹选项的 label；postman 模板（维持留档 404，其 3 处不改）；style.css 与 static/js（PM 实测相关页 JS 无 label 元素选择器依赖，pet_weight_tracker 的 label 查询不在本轮页内）；Go 代码、Path 注册与 sitemap；textarea spellcheck（候选池顺位第 2，41 轮候选）；canvas aria（新候选，顺位在其后）；图标按钮 aria-label、outline:none、h1→h3 附记项本轮不并行；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准，sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：120 个可编辑 textarea 无 spellcheck 103 页（**本轮不选，指定第 41 轮候选**：须逐页分类代码/数据类与散文类，链位在本项之后）／54 个 canvas 无 role/aria-label 35 页（**本轮不选，新确立记候选池**：须逐个分类信息型/overlay/交互型，顺位排在 spellcheck 之后再定序）／Go 工具链升级（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 43 个模板（aa_bill_splitter、barcode_generator、big_sign_display、chart_generator、countdown_timer、cross_stitch_pattern、csv_json、doodle_board、gif_maker、hanzi_stroke_order、html_entities、img2base64、img_compress、img_convert、img_resize、img_retro_filter、img_stitch、llms_txt_generator、long_image_slice、lorem_ipsum_generator、meeting_invite_generator、mental_math_quiz、metronome、music_visualizer、og_card_preview、pdf_compress、pdf_encrypt、pdf_to_ppt、pdf_to_word、pdf_to_word_batch、pindou_blueprint、pixel_art_converter、resume_builder、running_pace_calc、scrolling_subtitle_generator、search_router、signature_capture、slowed_reverb、text_to_card、timestamp、uuid_generator、vocal_remover、watermark，均为 templates/<名>.html）；新增 tests/label_unassociated_zero.test.js；同步修订 tests/canonical_domain.test.js 扫描计数 238→239、957→958 与注释；BACKLOG.md 本轮记录。`git status` 仅此 46 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——label 无 for 不包裹 81 处（活页 78／43 页＋postman 3）、构成 13/63/2 与上表一致；改后活页恰 0、postman 仍 3、13 处 for 锚点全对、group-label 合计恰 65、17 容器 aria 锚点在位、canonical_domain.test.js 全过（tests 239、覆盖 958）；未注释 Path 327、sitemap `<loc>` 329、/tools/postman 仍 404 不变。
+  - 本地实测：自建服务抽查 resume-builder（点「姓名/手机号/专业技能」标签聚焦对应控件、填值后实时预览仍更新，证 data-rbf 未受影响）、gif-maker（点「循环播放」切换 gm-loop）、img-stitch（四组标题视觉与改前一致）、metronome（三组标题＋预设按钮可用）、countdown-timer（占位行高对齐、闹钟/音效字段不错位）五页 GET 200。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 resume-builder＋img-stitch 两页）：标签点击聚焦、组标题字号/粗细/间距与改前一致（截图对比）、控制台报错 0、HTTP≥400 为 0、无横向溢出；功能抽查——简历预览生成、图片拼接设置切换正常。
+  - 回退验证：临时把任一处 span.group-label 改回 label 后新测试须失败；临时去掉 resume_builder 一处 for 后新测试须失败；恢复后全过。
+- **改动文件**：上述 43 个模板／tests/label_unassociated_zero.test.js（新增）／tests/canonical_domain.test.js（扫描计数 238→239、957→958 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（238 个文件基线＋新增 1＝239，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地五页实测与真浏览器两页双宽合规（标签点击聚焦＋组标题视觉零回归为硬指标）；部署后线上 /tool-web 同标准复核（/tool-web/resume-builder 与 /tool-web/img-stitch 标签/标题、真浏览器控制台 0 报错）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：剩余 78 处 label 未关联→本轮交付（38 轮确立、38/39 轮指定第 40 轮，PM 复核修正构成 43/10/25→13/63/2）／120 个 textarea spellcheck→第 41 轮候选／54 个 canvas aria→候选池新确立（第 41 轮后定序）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–39 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929；`git fetch`（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）成功，本地 HEAD 0d7d713 与远端 origin/muse/dev-20260929 同步；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：label 无 for 不包裹 81 处＝活页 78／43 页逐页计数＋postman 3、逐处分类 13 单控件／63 组标题／2 占位、resume_builder 11 控件 data-rbf 命名与新 id 无冲突、17 容器 id 逐个存在、style.css 无 label 元素规则、tests/*.test.js 238 个文件、canonical_domain.test.js 扫描计数 238／957 须同步更新）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+**开发轮交付记录（2026-12-16，体验打磨第 40 轮，待评审／测试／QA 验收）**：按规格完成——改前基线复测与 PM 实锤一致（label 无 for 不包裹 81 处＝活页 78／43 页＋postman 3、构成 13／63／2）。①单控件 13 处补 for：resume_builder 11 控件补 id（rb-basic-name/gender/birth/city/phone/email、rb-intention-position/city/salary、rb-skills、rb-honors，data-rbf 逐字保留）＋label 补 for，gif_maker「循环播放」for="gm-loop"、long_image_slice「智能微调」for="lis-tune"。②组／标题 63 处改 <span class="group-label">（meeting 保留 mi-label、search 保留 sr-label 合并 class，内文逐字保留）；29 页页内字段／行标题 label 规则加并列 .group-label 选择器共用声明（含 llms/og 的 .req/.cnt 与 text_to_card 的 label b 子选择器、doodle_board 两处 .db-row label），包裹选项的 label 规则未扩，无页内规则旧页未加 CSS，style.css 未动；17 容器补 role="group"＋aria-label（实值：aa-exp-parts=参与分摊人、typeSelector=条形码类型、cg-vcols=数值列（可多选，分组对比）、cs-viewmode=预览模式、rf-quality=JPEG 质量、llg-sections=内容分节、mi-reminders=提醒、mmq-grades=年级、mmq-counts=题数、mt-presets=BPM 预设、mt-sig=拍号、mt-timbre=节拍音色、pd-beadsize=豆子规格、pd-view=预览模式、px-scale=导出放大倍数、sr-boards=社区板块、sr-reverb-cards=混响预设），既有 img_stitch 4 组／long_image_slice 2 组／img_resize 尺寸单位／pixel_art radiogroup 未动。③countdown_timer 两处 &nbsp; 占位改 span.group-label＋aria-hidden，.ct-field 规则扩并列选择器保行高。改后活页 label 无 for 不包裹恰 0、postman 仍 3、group-label 合计恰 65（41 页）、全仓 label for 悬空 0。新增 tests/label_unassociated_zero.test.js（426 passed／0 failed：清零口径、13 处 for 逐字锚定、group-label 逐页计数表、17 容器与既有组 aria 锚点、Path 327／sitemap 329）；同步修订 tests/canonical_domain.test.js 扫描计数 tests 238→239、覆盖 957→958（PASS 5141／FAIL 0）；37 轮 label_for_association 继续全过（1069 passed）。全量 tests/*.test.js 239/239 全绿，go build／go vet／go test ./... 通过。回退验证两项均失败、恢复后全过（metronome 一处 span 改回 label、去掉 resume_builder rb-basic-name 的 for，新测试退出码均为 1）。本地实测（自建服务 127.0.0.1:18099，测后已停）：resume-builder／gif-maker／img-stitch／metronome／countdown-timer 五页 GET 200 且锚点在位，/tools/postman 仍 404，sitemap <loc> 实数 329。git status 恰 46 文件（43 模板＋新增测试＋canonical_domain＋BACKLOG.md）。未做：真浏览器双宽（390px＋桌面）标签点击聚焦／组标题视觉零回归／控制台核查留待 QA 轮；部署留待测试轮后经 ~/workspace/deploy/toolweb/deploy.sh 执行（仅 /tool-web）。铁律：仅 muse/dev-20260929 提交推送，未碰 master，未 force-push。
+
+---
+
 # 体验巡检（2026-12-15 09:00 · 38 轮交付后复巡轮 · 第 39 轮候选）
 
 ## 已知缺陷清单复核

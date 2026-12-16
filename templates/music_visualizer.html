@@ -46,7 +46,7 @@
         .mv-info { color: #6b7280; font-size: .88rem; margin-top: .6rem; line-height: 1.7; }
         .mv-status { color: var(--primary-color); font-size: .9rem; min-height: 1.4em; margin-top: .4rem; }
         .mv-row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: .7rem 0; }
-        .mv-row label { font-size: .92rem; color: #374151; }
+        .mv-row label, .mv-row .group-label { font-size: .92rem; color: #374151; }
         .mv-btn { display: inline-block; padding: .55rem 1.3rem; border-radius: .55rem; border: 1px solid var(--primary-color);
             background: var(--primary-color); color: #fff; font-size: .93rem; cursor: pointer; transition: filter .15s; }
         .mv-btn:hover { filter: brightness(.93); }
@@ -132,7 +132,7 @@
         <div class="mv-panel" id="mv-panel-controls" style="display:none;">
             <h3>3️⃣ 样式与主题</h3>
             <div class="mv-row">
-                <label><b>🎨 频谱样式</b></label>
+                <span class="group-label"><b>🎨 频谱样式</b></span>
                 <div class="mv-style">
                     <button class="mv-btn mv-btn-ghost mv-active" id="mv-style-bars">频谱条</button>
                     <button class="mv-btn mv-btn-ghost" id="mv-style-ring">环形频谱</button>

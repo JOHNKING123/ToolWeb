@@ -37,8 +37,8 @@
         @media (max-width:1024px) { .llg-workbench { grid-template-columns:1fr; } }
         .llg-privacy { display:flex; gap:.7rem; align-items:flex-start; border:2px solid #34d399; background:#ecfdf5; border-radius:.8rem; padding:.85rem 1rem; margin:0 0 1.1rem; font-size:.95rem; line-height:1.7; color:#065f46; }
         .llg-field { margin-bottom:.9rem; }
-        .llg-field label { display:block; font-size:.88rem; font-weight:700; color:#374151; margin-bottom:.35rem; }
-        .llg-field label .req { color:#dc2626; }
+        .llg-field label, .llg-field .group-label { display:block; font-size:.88rem; font-weight:700; color:#374151; margin-bottom:.35rem; }
+        .llg-field label .req, .llg-field .group-label .req { color:#dc2626; }
         .llg-field input[type=text], .llg-field textarea { width:100%; border:2px solid #e5e7eb; border-radius:.55rem; padding:.55rem .7rem; font-size:.92rem; font-family:inherit; box-sizing:border-box; }
         .llg-field input:focus, .llg-field textarea:focus { outline:none; border-color:var(--primary-color); }
         .llg-field textarea { min-height:4.2rem; resize:vertical; line-height:1.6; }
@@ -116,9 +116,9 @@
                         <textarea id="llg-detail" placeholder="如：本站每周更新 2 篇原创教程，全部内容采用 CC BY-NC 4.0 协议。"></textarea>
                     </div>
                     <div class="llg-field">
-                        <label>内容分节 <span class="llg-hint">（按网站栏目划分，每节含若干链接）</span></label>
+                        <span class="group-label">内容分节 <span class="llg-hint">（按网站栏目划分，每节含若干链接）</span></span>
                         <div id="llg-warn" class="llg-warn" role="alert"><div>⚠️</div><div><ul id="llg-warn-list"></ul></div></div>
-                        <div id="llg-sections"></div>
+                        <div id="llg-sections" role="group" aria-label="内容分节"></div>
                         <button type="button" class="llg-btn-sm" id="llg-add-section">＋ 新增分节</button>
                     </div>
                 </div>

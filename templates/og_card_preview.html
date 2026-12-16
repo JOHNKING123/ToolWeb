@@ -33,8 +33,8 @@
         .ogc-privacy .material-icons{color:#10b981;flex:none;font-size:1.6rem}
         .ogc-privacy b{color:#047857}
         .ogc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-        .ogc-field label{display:block;font-weight:700;color:#111827;margin-bottom:.35rem;font-size:.95rem}
-        .ogc-field label .cnt{font-weight:400;color:#6b7280;font-size:.82rem;margin-left:.4rem}
+        .ogc-field label, .ogc-field .group-label{display:block;font-weight:700;color:#111827;margin-bottom:.35rem;font-size:.95rem}
+        .ogc-field label .cnt, .ogc-field .group-label .cnt{font-weight:400;color:#6b7280;font-size:.82rem;margin-left:.4rem}
         .ogc-field .hint{font-weight:400;color:#9ca3af;font-size:.8rem;margin-left:.4rem}
         .ogc-input{width:100%;box-sizing:border-box;border:2px solid #e5e7eb;border-radius:.6rem;padding:.6rem .75rem;font-size:.92rem;color:#111827;background:#fff;font-family:inherit;line-height:1.7}
         .ogc-input:focus{outline:none;border-color:var(--primary-color)}
@@ -149,7 +149,7 @@
                         <div class="ogc-stat"><span id="ogc-img-stat"></span><span id="ogc-img-size"></span></div>
                     </div>
                     <div class="ogc-field" style="margin-top:.9rem;">
-                        <label>Twitter 卡片类型</label>
+                        <span class="group-label">Twitter 卡片类型</span>
                         <div>
                             <label class="ogc-radio"><input type="radio" name="ogc-twtype" value="summary_large_image" checked> Summary Large Image（大图 2:1）</label>
                             <label class="ogc-radio"><input type="radio" name="ogc-twtype" value="summary"> Summary（小图 1:1）</label>

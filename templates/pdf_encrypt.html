@@ -49,7 +49,7 @@
         .pec-fileinfo .ops button:hover{border-color:#ef4444;color:#ef4444}
         .pec-form{margin-top:1.1rem;display:none}
         .pec-field{margin-bottom:.9rem}
-        .pec-field label{display:block;font-size:.9rem;color:#374151;margin-bottom:.35rem;font-weight:600}
+        .pec-field label, .pec-field .group-label{display:block;font-size:.9rem;color:#374151;margin-bottom:.35rem;font-weight:600}
         .pec-field .hint{font-size:.8rem;color:#9ca3af;font-weight:400;margin-top:.3rem;line-height:1.6}
         .pec-pwrow{display:flex;gap:.5rem;align-items:stretch}
         .pec-pwrow input{flex:1;min-width:0;border:2px solid #e5e7eb;border-radius:.55rem;padding:.55rem .8rem;font-size:.95rem;min-height:46px;box-sizing:border-box}
@@ -141,14 +141,14 @@
                             <div class="hint">拥有所有者密码可以不受权限限制地打开文件；不填则默认与打开密码相同。</div>
                         </div>
                         <div class="pec-field">
-                            <label>加密强度</label>
+                            <span class="group-label">加密强度</span>
                             <div class="pec-radio">
                                 <label><input type="radio" name="pec-strength" value="aes128" checked> AES-128（推荐，兼容所有主流阅读器）</label>
                                 <label><input type="radio" name="pec-strength" value="rc4"> RC4-128（仅兼容老旧设备，不推荐）</label>
                             </div>
                         </div>
                         <div class="pec-field">
-                            <label>使用权限（用打开密码打开时的限制）</label>
+                            <span class="group-label">使用权限（用打开密码打开时的限制）</span>
                             <div class="pec-checks">
                                 <label><input type="checkbox" id="pec-perm-print" checked> 允许打印</label>
                                 <label><input type="checkbox" id="pec-perm-copy" checked> 允许复制文字</label>

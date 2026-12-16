@@ -46,7 +46,7 @@
         .vr-info { color: #6b7280; font-size: .88rem; margin-top: .6rem; line-height: 1.7; }
         .vr-status { color: var(--primary-color); font-size: .9rem; min-height: 1.4em; margin-top: .4rem; }
         .vr-row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: .7rem 0; }
-        .vr-row label { font-size: .92rem; color: #374151; }
+        .vr-row label, .vr-row .group-label { font-size: .92rem; color: #374151; }
         .vr-btn { display: inline-block; padding: .55rem 1.3rem; border-radius: .55rem; border: 1px solid var(--primary-color);
             background: var(--primary-color); color: #fff; font-size: .93rem; cursor: pointer; transition: filter .15s; }
         .vr-btn:hover { filter: brightness(.93); }
@@ -114,7 +114,7 @@
         <div class="vr-panel" id="vr-panel-params" style="display:none;">
             <h3>2️⃣ 选择模式与强度</h3>
             <div class="vr-row">
-                <label><b>🎛️ 模式</b></label>
+                <span class="group-label"><b>🎛️ 模式</b></span>
                 <div class="vr-mode">
                     <label><input type="radio" name="vr-mode" id="vr-mode-karaoke" checked><span>🎤 伴奏模式：消除居中人声，留伴奏</span></label>
                     <label><input type="radio" name="vr-mode" id="vr-mode-vocal"><span>🗣️ 干声模式：只留中央声道（人声干声）</span></label>

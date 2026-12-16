@@ -34,7 +34,7 @@
 .ssg-panel{background:#fff;border:1px solid #e5e7eb;border-radius:.8rem;padding:1.1rem 1.2rem;margin-bottom:1.2rem}
 .ssg-panel h3{margin:0 0 .9rem;font-size:1rem;color:#111827}
 .ssg-field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.8rem}
-.ssg-field label{font-size:.82rem;color:#6b7280;font-weight:600}
+.ssg-field label, .ssg-field .group-label{font-size:.82rem;color:#6b7280;font-weight:600}
 .ssg-field textarea,.ssg-field input[type="text"]{border:1px solid #d1d5db;border-radius:.45rem;padding:.6rem .7rem;font-size:.92rem;background:#fff;color:#1f2937;width:100%;box-sizing:border-box;font-family:inherit}
 .ssg-field textarea:focus,.ssg-field input[type="text"]:focus{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 2px rgba(29,78,216,.12)}
 .ssg-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
@@ -101,7 +101,7 @@
 <div class="ssg-panel">
 <h3>参数设置</h3>
 <div class="ssg-field">
-<label>滚动方向</label>
+<span class="group-label">滚动方向</span>
 <div class="ssg-dir">
 <label><input type="radio" name="ssg-direction" value="left" checked> 向左</label>
 <label><input type="radio" name="ssg-direction" value="right"> 向右</label>

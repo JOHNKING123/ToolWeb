@@ -88,7 +88,7 @@
         .st-thumb .st-ops button:disabled { opacity: .3; cursor: default; }
         .st-thumb .st-ops button.st-del:hover { border-color: #ef4444; color: #ef4444; }
         .st-row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin: .55rem 0; }
-        .st-row > label { min-width: 5.2em; color: #374151; font-size: .95rem; }
+        .st-row > label, .st-row > .group-label { min-width: 5.2em; color: #374151; font-size: .95rem; }
         .st-seg { display: flex; gap: .5rem; flex-wrap: wrap; }
         .st-seg-btn {
             border: 1px solid #d1d5db; background: #fff; padding: .45rem 1rem;
@@ -154,7 +154,7 @@
             <div class="tool-card" id="st-settings-card" style="margin-bottom:1.2rem;display:none;">
                 <h3>拼接设置</h3>
                 <div class="st-row">
-                    <label>拼接方向</label>
+                    <span class="group-label">拼接方向</span>
                     <div class="st-seg" role="group" aria-label="拼接方向">
                         <button type="button" class="st-seg-btn active" data-dir="vertical">纵向拼接（拼长图）</button>
                         <button type="button" class="st-seg-btn" data-dir="horizontal">横向拼接（并排）</button>
@@ -166,7 +166,7 @@
                     <span class="st-range-val" id="st-gap-val">10 px</span>
                 </div>
                 <div class="st-row">
-                    <label>背景色</label>
+                    <span class="group-label">背景色</span>
                     <div class="st-seg" role="group" aria-label="背景色预设">
                         <button type="button" class="st-swatch active" data-bg="#ffffff" style="background:#ffffff;" title="白色" aria-label="白色背景"></button>
                         <button type="button" class="st-swatch" data-bg="#000000" style="background:#000000;" title="黑色" aria-label="黑色背景"></button>
@@ -175,7 +175,7 @@
                     <input type="color" class="st-color" id="st-bg-color" value="#ffffff" aria-label="自定义背景色">
                 </div>
                 <div class="st-row">
-                    <label>对齐方式</label>
+                    <span class="group-label">对齐方式</span>
                     <div class="st-seg" role="group" aria-label="对齐方式">
                         <button type="button" class="st-seg-btn" data-align="left">左对齐</button>
                         <button type="button" class="st-seg-btn active" data-align="center">居中</button>
@@ -183,7 +183,7 @@
                     </div>
                 </div>
                 <div class="st-row">
-                    <label>导出格式</label>
+                    <span class="group-label">导出格式</span>
                     <div class="st-seg" role="group" aria-label="导出格式">
                         <button type="button" class="st-seg-btn active" data-format="png">PNG（支持透明）</button>
                         <button type="button" class="st-seg-btn" data-format="jpg">JPG（体积小）</button>

@@ -35,7 +35,7 @@
         .lig-panel{background:#fff;border:1px solid #e5e7eb;border-radius:.8rem;padding:1.2rem;margin-bottom:1.2rem}
         .lig-panel h3{margin:0 0 .9rem;font-size:1rem;color:#111827}
         .lig-field{margin-bottom:.9rem}
-        .lig-field label{display:block;font-size:.92rem;color:#374151;margin-bottom:.35rem}
+        .lig-field label, .lig-field .group-label{display:block;font-size:.92rem;color:#374151;margin-bottom:.35rem}
         .lig-input,.lig-output{width:100%;min-width:0;padding:.6rem .7rem;border:1px solid #d1d5db;border-radius:.55rem;font-size:.92rem;font-family:inherit;box-sizing:border-box;background:#fff}
         .lig-output{min-height:220px;font-family:inherit;line-height:1.8;resize:vertical;background:#f9fafb}
         .lig-input:focus,.lig-output:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.12)}
@@ -70,7 +70,7 @@
             <div class="lig-panel">
                 <h3>生成设置</h3>
                 <div class="lig-field">
-                    <label>语言</label>
+                    <span class="group-label">语言</span>
                     <div class="lig-radio">
                         <label><input type="radio" name="lig-lang" value="en" checked> 英文经典 Lorem ipsum</label>
                         <label><input type="radio" name="lig-lang" value="zh"> 中文占位文本</label>
@@ -89,7 +89,7 @@
                     <p class="lig-hint">超出 1–10 时自动钳制到边界并中文提示是哪一项。</p>
                 </div>
                 <div class="lig-field">
-                    <label>起始方式（默认经典开头）</label>
+                    <span class="group-label">起始方式（默认经典开头）</span>
                     <div class="lig-radio">
                         <label><input type="radio" name="lig-start" value="classic" checked> 经典开头</label>
                         <label><input type="radio" name="lig-start" value="random"> 随机开头</label>
@@ -102,7 +102,7 @@
                     <p class="lig-hint">英文首词首字母自动大写、句末补句号；中文首词直接拼接、句末补句号；首词里的 HTML 只显示为文本，不会被执行。</p>
                 </div>
                 <div class="lig-field">
-                    <label>输出格式（默认纯文本）</label>
+                    <span class="group-label">输出格式（默认纯文本）</span>
                     <div class="lig-radio">
                         <label><input type="radio" name="lig-format" value="text" checked> 纯文本（段落间空行分隔）</label>
                         <label><input type="radio" name="lig-format" value="html"> HTML（每段包一层 &lt;p&gt;）</label>

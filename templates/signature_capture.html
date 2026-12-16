@@ -48,7 +48,7 @@
         .sc-pad { width:100%; border:2px solid #e5e7eb; border-radius:.6rem; touch-action:none; cursor:crosshair; background:#fff; display:block; }
         .sc-row { display:flex; gap:.5rem; align-items:center; margin-top:.7rem; flex-wrap:wrap; }
         .sc-field { margin-bottom:.9rem; }
-        .sc-field label { display:block; font-size:.88rem; font-weight:700; color:#374151; margin-bottom:.35rem; }
+        .sc-field label, .sc-field .group-label { display:block; font-size:.88rem; font-weight:700; color:#374151; margin-bottom:.35rem; }
         .sc-field input[type=range] { width:100%; }
         .sc-val { font-size:.85rem; color:#4f46e5; font-weight:700; }
         .sc-radio { display:flex; gap:.8rem; font-size:.9rem; color:#374151; margin-bottom:.4rem; }
@@ -156,7 +156,7 @@
                 <div class="sc-card">
                     <h3>⚙️ 去底参数</h3>
                     <div class="sc-field">
-                        <label>阈值模式</label>
+                        <span class="group-label">阈值模式</span>
                         <div class="sc-radio">
                             <label><input type="radio" name="sig-thr-mode" id="sig-thr-mode-auto" checked> 自动（Otsu）</label>
                             <label><input type="radio" name="sig-thr-mode" id="sig-thr-mode-manual"> 手动</label>

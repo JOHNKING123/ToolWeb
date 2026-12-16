@@ -56,7 +56,7 @@ font-size:.92rem;line-height:1.8;color:#1e40af;margin-top:1.2rem}
 .tc-combo a{color:#1d4ed8;font-weight:600}
 .tc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem}
 .tc-field{display:flex;flex-direction:column;gap:.35rem;font-size:.92rem;color:#1f2937}
-.tc-field label b{color:#1d4ed8}
+.tc-field label b, .tc-field .group-label b{color:#1d4ed8}
 .tc-field textarea,.tc-field input[type="text"],.tc-field select{padding:.55rem .7rem;border:1px solid #d1d5db;
 border-radius:.45rem;font-size:.95rem;width:100%;box-sizing:border-box;font-family:inherit}
 .tc-field textarea{resize:vertical;min-height:7.5rem;line-height:1.7}
@@ -115,7 +115,7 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 </div>
 </div>
 <div class="tc-field" style="margin-top:.9rem">
-<label>字号</label>
+<span class="group-label">字号</span>
 <div class="tc-radio-row">
 <label><input type="radio" name="tc-size" value="small"> 小</label>
 <label><input type="radio" name="tc-size" value="medium" checked> 中</label>
@@ -123,7 +123,7 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 </div>
 </div>
 <div class="tc-field">
-<label>对齐</label>
+<span class="group-label">对齐</span>
 <div class="tc-radio-row">
 <label><input type="radio" name="tc-align" value="left"> 左对齐</label>
 <label><input type="radio" name="tc-align" value="center" checked> 居中</label>
@@ -131,7 +131,7 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 </div>
 </div>
 <div class="tc-field">
-<label>尺寸</label>
+<span class="group-label">尺寸</span>
 <div class="tc-radio-row">
 <label><input type="radio" name="tc-ratio" value="1:1" checked> 1:1（1080×1080，正方形朋友圈/头像配图）</label>
 <label><input type="radio" name="tc-ratio" value="4:5"> 4:5（1080×1350，竖版小红书/朋友圈长图）</label>

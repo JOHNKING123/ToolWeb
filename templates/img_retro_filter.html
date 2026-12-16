@@ -46,7 +46,7 @@
         .rf-info { color: #6b7280; font-size: .88rem; margin-top: .6rem; line-height: 1.7; }
         .rf-status { color: var(--primary-color); font-size: .9rem; min-height: 1.4em; }
         .rf-row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: .7rem 0; }
-        .rf-row label { font-size: .92rem; color: #374151; }
+        .rf-row label, .rf-row .group-label { font-size: .92rem; color: #374151; }
         .rf-row input[type=range] { flex: 1; min-width: 140px; max-width: 300px; }
         .rf-val { display: inline-block; min-width: 4.5em; font-weight: 600; color: var(--primary-color); font-size: .92rem; }
         .rf-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; margin: .5rem 0; }
@@ -215,8 +215,8 @@
             </div>
             <div class="rf-meta" id="rf-meta"></div>
             <div class="rf-row" style="margin-top:.8rem;">
-                <label>💾 JPEG 质量：</label>
-                <span class="rf-quality" id="rf-quality">
+                <span class="group-label">💾 JPEG 质量：</span>
+                <span class="rf-quality" id="rf-quality" role="group" aria-label="JPEG 质量">
                     <label><input type="radio" name="rfq" value="0.8"> 0.8（小体积）</label>
                     <label class="on"><input type="radio" name="rfq" value="0.92" checked> 0.92（推荐）</label>
                     <label><input type="radio" name="rfq" value="1.0"> 1.0（最高）</label>

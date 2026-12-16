@@ -34,7 +34,7 @@
         .mmq-card h3 { margin:0 0 .8rem; font-size:1rem; color:#111827; }
         .mmq-hint { color:#9ca3af; font-size:.85rem; font-weight:400; }
         .mmq-row { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin:.55rem 0; }
-        .mmq-row label { font-size:.92rem; color:#374151; }
+        .mmq-row label, .mmq-row .group-label { font-size:.92rem; color:#374151; }
         .mmq-chips { display:flex; gap:.5rem; flex-wrap:wrap; }
         .mmq-chip { border:1px solid #e5e7eb; border-radius:2rem; padding:.45rem 1rem; cursor:pointer; background:#fff; font-size:.92rem; color:#374151; }
         .mmq-chip:hover { border-color:var(--primary-color); color:var(--primary-color); }
@@ -90,8 +90,8 @@
             <!-- 设置 -->
             <div class="mmq-card" id="mmq-setup">
                 <h3>闯关设置</h3>
-                <div class="mmq-row"><label>年级</label>
-                    <div class="mmq-chips" id="mmq-grades">
+                <div class="mmq-row"><span class="group-label">年级</span>
+                    <div class="mmq-chips" id="mmq-grades" role="group" aria-label="年级">
                         <button class="mmq-chip" type="button" data-grade="1">一年级</button>
                         <button class="mmq-chip active" type="button" data-grade="2">二年级</button>
                         <button class="mmq-chip" type="button" data-grade="3">三年级</button>
@@ -101,8 +101,8 @@
                     </div>
                 </div>
                 <p class="mmq-desc" id="mmq-grade-desc"></p>
-                <div class="mmq-row"><label>题数</label>
-                    <div class="mmq-chips" id="mmq-counts">
+                <div class="mmq-row"><span class="group-label">题数</span>
+                    <div class="mmq-chips" id="mmq-counts" role="group" aria-label="题数">
                         <button class="mmq-chip" type="button" data-count="10">10 题</button>
                         <button class="mmq-chip active" type="button" data-count="20">20 题</button>
                         <button class="mmq-chip" type="button" data-count="30">30 题</button>

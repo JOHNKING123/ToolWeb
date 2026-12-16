@@ -46,7 +46,7 @@
         .sr-info { color: #6b7280; font-size: .88rem; margin-top: .6rem; line-height: 1.7; }
         .sr-status { color: var(--primary-color); font-size: .9rem; min-height: 1.4em; margin-top: .4rem; }
         .sr-row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: .7rem 0; }
-        .sr-row label { font-size: .92rem; color: #374151; }
+        .sr-row label, .sr-row .group-label { font-size: .92rem; color: #374151; }
         .sr-btn { display: inline-block; padding: .55rem 1.3rem; border-radius: .55rem; border: 1px solid var(--primary-color);
             background: var(--primary-color); color: #fff; font-size: .93rem; cursor: pointer; transition: filter .15s; }
         .sr-btn:hover { filter: brightness(.93); }
@@ -131,9 +131,9 @@
             <div class="sr-row" id="sr-presets" aria-label="变速一键预设"></div>
             <div class="sr-info">变速同时改变音调（0.8x 降调变慢 = Slowed 味，1.25x 升调变快 = Nightcore 味），不做变调补偿。</div>
             <div class="sr-row" style="margin-top:1rem;">
-                <label><b>🌊 混响预设</b></label>
+                <span class="group-label"><b>🌊 混响预设</b></span>
             </div>
-            <div class="sr-rcards" id="sr-reverb-cards"></div>
+            <div class="sr-rcards" id="sr-reverb-cards" role="group" aria-label="混响预设"></div>
             <div class="sr-row">
                 <label for="sr-wet"><b>🎚️ 混响量</b></label>
                 <input type="range" class="sr-slider" id="sr-wet" min="0" max="100" step="1" value="50" aria-label="混响量">

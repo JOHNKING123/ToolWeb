@@ -49,7 +49,7 @@
         .ptw-sect-title{font-size:.95rem;font-weight:700;color:#111827;margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem}
         .ptw-sect-title .material-icons{font-size:1.15rem;color:var(--primary-color)}
         .ptw-field{margin-bottom:.9rem}
-        .ptw-field>label{display:block;font-size:.9rem;color:#374151;margin-bottom:.35rem;font-weight:600}
+        .ptw-field>label, .ptw-field>.group-label{display:block;font-size:.9rem;color:#374151;margin-bottom:.35rem;font-weight:600}
         .ptw-field .hint{font-size:.8rem;color:#9ca3af;font-weight:400;margin-top:.3rem;line-height:1.6}
         .ptw-radio{display:flex;gap:.6rem;flex-wrap:wrap}
         .ptw-radio label{display:flex;align-items:center;gap:.45rem;border:2px solid #e5e7eb;border-radius:.55rem;padding:.55rem .9rem;font-size:.9rem;font-weight:400;color:#374151;cursor:pointer;min-height:46px;box-sizing:border-box}
@@ -123,7 +123,7 @@
                 <div class="ptw-sect" id="ptw-optbox">
                     <div class="ptw-sect-title"><i class="material-icons">tune</i> 导出选项</div>
                     <div class="ptw-field">
-                        <label>正文字体</label>
+                        <span class="group-label">正文字体</span>
                         <div class="ptw-radio">
                             <label><input type="radio" name="ptw-font" value="dengxian" checked> 等线</label>
                             <label><input type="radio" name="ptw-font" value="songti"> 宋体</label>
@@ -131,7 +131,7 @@
                         </div>
                     </div>
                     <div class="ptw-field">
-                        <label>正文字号</label>
+                        <span class="group-label">正文字号</span>
                         <div class="ptw-radio">
                             <label><input type="radio" name="ptw-size" value="wuhao" checked> 五号</label>
                             <label><input type="radio" name="ptw-size" value="xiaosi"> 小四</label>
@@ -140,7 +140,7 @@
                         <div class="hint">导出后在 Word / WPS 里仍可随意改字体字号，这里只是预设。</div>
                     </div>
                     <div class="ptw-field">
-                        <label>页码范围</label>
+                        <span class="group-label">页码范围</span>
                         <div class="ptw-radio">
                             <label><input type="radio" name="ptw-range" value="all" checked> 全部页面</label>
                             <label><input type="radio" name="ptw-range" value="custom"> 自定义范围</label>

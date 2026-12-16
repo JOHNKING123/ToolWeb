@@ -38,7 +38,7 @@ border-radius:.8rem;padding:.9rem 1rem;margin:0 0 1.2rem;font-size:.95rem;line-h
 .bsd-panel h3{margin:0 0 .9rem;font-size:1rem;color:#111827;display:flex;align-items:center;gap:.4rem}
 .bsd-panel h3 .material-icons{font-size:1.15rem;color:#1d4ed8}
 .bsd-field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.8rem}
-.bsd-field label{font-size:.82rem;color:#6b7280;font-weight:600}
+.bsd-field label, .bsd-field .group-label{font-size:.82rem;color:#6b7280;font-weight:600}
 .bsd-field textarea{border:1px solid #d1d5db;border-radius:.45rem;padding:.6rem .7rem;font-size:.92rem;
 background:#fff;color:#1f2937;width:100%;box-sizing:border-box;resize:vertical;line-height:1.8;font-family:inherit}
 .bsd-field textarea:focus{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 2px rgba(29,78,216,.12)}
@@ -124,7 +124,7 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 <div>
 <div class="bsd-panel">
 <h3><i class="material-icons">tune</i> 显示设置</h3>
-<div class="bsd-field"><label>高对比主题</label></div>
+<div class="bsd-field"><span class="group-label">高对比主题</span></div>
 <div class="bsd-theme">
 <label><input type="radio" name="bsd-theme" value="dark" checked><span class="sw" style="background:#000"></span>黑底白字</label>
 <label><input type="radio" name="bsd-theme" value="light"><span class="sw" style="background:#fff"></span>白底黑字</label>

@@ -44,7 +44,7 @@
         .hs-panel{background:#fff;border:1px solid #e5e7eb;border-radius:.8rem;padding:1.1rem 1.2rem;margin-bottom:1.2rem}
         .hs-panel h3{font-size:1.02rem;color:#111827;margin:0 0 .9rem}
         .hs-two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-        .hs-field label{display:block;font-size:.92rem;color:#374151;margin-bottom:.35rem;font-weight:600}
+        .hs-field label, .hs-field .group-label{display:block;font-size:.92rem;color:#374151;margin-bottom:.35rem;font-weight:600}
         .hs-input{width:100%;box-sizing:border-box;padding:.7rem .9rem;border:2px solid #e5e7eb;
             border-radius:.6rem;font-size:1.6rem;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;text-align:center}
         .hs-input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.12)}
@@ -154,7 +154,7 @@
                         <div class="hs-status" id="hs-status" role="alert"></div>
                     </div>
                     <div class="hs-field">
-                        <label>当前汉字</label>
+                        <span class="group-label">当前汉字</span>
                         <div class="hs-charbox">
                             <div class="hs-bigchar" id="hs-char">永</div>
                             <div class="hs-countbox">笔画数：<b id="hs-count">5 画</b><br><span class="hs-hint">笔顺以《现代汉语通用字笔顺规范》为准</span></div>

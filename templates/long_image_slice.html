@@ -61,7 +61,7 @@
             margin-top: .6rem; line-height: 1.6; display: none;
         }
         .lis-row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin: .55rem 0; }
-        .lis-row > label { min-width: 5.2em; color: #374151; font-size: .95rem; }
+        .lis-row > label, .lis-row > .group-label { min-width: 5.2em; color: #374151; font-size: .95rem; }
         .lis-seg { display: flex; gap: .5rem; flex-wrap: wrap; }
         .lis-seg-btn {
             border: 1px solid #d1d5db; background: #fff; padding: .45rem 1rem;
@@ -140,7 +140,7 @@
                 <div class="tool-card" style="margin-bottom:1.2rem;">
                     <h3>切分设置</h3>
                     <div class="lis-row">
-                        <label>目标比例</label>
+                        <span class="group-label">目标比例</span>
                         <div class="lis-seg" id="lis-aspect-seg" role="group" aria-label="目标比例">
                             <button type="button" class="lis-seg-btn active" data-aw="3" data-ah="4">3:4（小红书/朋友圈）</button>
                             <button type="button" class="lis-seg-btn" data-aw="1" data-ah="1">1:1（正方形）</button>
@@ -155,11 +155,11 @@
                         <input type="number" class="lis-num" id="lis-ch" min="1" step="1" value="4" aria-label="自定义比例高">
                     </div>
                     <div class="lis-row">
-                        <label>智能微调</label>
+                        <label for="lis-tune">智能微调</label>
                         <label class="lis-switch"><input type="checkbox" id="lis-tune" checked> 避字微调（切线上下 ±48px 内找行灰度变化最小处下刀）</label>
                     </div>
                     <div class="lis-row">
-                        <label>导出格式</label>
+                        <span class="group-label">导出格式</span>
                         <div class="lis-seg" id="lis-format-seg" role="group" aria-label="导出格式">
                             <button type="button" class="lis-seg-btn active" data-format="png">PNG（无损）</button>
                             <button type="button" class="lis-seg-btn" data-format="jpg">JPG（体积小）</button>

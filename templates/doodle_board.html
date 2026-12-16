@@ -34,7 +34,7 @@
         .db-card h3 { margin:0 0 .8rem; font-size:1rem; color:#111827; }
         .db-hint { color:#9ca3af; font-size:.85rem; font-weight:400; }
         .db-row { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin:.55rem 0; }
-        .db-row label { font-size:.92rem; color:#374151; min-width:5.5em; }
+        .db-row label, .db-row .group-label { font-size:.92rem; color:#374151; min-width:5.5em; }
         .db-row input[type=range] { flex:1; min-width:120px; max-width:320px; }
         .db-row input[type=number] { width:5.5em; padding:.35rem .4rem; border:1px solid #d1d5db; border-radius:.4rem; font-size:.92rem; }
         .db-row input[type=text] { padding:.35rem .4rem; border:1px solid #d1d5db; border-radius:.4rem; font-size:.92rem; min-width:9em; }
@@ -64,7 +64,7 @@
         .db-check { display:flex; align-items:center; gap:.5rem; font-size:.92rem; color:#374151; }
         @media (max-width:640px) {
             .db-row input[type=range] { min-width:100px; }
-            .db-row label { min-width:4.5em; }
+            .db-row label, .db-row .group-label { min-width:4.5em; }
         }
     </style>
 </head>
@@ -89,7 +89,7 @@
                     <button class="db-tool" type="button" data-tool="text">🔤 文字</button>
                 </div>
                 <div class="db-row" id="db-fill-row" style="display:none;">
-                    <label>矩形/圆模式</label>
+                    <span class="group-label">矩形/圆模式</span>
                     <label class="db-radio"><input type="radio" name="db-fill" value="stroke" checked> 描边</label>
                     <label class="db-radio"><input type="radio" name="db-fill" value="fill"> 填充</label>
                 </div>
@@ -125,7 +125,7 @@
             <div class="db-card">
                 <h3>画布 <span class="db-hint">（自适应宽度＋DPR 高清渲染；支持触屏手指绘制）</span></h3>
                 <div class="db-row">
-                    <label>底色</label>
+                    <span class="group-label">底色</span>
                     <button class="db-btn" id="db-bg-light" type="button">⬜ 浅色底</button>
                     <button class="db-btn" id="db-bg-dark" type="button">⬛ 深色底</button>
                     <span class="db-hint">切换底色不影响已画笔触</span>

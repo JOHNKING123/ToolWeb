@@ -47,7 +47,7 @@ font-size:.92rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:
 .ct-panel h3{margin:0 0 .9rem;font-size:1rem;color:#111827;display:flex;align-items:center;gap:.4rem}
 .ct-panel h3 .material-icons{font-size:1.15rem;color:#1d4ed8}
 .ct-field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.8rem}
-.ct-field label{font-size:.82rem;color:#6b7280;font-weight:600}
+.ct-field label, .ct-field .group-label{font-size:.82rem;color:#6b7280;font-weight:600}
 .ct-field input,.ct-field select{border:1px solid #d1d5db;border-radius:.45rem;padding:.6rem .7rem;font-size:.95rem;
 background:#fff;color:#1f2937;box-sizing:border-box}
 .ct-field input:focus,.ct-field select:focus{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 2px rgba(29,78,216,.12)}
@@ -273,7 +273,7 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <option value="weekdays">仅工作日</option>
 <option value="once">仅一次</option>
 </select></div>
-<div class="ct-field"><label>&nbsp;</label><label style="display:flex;align-items:center;gap:.5rem;font-size:.92rem;color:#374151">
+<div class="ct-field"><span class="group-label" aria-hidden="true">&nbsp;</span><label style="display:flex;align-items:center;gap:.5rem;font-size:.92rem;color:#374151">
 <input type="checkbox" id="ct-al-toggle" style="width:1.1rem;height:1.1rem"> 启用闹钟</label></div>
 </div>
 <div class="ct-actions">
@@ -293,7 +293,7 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <option value="chime">风铃</option>
 <option value="mute">静音</option>
 </select></div>
-<div class="ct-field"><label>&nbsp;</label><div><button type="button" class="ct-btn ct-btn-secondary" id="ct-test-sound"><i class="material-icons">play_arrow</i>试听</button></div></div>
+<div class="ct-field"><span class="group-label" aria-hidden="true">&nbsp;</span><div><button type="button" class="ct-btn ct-btn-secondary" id="ct-test-sound"><i class="material-icons">play_arrow</i>试听</button></div></div>
 </div>
 </div>
 

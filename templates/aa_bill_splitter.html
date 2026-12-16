@@ -42,7 +42,7 @@
         .aa-chip button{border:none;background:#e5e7eb;color:#6b7280;border-radius:50%;width:1.45rem;height:1.45rem;line-height:1.45rem;cursor:pointer;font-size:.85rem;padding:0}
         .aa-chip button:hover{background:#fecaca;color:#b91c1c}
         .aa-form{display:grid;gap:.7rem}
-        .aa-form label{font-size:.88rem;font-weight:700;color:#374151;display:block;margin-bottom:.25rem}
+        .aa-form label, .aa-form .group-label{font-size:.88rem;font-weight:700;color:#374151;display:block;margin-bottom:.25rem}
         .aa-inp{width:100%;box-sizing:border-box;border:2px solid #e5e7eb;border-radius:.5rem;padding:.5rem .6rem;font-size:.9rem;color:#111827;background:#fff;font-family:inherit}
         .aa-inp:focus{outline:none;border-color:var(--primary-color)}
         .aa-row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
@@ -154,11 +154,11 @@
                         </div>
                     </div>
                     <div>
-                        <label>参与分摊人</label>
-                        <div class="aa-checks" id="aa-exp-parts"></div>
+                        <span class="group-label">参与分摊人</span>
+                        <div class="aa-checks" id="aa-exp-parts" role="group" aria-label="参与分摊人"></div>
                     </div>
                     <div>
-                        <label>分摊方式</label>
+                        <span class="group-label">分摊方式</span>
                         <div>
                             <label class="aa-radio on"><input type="radio" name="aa-mode" value="equal" checked> 均摊（平分）</label>
                             <label class="aa-radio"><input type="radio" name="aa-mode" value="itemized"> 按份分摊</label>

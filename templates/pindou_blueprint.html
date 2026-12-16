@@ -46,7 +46,7 @@
         .pd-info { color: #6b7280; font-size: .88rem; margin-top: .6rem; line-height: 1.7; }
         .pd-status { color: var(--primary-color); font-size: .9rem; min-height: 1.4em; }
         .pd-row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: .7rem 0; }
-        .pd-row label { font-size: .92rem; color: #374151; }
+        .pd-row label, .pd-row .group-label { font-size: .92rem; color: #374151; }
         .pd-row input[type=range] { flex: 1; min-width: 160px; max-width: 360px; }
         .pd-val { display: inline-block; min-width: 4.5em; font-weight: 600; color: var(--primary-color); font-size: .92rem; }
         .pd-tip { display: none; border-radius: .6rem; padding: .7rem 1rem; font-size: .92rem; line-height: 1.7; margin: .7rem 0;
@@ -137,15 +137,15 @@
                 <span class="pd-info" style="margin:0;">内置色板共 60 色，超过部分自动按 60 取</span>
             </div>
             <div class="pd-row">
-                <label>📏 豆子规格：</label>
-                <span class="pd-radio-group" id="pd-beadsize">
+                <span class="group-label">📏 豆子规格：</span>
+                <span class="pd-radio-group" id="pd-beadsize" role="group" aria-label="豆子规格">
                     <label class="on"><input type="radio" name="pdb" value="5" checked> 大豆 5mm（常规）</label>
                     <label><input type="radio" name="pdb" value="2.6"> 小豆 2.6mm（迷你）</label>
                 </span>
             </div>
             <div class="pd-row">
-                <label>🖼️ 预览模式：</label>
-                <span class="pd-radio-group" id="pd-view">
+                <span class="group-label">🖼️ 预览模式：</span>
+                <span class="pd-radio-group" id="pd-view" role="group" aria-label="预览模式">
                     <label class="on"><input type="radio" name="pdv" value="symbol" checked> 符号 + 色块</label>
                     <label><input type="radio" name="pdv" value="color"> 纯色块</label>
                 </span>

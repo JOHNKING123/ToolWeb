@@ -61,7 +61,7 @@
         .cg-type-tab.active{border-color:var(--primary-color);background:#eff6ff;color:var(--primary-color);font-weight:600}
         .cg-row{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1rem;align-items:flex-start}
         .cg-field{flex:1 1 220px;min-width:0}
-        .cg-field>label{display:block;font-size:.9rem;color:#374151;margin-bottom:.45rem;font-weight:600}
+        .cg-field>label, .cg-field>.group-label{display:block;font-size:.9rem;color:#374151;margin-bottom:.45rem;font-weight:600}
         .cg-field input[type=text],.cg-field select{width:100%;box-sizing:border-box;border:2px solid #e5e7eb;border-radius:.6rem;padding:.55rem .7rem;font-size:.92rem;color:#111827;background:#fff;font-family:inherit}
         .cg-field input[type=text]:focus,.cg-field select:focus{outline:none;border-color:var(--primary-color)}
         .cg-vcols{display:flex;gap:.6rem 1.1rem;flex-wrap:wrap;border:2px solid #e5e7eb;border-radius:.6rem;padding:.6rem .8rem;background:#fff}
@@ -126,8 +126,8 @@
                         <select id="cg-xcol"></select>
                     </div>
                     <div class="cg-field" style="flex:2 1 320px;">
-                        <label>数值列（可多选，分组对比）</label>
-                        <div class="cg-vcols" id="cg-vcols"></div>
+                        <span class="group-label">数值列（可多选，分组对比）</span>
+                        <div class="cg-vcols" id="cg-vcols" role="group" aria-label="数值列（可多选，分组对比）"></div>
                     </div>
                 </div>
                 <div class="cg-row">

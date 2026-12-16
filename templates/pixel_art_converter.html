@@ -46,7 +46,7 @@
         .px-info { color: #6b7280; font-size: .88rem; margin-top: .6rem; line-height: 1.7; }
         .px-status { color: var(--primary-color); font-size: .9rem; min-height: 1.4em; }
         .px-row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: .7rem 0; }
-        .px-row label { font-size: .92rem; color: #374151; }
+        .px-row label, .px-row .group-label { font-size: .92rem; color: #374151; }
         .px-row input[type=range] { flex: 1; min-width: 160px; max-width: 360px; }
         .px-val { display: inline-block; min-width: 4.5em; font-weight: 600; color: var(--primary-color); font-size: .92rem; }
         .px-palettes { display: flex; gap: .6rem; flex-wrap: wrap; margin: .5rem 0; }
@@ -120,7 +120,7 @@
                 <span class="px-val" id="px-width-val">64 px</span>
             </div>
             <div class="px-row" style="margin-top:1rem;">
-                <label>🎨 调色板：</label>
+                <span class="group-label">🎨 调色板：</span>
             </div>
             <div class="px-palettes" id="px-palettes" role="radiogroup" aria-label="调色板选择">
                 <button type="button" class="px-pal active" data-pal="gameboy"><span class="px-swatches" data-sw="gameboy"></span>GameBoy 4 色</button>
@@ -154,8 +154,8 @@
             </div>
             <div class="px-meta" id="px-meta"></div>
             <div class="px-row" style="margin-top:.8rem;">
-                <label>💾 导出放大倍数：</label>
-                <span class="px-scale" id="px-scale">
+                <span class="group-label">💾 导出放大倍数：</span>
+                <span class="px-scale" id="px-scale" role="group" aria-label="导出放大倍数">
                     <label><input type="radio" name="pxs" value="1"> 1×</label>
                     <label class="on"><input type="radio" name="pxs" value="2" checked> 2×</label>
                     <label><input type="radio" name="pxs" value="4"> 4×</label>
