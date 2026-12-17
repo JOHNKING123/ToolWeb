@@ -91,7 +91,7 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 
 <div class="ep-panel">
 <h3><i class="material-icons">input</i> 粘贴 .env 文本或上传文件（输入即实时脱敏）</h3>
-<textarea class="ep-area" id="es-input" rows="10" placeholder="在此粘贴 .env 文本，例如：&#10;# 数据库配置&#10;DB_HOST=localhost&#10;DB_PASS=s3cr3t&#10;export API_KEY=&quot;sk-abc&quot;"></textarea>
+<textarea class="ep-area" id="es-input" rows="10" placeholder="在此粘贴 .env 文本，例如：&#10;# 数据库配置&#10;DB_HOST=localhost&#10;DB_PASS=s3cr3t&#10;export API_KEY=&quot;sk-abc&quot;" spellcheck="false"></textarea>
 <input type="file" id="es-file" accept=".env,.txt" style="display:none">
 <div class="ep-actions">
 <button type="button" class="ep-btn ep-btn-secondary" id="es-upload"><i class="material-icons">upload_file</i> 上传 .env/.txt</button>

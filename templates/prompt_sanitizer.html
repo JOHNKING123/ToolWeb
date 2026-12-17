@@ -125,7 +125,7 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 <span>支持 .txt / .log / .env / .md —— 本地 FileReader 读取，不上传服务器；文件内容会载入下方文本框</span>
 <input type="file" id="ps-file" accept=".txt,.log,.env,.md" style="display:none">
 </div>
-<textarea class="ps-area" id="ps-input" rows="9" placeholder="在此粘贴要发给 LLM 的代码 / 日志 / 提示词，例如：&#10;OPENAI_API_KEY=sk-proj-xxxx&#10;DATABASE_URL=postgres://user:pass@host:5432/db&#10;Authorization: Bearer eyJhbGciOi..."></textarea>
+<textarea class="ps-area" id="ps-input" rows="9" placeholder="在此粘贴要发给 LLM 的代码 / 日志 / 提示词，例如：&#10;OPENAI_API_KEY=sk-proj-xxxx&#10;DATABASE_URL=postgres://user:pass@host:5432/db&#10;Authorization: Bearer eyJhbGciOi..." spellcheck="false"></textarea>
 <div class="ps-count" id="ps-count">共 0 字符</div>
 <div class="ps-actions">
 <button type="button" class="ps-btn ps-btn-primary" id="ps-detect"><i class="material-icons">search</i> 开始识别</button>
@@ -163,7 +163,7 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 <div class="ps-panel">
 <h3><i class="material-icons">replay</i> 4️⃣ 粘贴 LLM 答案，一键本地还原</h3>
 <div class="ps-note" style="margin:0 0 .6rem">LLM 返回的答案里会带着 <code>__API_KEY_1__</code> 这类占位符。把答案粘贴到下面，点「一键还原」，占位符按本页映射表替换回原始值 —— <b>还原只在本页发生，你复制给 LLM 的文本里永远没有真实密钥</b>。</div>
-<textarea class="ps-area" id="ps-answer" rows="7" placeholder="在此粘贴 LLM 返回的答案文本（含 __API_KEY_1__ / __JWT_1__ 等占位符）…"></textarea>
+<textarea class="ps-area" id="ps-answer" rows="7" placeholder="在此粘贴 LLM 返回的答案文本（含 __API_KEY_1__ / __JWT_1__ 等占位符）…" spellcheck="false"></textarea>
 <div class="ps-actions">
 <button type="button" class="ps-btn ps-btn-primary" id="ps-restore"><i class="material-icons">replay</i> 一键还原占位符</button>
 </div>

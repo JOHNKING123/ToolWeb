@@ -65,11 +65,11 @@
             <div class="tool-card" style="margin-bottom:2rem;">
                 <div class="form-group">
                     <label class="input-label" id="rsa-input-label" for="rsa-input">输入内容：</label>
-                    <textarea id="rsa-input" rows="4" class="input-area" placeholder="请输入要加密/解密/签名/验签的内容..."></textarea>
+                    <textarea id="rsa-input" rows="4" class="input-area" placeholder="请输入要加密/解密/签名/验签的内容..." spellcheck="false"></textarea>
                 </div>
                 <div class="form-group">
                     <label class="input-label" for="rsa-key">密钥：</label>
-                    <textarea id="rsa-key" rows="4" class="input-area" placeholder="请输入PEM格式公钥或私钥..." style="width:70%;display:inline-block;"></textarea>
+                    <textarea id="rsa-key" rows="4" class="input-area" placeholder="请输入PEM格式公钥或私钥..." style="width:70%;display:inline-block;" spellcheck="false"></textarea>
                 </div>
                 <div class="form-group" style="margin:1rem 0;">
                     <label style="margin-left:1.5em;"><input type="radio" name="rsa-mode" value="encrypt" checked> 公钥加密</label>
@@ -80,7 +80,7 @@
                 <div id="rsa-verify-signature-area" style="display:none;">
                     <div class="form-group">
                         <label class="input-label" for="rsa-signature">签名：</label>
-                        <textarea id="rsa-signature" rows="4" class="input-area" placeholder="请输入Base64签名..."></textarea>
+                        <textarea id="rsa-signature" rows="4" class="input-area" placeholder="请输入Base64签名..." spellcheck="false"></textarea>
                     </div>
                 </div>
                 <div class="form-actions">

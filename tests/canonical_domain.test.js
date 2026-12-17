@@ -237,11 +237,12 @@ function walk(dir, out) {
  * 第 37 轮新增 tests/label_for_association.test.js 后 tests 235→236、总覆盖 954→955；
  * 第 38 轮新增 tests/clipboard_copy_fallback.test.js 后 tests 236→237、总覆盖 955→956；
  * 第 39 轮新增 tests/keyboard_clickable_entries.test.js 后 tests 237→238、总覆盖 956→957；
- * 第 40 轮新增 tests/label_unassociated_zero.test.js 后 tests 238→239、总覆盖 957→958。 */
+ * 第 40 轮新增 tests/label_unassociated_zero.test.js 后 tests 238→239、总覆盖 957→958；
+ * 第 41 轮新增 tests/textarea_spellcheck.test.js 后 tests 239→240、总覆盖 958→959。 */
 var scanDirs = [
   [path.join(ROOT, "templates"), 349],
   [path.join(ROOT, "static"), 370],
-  [path.join(ROOT, "tests"), 239]
+  [path.join(ROOT, "tests"), 240]
 ];
 var scanned = 0;
 scanDirs.forEach(function (pair) {
@@ -254,7 +255,7 @@ scanDirs.forEach(function (pair) {
     ok(!data.includes(Buffer.from(PLACEHOLDER)), "零占位域名残留：" + path.relative(ROOT, p));
   });
 });
-eq(scanned, 958, "零残留扫描覆盖 958 个文件");
+eq(scanned, 959, "零残留扫描覆盖 959 个文件");
 
 /* ---------- 8. 模板外两处与 sitemap 注释 ---------- */
 var LC = fs.readFileSync(path.join(ROOT, "static", "js", "launch_checklist.js"), "utf8");

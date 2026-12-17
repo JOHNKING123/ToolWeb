@@ -77,7 +77,7 @@
             <div id="ec-app">
             <div class="tool-card" style="margin-bottom:1.2rem;">
                 <h3>① 中文 ↔ \uXXXX 双向互转</h3>
-                <textarea class="ec-area" id="ec-in" placeholder="输入中文文本或 \uXXXX 转义序列，例如：&#10;你好，世界！Hello 123 😀"></textarea>
+                <textarea class="ec-area" id="ec-in" placeholder="输入中文文本或 \uXXXX 转义序列，例如：&#10;你好，世界！Hello 123 😀" spellcheck="false"></textarea>
                 <div class="ec-actions">
                     <button class="btn btn-primary" id="ec-to-esc">中文 → \uXXXX</button>
                     <button class="btn btn-primary" id="ec-to-text">\uXXXX → 中文</button>
@@ -93,7 +93,7 @@
 
             <div class="tool-card" style="margin-bottom:1.2rem;">
                 <h3>② 乱码恢复 / 反查</h3>
-                <textarea class="ec-area" id="ec-moji" placeholder="粘贴乱码文本，例如：ÊÇ·ñ"></textarea>
+                <textarea class="ec-area" id="ec-moji" placeholder="粘贴乱码文本，例如：ÊÇ·ñ" spellcheck="false"></textarea>
                 <div class="ec-actions">
                     <button class="btn btn-primary" id="ec-recover">批量试解</button>
                     <button class="btn btn-secondary" id="ec-moji-sample">示例：ÊÇ·ñ</button>

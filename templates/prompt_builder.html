@@ -124,11 +124,11 @@
                 </div>
                 <div class="pb-field">
                     <div class="pb-sec-head"><span class="pb-sec-num">2</span><span class="pb-sec-title">任务 <span class="pb-sec-opt">（让 AI 具体做什么）</span></span></div>
-                    <textarea id="pb-task" rows="2" placeholder="如：评审我给出的代码，从正确性、可读性、性能、安全性四个维度指出问题并给出修改建议"></textarea>
+                    <textarea id="pb-task" rows="2" placeholder="如：评审我给出的代码，从正确性、可读性、性能、安全性四个维度指出问题并给出修改建议" spellcheck="false"></textarea>
                 </div>
                 <div class="pb-field">
                     <div class="pb-sec-head"><span class="pb-sec-num">3</span><span class="pb-sec-title">上下文 <span class="pb-sec-opt">（背景信息，选填）</span></span></div>
-                    <textarea id="pb-context" rows="2" placeholder="如：项目是一个 HTTP 服务，Go 1.22，目标读者是初级工程师"></textarea>
+                    <textarea id="pb-context" rows="2" placeholder="如：项目是一个 HTTP 服务，Go 1.22，目标读者是初级工程师" spellcheck="false"></textarea>
                 </div>
                 <div class="pb-field">
                     <div class="pb-sec-head"><span class="pb-sec-num">4</span><span class="pb-sec-title">约束条件 <span class="pb-sec-opt">（可增删行，选填）</span></span></div>
@@ -147,7 +147,7 @@
                 </div>
                 <div class="pb-field" style="margin-bottom:0;">
                     <div class="pb-sec-head"><span class="pb-sec-num">7</span><span class="pb-sec-title">待处理输入 <span class="pb-sec-opt">（这次要 AI 处理的具体内容）</span></span></div>
-                    <textarea id="pb-input" rows="4" placeholder="如：把下面这段代码粘贴进来……"></textarea>
+                    <textarea id="pb-input" rows="4" placeholder="如：把下面这段代码粘贴进来……" spellcheck="false"></textarea>
                 </div>
                 <div class="pb-msg" id="pb-msg">七节表单：角色 / 任务 / 上下文 / 约束 / 输出格式 / 示例 / 待处理输入，填多少生成多少。</div>
             </div>

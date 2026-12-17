@@ -1,3 +1,52 @@
+# 体验巡检（2026-12-17 09:00 · 40 轮交付后复巡轮 · 第 41 轮候选）
+
+## 已知缺陷清单复核
+- 40 轮剩余 label 未关联清零已提交（128783b）；本轮代码普查活页 label 无 for 且不包裹控件恰 0 处，40 轮闭环。
+- 任务书历史缺陷（音乐可视化器旧播放、sitemap 空 body、色盲 undefined、GPA 文案、percentage_calc 首屏红错、Shell --include、GB/T 7714 双句点）沿历轮结论已修复，本轮未复现：公网首页正常渲染（卡片/分类齐全）、sitemap.xml 非空且 lastmod 为 2026-12-17。
+- 本轮走查：公网首页、sitemap.xml 文本抓取正常；全仓代码普查复核 textarea/canvas/图标按钮三项（见下）。子代理无真浏览器，390px 视口与控制台回归以代码普查为准，开发轮 QA 须真浏览器复核（沿历轮惯例）。
+
+## 今日 Top3 候选（不提议新工具）
+1. **120 个可编辑 textarea 无 spellcheck 属性（103 页）：代码/数据输入被拼写红波浪线干扰**（40 轮指定第 41 轮候选，本轮复测不变）：活页可编辑 textarea 175 个，仅 55 个带 spellcheck="false"、120 个无 spellcheck 属性（103 页），全站既有 spellcheck 取值全为 false、无一页主动开启——全站口径是「不应拼写检查」，只是 120 处漏标。JSON/SQL/Base64/名单等输入在开启拼写检查的浏览器里满屏红波浪线，与已标 false 的同类页面不一致。影响面：103 页文本输入区视觉干扰与跨页一致性。难度小至中（逐页分类：代码/数据类补 spellcheck="false"，确属散文写作类保留默认并记录清单，不得无脑全加＋测试锚点）。
+2. **54 个 canvas 无 role/aria-label（35 页）：预览/图表/签名画布对读屏无名**（候选池顺位第 2，本轮复测不变）：活页 canvas 共 66 个，其中 54 个／35 页无 role、aria-label 与 aria-hidden（如 img_mosaic 预览、pdf_watermark/pdf_annotate 页预览与 overlay、pet_weight_tracker 图表、pdf_sign 签名垫、image_annotator 画布）；读屏用户只听到无名图形或直接跳过，分不清预览、图表还是可操作区，与 img 已全量补 alt 的口径不一致。影响面：35 页核心视觉输出区对辅助技术用户无名称。难度小至中（逐个分类：信息型补 role="img"＋aria-label，纯 overlay/装饰补 aria-hidden="true"，交互型补 aria-label 说明用途＋测试锚点）。
+3. **21 个图标/emoji-only 按钮无 aria-label/title（9 页）：读屏只读图标名或 emoji**（本轮新普查，历轮附记 12 处口径扩至含 emoji-only 后实测）：pet_weight_tracker 10、json_yaml/css_easing_generator/img_resize 各 2、shorturl/youtube_thumbnail_downloader/user_agent_parser/css_clip_path_generator/robots_txt_validator 各 1；按钮内文仅 Material 图标名（如 content_copy、swap_vert）或单个 emoji，无 aria-label/title，读屏播报为英文图标名或 emoji 名称、悬停无提示，与全站按钮中文文案口径不一致。影响面：9 页图标操作入口对读屏与新用户不可辨识。难度小（逐个补中文 aria-label＋title，动态生成的宠物按钮在生成处补＋测试锚点）。
+
+## 附记
+- outline:none 仅 1 条无替代焦点指示（unit_calc_notepad #uc-input:focus）、标题层级 h1→h3 跳级、console.log 残留、href="#" 死链沿历轮附记；/tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD 128783b；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-17 · PM 选定轮，体验打磨第 41 轮）
+
+**选定：可编辑 textarea spellcheck 漏标清零——117 处代码/数据/转换类输入补 spellcheck="false"，3 处长文写作保留浏览器默认** — 本轮唯一任务（非新工具）。
+
+**顺位与口径修正**：巡检 Top3 中 PM 选定候选 1，兑现顺位链预定（39 轮新确立、40 轮指定第 41 轮候选；40 轮 label 清零已交付 128783b）。方向（停新工具、只做页面编排与体验完善）下合规：改既有文本输入区的拼写检查行为与跨页一致性，不新增工具、不改 Path 注册。**PM 本轮逐处代码级复核**：全仓模板 textarea 共 231 个，扣 postman 留档 3 个（可编辑 2＋只读 1），活页恰 **228 个**（只读/禁用 53、可编辑 175），与巡检逐字吻合；可编辑者中 55 个已带 spellcheck="false"、**120 个无 spellcheck 属性／103 页**，全站既有 spellcheck 取值全为 false、无一处为 true。逐处看 id/placeholder/标签后分类（不得无脑全加）：120 处中绝大多数是代码、数据、名单、转换或粘贴分析类输入（JSON/SQL/Base64/密钥/URL/名单/字幕/SVG/env 等，及 markdown 转换、简历粘贴、提示词拼装等含代码与专名的混合输入——同类 markdown_to_word、meeting_invite_generator 另一输入框、scrolling_subtitle_generator 另一输入框既有口径已是 false，本轮同页补齐）；确属**长文写作**、拼写检查对作者有实际价值的仅 3 处，保留默认不加属性（也不写 spellcheck="true"，尊重用户浏览器设置）：focus_writer `#fw-body`（专注写作正文）、study_notes `#sn-e-body`（笔记正文）、teleprompter `#tp-text`（演讲稿）。其余 **117 处／100 页**补 spellcheck="false"。JS 动态生成的临时复制 textarea（ocr-batch.js 及各页 copy 回退）非用户输入，不在本轮范围。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **117 处逐个补属性**：在既有 `<textarea …>` 开标签内加 `spellcheck="false"`，其余属性（id/class/placeholder/rows/data-* 等）逐字保留、顺序不重排；不改任何 JS 逻辑、文案与样式。头部页：bug_report_generator 4、prompt_builder 3、rsa 3，encoding_converter/envelope_printer/json_yaml_converter/llms_txt_generator/meeting_invite_generator/modbus_frame_tool/prompt_sanitizer/resume_builder/resume_checker 各 2，余 90 页各 1。
+- **3 处保留清单**：focus_writer `#fw-body`、study_notes `#sn-e-body`、teleprompter `#tp-text` 逐字不动（无 spellcheck 属性即为预期状态，测试锚定防误加）。
+- **新增 tests/textarea_spellcheck.test.js**（零依赖，循既有 tests 风格）：① 全仓 templates textarea 普查锚点——活页可编辑 175 个中 spellcheck="false" 恰 172、无属性恰 3 且逐字等于保留清单（页名＋id）、spellcheck="true" 恰 0；postman 可编辑 2 个仍无属性（留档锚点）；② 117 处补标逐页计数表锚定（100 页，头部计数如上）；③ 未注释 Path 327、sitemap `<loc>` 329 不变。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 239→240、总覆盖 958→959，注释同步述明第 41 轮新增；其余断言逐字不动。
+- **不动**：100 页其余 HTML/JS/文案/样式；3 处保留清单与 55 处既有 false；只读/禁用 textarea（53 个活页，拼写检查本就不作用于只读区，不补）；input[type=text] 等其他控件（不在本轮口径）；postman 模板（维持留档 404，其 2 处不改）；style.css 与 static/js；Go 代码、Path 注册与 sitemap；canvas aria（候选池顺位第 2，42 轮候选）；图标按钮 aria-label（新候选，顺位在其后）；outline:none、h1→h3 附记项本轮不并行；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准，sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：54 个 canvas 无 role/aria-label 35 页（**本轮不选，指定第 42 轮候选**：须逐个分类信息型/overlay/交互型，链位在本项之后）／21 个图标/emoji-only 按钮无 aria-label/title 9 页（**本轮不选，新确立记候选池**：量级小，顺位排在 canvas 之后再定序）／Go 工具链升级（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 100 个模板（ads_txt_validator、aes、annual_lottery、base64、base64toimg、batch_url_opener、big_sign_display、bug_report_generator、chart_generator、crc_checksum_calculator、css_specificity_calculator、css_to_tailwind、decision_wheel、des、encoding_converter、enigma_simulator、env_parser、env_sanitizer、envelope_printer、fancy_fonts、flashcard_maker、font_license_check、forbidden_word_detector、hex_c_array、hmac_generator、htaccess_generator、html_jsx_converter、html_to_markdown、http_header_analyzer、image_annotator、image_steganography、json_parser、json_string_escaper、json_yaml、json_yaml_converter、jsonpath_tester、jwt_parser、kanban_board、llms_txt_generator、map_memory_analyzer、markdown、markdown_preview、markdown_publish_formatter、mcp_config_doctor、md5、md_to_chat、meeting_invite_generator、modbus_frame_tool、morse_code_translator、nat_type_detector、ocr_image_text、og_card_preview、personal_clipboard、prompt_builder、prompt_sanitizer、quotation_generator、rag_chunk_preview、random_decision、readability_analyzer、reading_time、regex_tester、resume_builder、resume_checker、robots_txt_validator、rsa、rss_feed_generator、score_stats、scrolling_subtitle_generator、secret_santa_generator、serp_snippet_preview、sha1、sha256、skill_scanner、slug_generator、sql_formatter、sqlite_viewer、subtitle_editor、svg_compressor、svg_recolor、svg_to_font、text_fixed_width_wrapper、text_info_extractor、text_privacy_masker、text_reader_aloud、text_summarizer、text_to_card、text_to_pdf、text_tools、time_decimal、toml_formatter、url_codec、url_encode、url_note_share、url_parser、video_frame_extractor、wedding_seating_chart、whatsapp_link_generator、wordcloud_generator、xml_formatter、xml_parser，均为 templates/<名>.html，仅 textarea 开标签加 spellcheck="false"）；新增 tests/textarea_spellcheck.test.js；同步修订 tests/canonical_domain.test.js 扫描计数 239→240、958→959 与注释；BACKLOG.md 本轮记录。`git status` 仅此 103 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——活页 textarea 228（只读/禁用 53、可编辑 175）、可编辑 false 55／无属性 120（103 页）、保留清单 3 处与上表一致；改后可编辑 false 恰 172、无属性恰 3（保留清单逐字）、true 恰 0、postman 可编辑无属性仍 2、canonical_domain.test.js 全过（tests 240、覆盖 959）；未注释 Path 327、sitemap `<loc>` 329、/tools/postman 仍 404 不变。
+  - 本地实测：自建服务抽查 json-parser、base64、sql-formatter、rsa、focus-writer 五页 GET 200，前四页输入框 DOM spellcheck 属性为 false、focus-writer 正文框无该属性；功能抽查——JSON 格式化、Base64 编解码各跑一例正常。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 json-parser＋focus-writer 两页）：开启拼写检查的浏览器配置下粘贴英文代码/JSON 无红波浪线（或 DOM 属性断言＋截图佐证）、写作页行为不变、控制台报错 0、HTTP≥400 为 0、无横向溢出。
+  - 回退验证：临时去掉任一处新补 spellcheck 后新测试须失败；临时给保留清单任一处加 spellcheck="false" 后新测试须失败；恢复后全过。
+- **改动文件**：上述 100 个模板／tests/textarea_spellcheck.test.js（新增）／tests/canonical_domain.test.js（扫描计数 239→240、958→959 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（239 个文件基线＋新增 1＝240，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地五页实测与真浏览器两页双宽合规（补标页无红波浪线＋保留页不变为硬指标）；部署后线上 /tool-web 同标准复核（/tool-web/json-parser 与 /tool-web/focus-writer 属性、真浏览器控制台 0 报错）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：120 个 textarea spellcheck 漏标→本轮交付（39 轮新确立、40 轮指定第 41 轮，PM 复核分类 117 补标／3 长文写作保留）／54 个 canvas aria→第 42 轮候选／21 个图标按钮 aria-label→候选池新确立（第 42 轮后定序）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–40 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929，HEAD 128783b 与远端同步；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：全仓 textarea 231＝活页 228＋postman 3、活页可编辑 175 中 false 55／无属性 120 共 103 页逐页计数、逐处分类 117 补标／3 保留、既有 spellcheck 全为 false 无 true、动态复制 textarea 非用户输入已排除、tests/*.test.js 239 个文件、canonical_domain.test.js 扫描计数 239／958 须同步更新）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-16 09:00 · 39 轮交付后复巡轮 · 第 40 轮候选）
 
 ## 已知缺陷清单复核

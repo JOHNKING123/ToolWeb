@@ -127,7 +127,7 @@
                     <div class="mb-row">
                         <label for="mb-data">数据字节（十六进制）</label>
                     </div>
-                    <textarea class="mb-textarea" id="mb-data" placeholder="例如：FF 00 AA">FF</textarea>
+                    <textarea class="mb-textarea" id="mb-data" placeholder="例如：FF 00 AA" spellcheck="false">FF</textarea>
                     <p class="mb-hint" id="mb-data-hint"></p>
                 </div>
                 </fieldset>
@@ -163,7 +163,7 @@
         <div id="mb-panel-parse" style="display:none;">
             <div class="mb-card">
                 <h3>粘贴 RTU 帧 <span class="mb-hint">（容忍空格／换行／0x 前缀／逗号分隔）</span></h3>
-                <textarea class="mb-textarea" id="mb-hex" placeholder="例如：01 03 00 00 00 02 C4 0B"></textarea>
+                <textarea class="mb-textarea" id="mb-hex" placeholder="例如：01 03 00 00 00 02 C4 0B" spellcheck="false"></textarea>
                 <div class="mb-actions">
                     <button class="btn btn-primary" id="mb-parse-btn" type="button">校验并解析</button>
                 </div>
