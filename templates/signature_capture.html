@@ -124,7 +124,7 @@
                     </div>
 
                     <div id="sig-panel-pad" style="display:none;">
-                        <canvas class="sc-pad" id="sig-pad" width="900" height="360"></canvas>
+                        <canvas class="sc-pad" id="sig-pad" width="900" height="360" aria-label="手写签名板：在此区域拖动书写签名"></canvas>
                         <div class="sc-field" style="margin-top:.7rem;">
                             <label for="sig-pen-width">笔粗 <span class="sc-val" id="sig-pen-width-val">5px</span></label>
                             <input type="range" id="sig-pen-width" min="2" max="14" value="5">
@@ -141,16 +141,16 @@
                     <div class="sc-preview-grid">
                         <div class="sc-preview-box">
                             <h4>原图</h4>
-                            <canvas id="sig-orig"></canvas>
+                            <canvas id="sig-orig" role="img" aria-label="签名原图预览"></canvas>
                         </div>
                         <div class="sc-preview-box" id="sig-result-wrap">
                             <h4>去底后（透明底）</h4>
-                            <canvas id="sig-result" class="sc-checker"></canvas>
+                            <canvas id="sig-result" class="sc-checker" role="img" aria-label="签名处理结果预览（透明背景）"></canvas>
                         </div>
                     </div>
                     <div class="sc-empty" id="sig-empty" role="alert">未检测到签名笔迹：请调低阈值、关闭去噪重试，或换深色笔在白纸上重拍。</div>
                     <div class="sc-readout" id="sig-thr-readout" aria-live="polite">尚未输入：拍摄、上传或绘制签名后自动去底。</div>
-                    <canvas id="sig-src" style="display:none;"></canvas>
+                    <canvas id="sig-src" style="display:none;" aria-hidden="true"></canvas>
                 </div>
 
                 <div class="sc-card">

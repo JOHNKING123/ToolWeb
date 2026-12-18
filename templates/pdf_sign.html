@@ -147,7 +147,7 @@
                         <button type="button" class="pgs-tab" data-tab="text" role="tab">⌨️ 键入姓名生成</button>
                     </div>
                     <div class="pgs-pane active" id="pgs-pane-draw">
-                        <div class="pgs-padwrap"><canvas id="pgs-pad" width="800" height="320"></canvas></div>
+                        <div class="pgs-padwrap"><canvas id="pgs-pad" width="800" height="320" aria-label="PDF 手写签名板：在此区域拖动书写签名"></canvas></div>
                         <div class="pgs-padtools">
                             <button type="button" class="btn" id="pgs-pad-undo"><i class="material-icons">undo</i> 撤销一笔</button>
                             <button type="button" class="btn" id="pgs-pad-clear"><i class="material-icons">delete_sweep</i> 清空</button>
@@ -188,7 +188,7 @@
                 <div class="pgs-group" id="pgs-preview" style="display:none;">
                     <span class="pgs-glabel">第二步：在页面上放置签名</span>
                     <div class="pgs-stage" id="pgs-stage">
-                        <canvas id="pgs-page"></canvas>
+                        <canvas id="pgs-page" role="img" aria-label="待签名 PDF 页面预览"></canvas>
                     </div>
                     <div class="pgs-pager">
                         <button type="button" id="pgs-prev" title="上一页"><span class="material-icons">chevron_left</span></button>

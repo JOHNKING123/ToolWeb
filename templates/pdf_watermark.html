@@ -188,8 +188,8 @@
                 <div class="pwm-preview" id="pwm-preview">
                     <span class="pwm-glabel" style="display:block;font-size:.9rem;color:#374151;margin-bottom:.45rem;font-weight:600;">实时预览（所见即所得）</span>
                     <div class="pwm-stage" id="pwm-stage">
-                        <canvas id="pwm-page"></canvas>
-                        <canvas class="overlay" id="pwm-overlay"></canvas>
+                        <canvas id="pwm-page" role="img" aria-label="PDF 页面预览（水印底层页面）"></canvas>
+                        <canvas class="overlay" id="pwm-overlay" role="img" aria-label="水印效果预览层（叠加在页面预览之上）"></canvas>
                     </div>
                     <div class="pwm-pager">
                         <button type="button" id="pwm-prev" title="上一页"><span class="material-icons">chevron_left</span></button>

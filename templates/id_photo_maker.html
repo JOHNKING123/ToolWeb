@@ -146,7 +146,7 @@
                     <label class="ipm-preset"><input type="radio" name="ipm-preset" value="passport"><b>护照</b><small>33×48mm</small></label>
                 </div>
                 <div class="ipm-crop-wrap" id="ipm-crop-wrap">
-                    <canvas id="ipm-crop"></canvas>
+                    <canvas id="ipm-crop" aria-label="证件照裁剪区：拖动调整裁剪位置"></canvas>
                 </div>
                 <div class="ipm-crop-tools" id="ipm-crop-tools">
                     <button type="button" class="ipm-btn ipm-btn-secondary" id="ipm-zoom-in"><i class="material-icons">zoom_in</i><span>放大</span></button>
@@ -197,7 +197,7 @@
                     <div class="ipm-summary" id="ipm-summary"></div>
                 </div>
                 <div class="ipm-sheet-info" id="ipm-sheet-info"></div>
-                <canvas id="ipm-sheet"></canvas>
+                <canvas id="ipm-sheet" role="img" aria-label="证件照排版打印预览"></canvas>
                 <div class="ipm-export-row" id="ipm-export-row">
                     <button type="button" class="ipm-btn ipm-btn-primary" id="ipm-export-single"><i class="material-icons">download</i><span>导出单张证件照 JPG</span></button>
                     <button type="button" class="ipm-btn ipm-btn-primary" id="ipm-export-sheet"><i class="material-icons">download</i><span>导出整张相纸 JPG</span></button>

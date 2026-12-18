@@ -1,3 +1,55 @@
+# 体验巡检（2026-12-18 09:00 · 41 轮交付后复巡轮 · 第 42 轮候选）
+
+## 已知缺陷清单复核
+- 41 轮 textarea spellcheck 漏标清零已提交（c8680e3，分支 muse/dev-20260929）；本轮复测活页可编辑 textarea 无 spellcheck 属性仅剩 3 处长文写作保留清单（focus_writer #fw-body、study_notes #sn-e-body、teleprompter #tp-text），41 轮闭环。
+- 任务书历史缺陷（音乐可视化器换文件不停旧播放/录制、sitemap.xml 200 空 body、色盲模拟配色区标题 undefined、GPA 文案「F→3」与真限制「F→30」不一致、percentage_calc 首屏红错、Shell --include 分类/释义、GB/T 7714 MLA/Chicago 双句点）沿历轮结论已修复，本轮未复现：公网首页正常渲染（卡片/分类齐全）、json-parser 页正常渲染、sitemap.xml 非空且 lastmod 为 2026-12-18。
+- 本轮走查：公网首页、json-parser、sitemap.xml 文本抓取正常；全仓代码普查复核 canvas/图标按钮/autocomplete 三项（见下）。子代理无真浏览器，390px 视口与控制台回归以代码普查为准，开发轮 QA 须真浏览器复核（沿历轮惯例）。
+
+## 今日 Top3 候选（不提议新工具）
+1. **54 个 canvas 无 role/aria-label（35 页）：预览/图表/签名画布对读屏无名**（41 轮指定第 42 轮候选，本轮复测不变）：活页 canvas 共 66 个，其中 54 个／35 页无 role、aria-label、aria-hidden 与 aria-labelledby（如 signature_capture 4、pdf_annotate/pdf_sign/pdf_compress/id_photo_maker/image_color_picker 等各 2）；读屏用户只听到无名图形或直接跳过，分不清预览、图表还是可操作区，与 img 已全量补 alt 的口径不一致。影响面：35 页核心视觉输出区对辅助技术用户无名称。难度小至中（逐个分类：信息型补 role="img"＋aria-label，纯 overlay/装饰补 aria-hidden="true"，交互型补 aria-label 说明用途，不得无脑全加 role="img"＋测试锚点）。
+2. **21 个图标/emoji-only 按钮无 aria-label/title（9 页）：读屏只读图标名或 emoji**（候选池顺位第 2，本轮复测不变）：pet_weight_tracker 10、json_yaml/css_easing_generator/img_resize 各 2、shorturl/youtube_thumbnail_downloader/user_agent_parser/css_clip_path_generator/robots_txt_validator 各 1；按钮内文仅 Material 图标名（如 content_copy、swap_vert）或单个 emoji/单位缩写，无 aria-label/title，读屏播报为英文图标名或 emoji 名称、悬停无提示，与全站按钮中文文案口径不一致。影响面：9 页图标操作入口对读屏与新用户不可辨识。难度小（逐个补中文 aria-label＋title，动态生成的宠物按钮在生成处补＋测试锚点）。
+3. **209 个文本类 input 无 autocomplete 属性（104 页）：浏览器自动填充下拉干扰工具输入**（本轮新普查，HTML 解析器口径）：活页 text/search/url/email/tel/password 输入共 299 个，其中 209 个／104 页无 autocomplete 属性（text 195、search 7、url 3、email 2、tel 1、password 1，头部 quotation_generator 10、invoice_generator/resume_builder 各 9、enigma_simulator 7）；全站既有 autocomplete 口径以 off 为主（text 已标 73 个中 72 个为 off、password 已标 13 个中 9 个 off＋3 个 new-password＋1 个 current-password），即全站实际口径是「工具输入不应自动填充」，只是 209 处漏标——代码/URL/密钥/名单类字段在开启自动填充的浏览器里弹历史建议遮挡输入、甚至误填个人信息，与已标 off 的同类页面不一致。影响面：104 页文本输入的填充干扰、误填与跨页一致性。难度小至中（逐个分类：工具数据类补 autocomplete="off"，确属本人信息类补正确 token 如 resume_builder 姓名/手机/邮箱 name/tel/email、login username/current-password，不得无脑全加 off＋测试锚点）。
+
+## 附记
+- 表格 th 无 scope 共 185 处／36 页（invoice_generator/quotation_generator/cross_stitch_pattern 头部），thead 列头读屏多可推断、行头关联较弱，量级记候选池后排；表单控件无可访问名（未包裹 label、无 label-for/aria/title）解析器口径 423 处／210 页（含隐藏 file 输入与 placeholder 兜底者），量级过大须先分批定口径，不直接列候选。
+- outline:none 仅 1 条无替代焦点指示（unit_calc_notepad #uc-input:focus）、标题层级 h1→h3 跳级、console.log 残留、href="#" 死链沿历轮附记；/tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD c8680e3；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-18 · PM 选定轮，体验打磨第 42 轮）
+
+**选定：54 个无名 canvas 清零（35 页）——信息型补 role="img"＋aria-label、交互型补 aria-label 说明操作、纯 overlay/隐藏层补 aria-hidden** — 本轮唯一任务（非新工具）。
+
+**顺位与口径**：巡检 Top3 中 PM 选定候选 1，兑现顺位链预定（40 轮新确立、41 轮指定第 42 轮候选；41 轮 textarea spellcheck 清零已交付 c8680e3）。方向（停新工具、只做页面编排与体验完善）下合规：只改既有画布的无障碍名称，不新增工具、不改 Path 注册。**PM 本轮代码级复核**：全仓 templates 共 66 个 `<canvas>`／45 页，其中 12 个已有标注（role="img"＋aria-label 2 个：music_visualizer、gcode_viewer；仅 aria-label 10 个），**54 个无 role／aria-label／aria-hidden／aria-labelledby，共 35 页**（signature_capture 4；cross_stitch_pattern、fps_gpu_benchmark、gif_compress、id_photo_maker、image_color_picker、image_steganography、img_retro_filter、negative_film_restorer、pdf_annotate、pdf_compress、pdf_sign、pdf_watermark、pindou_blueprint、pixel_art_converter、speed_test、vocal_remover 各 2；余 18 页各 1），与巡检逐字吻合。不得无脑全加 role="img"：可绘制/可拖拽画布标成图片会掩盖其可操作性，纯叠加层标名则与下层预览重复播报。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **① 信息型 40 个补 `role="img"`＋中文 `aria-label`**：预览/对比/图表/波形/曲线类——st-preview、pwm-page、pan-page、pcz-prev-before/after、pgs-page、stg-cmp-carrier/stego、px-src/out-canvas、cs-canvas、cs-print-canvas、rf-orig/eff-canvas、ipm-sheet、pwt-chart、st-curve-dl/ul、wc-canvas、gc-prev-orig/new、sg-canvas、ph-canvas、tc-canvas、nfr-canvas-orig/restored、qrs-canvas、fgb-gl、fgb-hist、gm-preview、pd-src/bp-canvas、pc-preview、dc-wave、rt-canvas、sig-orig、sig-result、vr-wave-orig/result、voice_recorder 的 vr-wave。标签须说清内容且成对可区分（如「压缩前 PDF 页面预览」/「压缩后 PDF 页面预览」、「原图」/「处理后」不得同名），图表类点明数据对象（如 pwt-chart「宠物体重变化折线图」、st-curve-dl/ul 分别为下载/上传速率曲线）；不写「画布/canvas」空话，不承诺静态标签读出动态数值。
+- **② 交互型 11 个只补中文 `aria-label`、不加 role="img"、不加 tabindex**：im-canvas（马赛克涂抹区）、pwm-overlay（水印位置拖拽层）、pan-overlay（PDF 批注绘制层）、ia-canvas（图片标注绘制区）、pgs-pad（手写签名板）、ipm-crop（证件照裁剪区，可拖动调整）、icp-canvas（点击取色区）、sig-pad（手写签名板）、db-canvas（涂鸦画布）、at-canvas（音频波形选区）、lis-overview（长图切片位置预览，可拖动调整）。标签须含操作方式（如「手写签名板：在此区域书写签名」）。不加 tabindex 的理由：这些画布无键盘绘制等价操作，新增焦点停靠点只会让键盘用户停在一个操作不了的控件上；本轮只解决名称，不冒充键盘可达。开发轮若实测某画布并无指针处理，改归 ① 并在交付记录注明 id 与理由，总数守恒（54 处全处置、无名归零不变）。
+- **③ 纯 overlay/隐藏 3 个补 `aria-hidden="true"`**：ocr-overlay（识别框叠加层，信息已由识别结果文本给出）、icp-mag（取色放大镜，pointer-events:none 的视觉辅助）、sig-src（display:none 的离屏处理画布）。不给这 3 个加 aria-label，避免与下层内容重复播报。
+- **既有 12 个已标注 canvas 逐字不动**（含 10 个仅 aria-label 者，本轮不顺手补 role，避免扩大回归面）；其余属性（id/class/width/height/style）逐字保留、顺序不重排；不改任何 JS 逻辑、绘制代码、文案与样式。
+- **新增 tests/canvas_aria_label.test.js**（零依赖，循既有 tests 风格）：① 全仓 templates canvas 普查锚点——总数恰 66、无 role/aria-label/aria-hidden 者恰 0；② 分类计数锚定——role="img" 恰 42（既有 2＋本轮 40）、仅 aria-label 恰 21（既有 10＋本轮 11）、aria-hidden 恰 3，逐 id 分类表锚定（35 页 54 个 id 逐个在表内）；③ 每处 aria-label 非空且成对画布标签互不相同（before/after、orig/result 等成对 id 逐对断言）；④ 未注释 Path 327、sitemap `<loc>` 329 不变。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 240→241、总覆盖 959→960，注释同步述明第 42 轮新增；其余断言逐字不动。
+- **不动**：35 页其余 HTML/JS/文案/样式；既有 12 个已标注 canvas；JS 动态创建的 canvas（不在本轮静态口径）；postman 模板（维持留档 404，本轮无 canvas 改动）；style.css 与 static/js；Go 代码、Path 注册与 sitemap；图标按钮 aria-label（候选池顺位第 2，43 轮候选）；input autocomplete（本轮新候选，顺位在其后）；outline:none、h1→h3、th scope 等附记项本轮不并行；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准，sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：21 个图标/emoji-only 按钮无 aria-label/title 9 页（**本轮不选，指定第 43 轮候选**：量级小，链位在本项之后）／209 个文本类 input 无 autocomplete 104 页（**本轮不选，新确立记候选池**：须逐个分类 off 与本人信息 token，排在图标按钮之后再定序）／Go 工具链升级（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 35 个模板（audio_trimmer、cross_stitch_pattern、device_check、doodle_board、fps_gpu_benchmark、gif_compress、gif_maker、id_photo_maker、image_annotator、image_color_picker、image_steganography、img_mosaic、img_retro_filter、img_stitch、long_image_slice、negative_film_restorer、ocr_image_text、pdf_annotate、pdf_compress、pdf_sign、pdf_watermark、pet_weight_tracker、photo_collage、pindou_blueprint、pixel_art_converter、placeholder_image_generator、qr_scanner、retro_text_fx、scan_effect_generator、signature_capture、speed_test、text_to_card、vocal_remover、voice_recorder、wordcloud_generator，均为 templates/<名>.html，仅 canvas 开标签加 role/aria-label/aria-hidden）；新增 tests/canvas_aria_label.test.js；同步修订 tests/canonical_domain.test.js 扫描计数 240→241、959→960 与注释；BACKLOG.md 本轮记录。`git status` 仅此 38 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——canvas 66／45 页、无名 54／35 页、既有标注 12（role＋label 2、仅 label 10）与上表一致；改后无名恰 0、role="img" 恰 42、仅 aria-label 恰 21、aria-hidden 恰 3、canonical_domain.test.js 全过（tests 241、覆盖 960）；未注释 Path 327、sitemap `<loc>` 329、/tools/postman 仍 404 不变。
+  - 本地实测：自建服务抽查 signature-capture、pdf-annotate、pet-weight-tracker、image-color-picker、pdf-compress 五页 GET 200，DOM 中 canvas 的 role/aria-label/aria-hidden 与分类表逐个一致；功能抽查——签名板可书写并生成结果、取色点击仍出色值、体重图表仍渲染。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 signature-capture＋pdf-annotate 两页）：画布视觉与改前一致（截图对比）、签名/批注绘制可用、控制台报错 0、HTTP≥400 为 0、无横向溢出。
+  - 回退验证：临时去掉任一处新补 aria-label 后新测试须失败；临时给 ocr-overlay 改加 aria-label 去掉 aria-hidden 后新测试须失败；恢复后全过。
+- **改动文件**：上述 35 个模板／tests/canvas_aria_label.test.js（新增）／tests/canonical_domain.test.js（扫描计数 240→241、959→960 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（240 个文件基线＋新增 1＝241，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地五页实测与真浏览器两页双宽合规（无名 canvas 归零＋绘制/预览功能不变为硬指标）；部署后线上 /tool-web 同标准复核（/tool-web/signature-capture 与 /tool-web/pdf-annotate 属性、真浏览器控制台 0 报错）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：54 个 canvas 无名→本轮交付（40 轮新确立、41 轮指定第 42 轮，PM 复核分类信息型 40／交互型 11／overlay 隐藏 3）／21 个图标按钮 aria-label→第 43 轮候选／209 个 input autocomplete→候选池新确立（第 43 轮后定序）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–41 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929，HEAD c8680e3 与远端 origin/muse/dev-20260929 同步（git fetch 经 GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：canvas 66／45 页、无名 54／35 页逐 id 清单、既有标注 12 处构成、icp-mag pointer-events:none 与 sig-src display:none 实测、tests/*.test.js 240 个文件、canonical_domain.test.js 扫描计数 240／959 须同步更新）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-17 09:00 · 40 轮交付后复巡轮 · 第 41 轮候选）
 
 ## 已知缺陷清单复核

@@ -166,7 +166,7 @@
             </div>
             <figure class="cs-view">
                 <figcaption class="cs-no-print">符号图纸预览（每 10 格加粗线，方便数格；符号与导出 PNG 一致）</figcaption>
-                <canvas id="cs-canvas"></canvas>
+                <canvas id="cs-canvas" role="img" aria-label="十字绣图纸预览"></canvas>
             </figure>
         </div>
 
@@ -195,7 +195,7 @@
         <div id="cs-print-area">
             <h2 id="cs-print-title"></h2>
             <p id="cs-print-sub"></p>
-            <canvas id="cs-print-canvas"></canvas>
+            <canvas id="cs-print-canvas" role="img" aria-label="十字绣打印版图纸预览"></canvas>
             <table>
                 <thead><tr><th>#</th><th>符号</th><th>DMC 色号</th><th>色名</th><th>针数</th><th>预估线长(米)</th><th>需购绞数</th></tr></thead>
                 <tbody id="cs-print-legend-body"></tbody>
