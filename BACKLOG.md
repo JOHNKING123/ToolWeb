@@ -1,3 +1,52 @@
+# 体验巡检（2026-12-19 09:00 · 42 轮交付后复巡轮 · 第 43 轮候选）
+
+## 已知缺陷清单复核
+- 42 轮 54 个无名 canvas 清零已提交（8de4eb7，分支 muse/dev-20260929）；本轮全仓 templates 复测无 role/aria-label/aria-hidden/aria-labelledby 的 canvas 为 0，42 轮闭环。
+- 任务书历史缺陷（音乐可视化器换文件不停旧播放/录制、sitemap.xml 200 空 body、色盲模拟配色区标题 undefined、GPA 文案「F→3」与真限制「F→30」不一致、percentage_calc 首屏红错、Shell --include 分类/释义、GB/T 7714 MLA/Chicago 双句点）沿历轮结论已修复，本轮未复现：公网首页正常渲染（卡片/分类齐全，2026-12-19 抓取）。
+- 本轮走查：公网首页文本抓取正常；全仓代码普查复核图标按钮/autocomplete/th scope 三项（见下）。子代理无真浏览器，390px 视口与控制台回归以代码普查为准，开发轮 QA 须真浏览器复核（沿历轮惯例）。
+
+## 今日 Top3 候选（不提议新工具）
+1. **21 个图标/emoji-only 按钮无 aria-label/title（9 页）：读屏只读图标名或 emoji**（候选池顺位第 1，42 轮交付后递进）：pet_weight_tracker 10、json_yaml/css_easing_generator/img_resize 各 2、shorturl/youtube_thumbnail_downloader/user_agent_parser/css_clip_path_generator/robots_txt_validator 各 1；按钮内文仅 Material 图标名（如 content_copy、swap_vert）或单个 emoji/单位缩写，无 aria-label/title，读屏播报为英文图标名或 emoji 名称、悬停无提示，与全站按钮中文文案口径不一致。影响面：9 页图标操作入口对读屏与新用户不可辨识。难度小（逐个补中文 aria-label＋title，动态生成的宠物按钮在生成处补＋测试锚点）。
+2. **209 个文本类 input 无 autocomplete 属性（104 页）：浏览器自动填充下拉干扰工具输入**（活页口径，不含 postman 死页 9 处）：活页 text/search/url/email/tel/password 输入中 209 个／104 页无 autocomplete（头部 quotation_generator 10、invoice_generator/resume_builder 各 9、enigma_simulator 7）；全站既有口径以 off 为主，即工具输入不应自动填充，只是 209 处漏标——代码/URL/密钥/名单类字段弹历史建议遮挡输入、甚至误填个人信息。影响面：104 页文本输入的填充干扰、误填与跨页一致性。难度小至中（逐个分类：工具数据类补 autocomplete="off"，确属本人信息类补正确 token 如 resume_builder 姓名/手机/邮箱 name/tel/email，不得无脑全加 off＋测试锚点）。
+3. **185 个表格 th 无 scope（36 页）：读屏行列头关联弱**（活页口径，不含 postman 死页 12 处；invoice_generator/quotation_generator/cross_stitch_pattern 头部）：thead 列头读屏多可推断，但行头/双向表头无 scope 时单元格播报缺上下文。影响面：36 页结果表/清单表的读屏可理解性。难度小至中（列头补 scope="col"、行头补 scope="row"，动态生成表格在生成处补＋测试锚点；量级 185 处须防机械误标）。
+
+## 附记
+- 表单控件无可访问名解析器口径 423 处／210 页（含隐藏 file 输入与 placeholder 兜底者），量级过大须先分批定口径，不直接列候选。
+- outline:none 仅 1 条无替代焦点指示（unit_calc_notepad #uc-input:focus）、标题层级 h1→h3 跳级、console.log 残留、href="#" 死链沿历轮附记；/tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD 8de4eb7；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-19 · PM 选定轮，体验打磨第 43 轮）
+
+**选定：21 个图标/emoji-only 按钮无 aria-label/title 清零（9 页）——逐个补中文 aria-label＋同文 title，可见文案与图标逐字不动** — 本轮唯一任务（非新工具）。
+
+**顺位与口径**：巡检 Top3 中 PM 选定候选 1，兑现顺位链预定（40 轮新确立、41/42 轮指定第 43 轮候选；42 轮 canvas 清零已交付 8de4eb7）。方向（停新工具、只做页面编排与体验完善）下合规：只改既有按钮的无障碍名称与悬停提示，不新增工具、不改 Path 注册。**PM 本轮代码级复核**：9 页 21 处与巡检逐字吻合——pet_weight_tracker 10（常用头像 emoji 按钮 8 个：🐱🐶🐰🐹🐷🐥🦜🐢，均为静态 HTML 非 JS 生成；单位切换 kg/lb 2 个）、json_yaml 2（#convertBtn 内文 arrow_forward、#swapBtn 内文 swap_vert）、css_easing_generator 2（#ceg-preset-linear「linear」、#ceg-preset-ease「ease」）、img_resize 2（单位 px/mm）、shorturl 1（复制按钮内文 content_copy）、youtube_thumbnail_downloader 1（示例按钮「embed」）、user_agent_parser 1（预设按钮「curl」）、css_clip_path_generator 1（#ccp-preset-chevron「chevron」）、robots_txt_validator 1（data-agent="*" 按钮内文「*」）。21 处均无 aria-label、无 title。口径说明：linear/ease/curl/embed/chevron 虽是可读英文词，但读屏播报无中文语境、悬停无提示，与同组中文按钮（三角形/菱形、watch 链接/youtu.be 短链等）口径不一致，本轮按巡检口径一并补中文说明；同组其余英文预设名（ease-in、easeInQuad、Googlebot 等）不在巡检 21 处口径内，本轮不扩。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **21 处逐个在既有 `<button …>` 开标签内加中文 `aria-label` 与同文 `title`**，其余属性（type/class/id/data-*/onclick 等）与按钮内文（图标名/emoji/英文词）逐字保留、顺序不重排；不改任何 JS 逻辑、可见文案与样式。标签须说清动作/对象、成组可区分，建议文案（开发轮可微调措辞但语义与区分度不变）：宠物头像 8 个「选择猫头像/狗头像/兔头像/仓鼠头像/猪头像/小鸡头像/鹦鹉头像/乌龟头像」；pet 单位「体重单位：千克（kg）/磅（lb）」；json_yaml「转换 JSON/YAML」「交换输入与输出」；css_easing「载入 linear 预设（匀速）」「载入 ease 预设（缓动）」；img_resize「尺寸单位：像素（px）/毫米（mm）」；shorturl「复制短链接」；youtube「填入 embed 嵌入链接示例」；user_agent「载入 curl 的 User-Agent 示例」；css_clip_path「载入 chevron 箭头形预设」；robots「选择所有爬虫（*）」。
+- **新增 tests/icon_button_aria_label.test.js**（零依赖，循既有 tests 风格）：① 21 处逐页计数表锚定（9 页，pet_weight_tracker 10、json_yaml/css_easing_generator/img_resize 各 2、余 5 页各 1），每处 aria-label 与 title 均存在、非空、含中文且二者同文；② 全仓普查锚点——按钮内文仅 Material 图标名（snake_case）或单个 emoji 且无 aria-label/title 者恰 0（防新增漏标；英文词预设类以 ① 逐处表锚定，不进普查口径）；③ 成组标签互不相同（8 个头像、kg/lb、px/mm、linear/ease 逐组断言）；④ 未注释 Path 327、sitemap `<loc>` 329 不变。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 241→242、总覆盖 960→961，注释同步述明第 43 轮新增；其余断言逐字不动。
+- **不动**：9 页其余 HTML/JS/文案/样式；同组其余按钮（ease-in 等英文预设、Googlebot 等爬虫预设、watch/shorts 等示例按钮）；postman 模板（维持留档 404）；style.css 与 static/js；Go 代码、Path 注册与 sitemap；input autocomplete（候选池顺位第 2，44 轮候选）；th scope（候选池顺位第 3）；outline:none、h1→h3 等附记项本轮不并行；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准，sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：209 个文本类 input 无 autocomplete 104 页（**本轮不选，指定第 44 轮候选**：须逐个分类 off 与本人信息 token，量级大于本项，链位在其后）／185 个 th 无 scope 36 页（**本轮不选，记候选池顺位第 3**：列头读屏多可推断、紧迫度低于前两项）／Go 工具链升级（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 9 个模板（pet_weight_tracker、json_yaml、css_easing_generator、img_resize、shorturl、youtube_thumbnail_downloader、user_agent_parser、css_clip_path_generator、robots_txt_validator，均为 templates/<名>.html，仅 21 个 button 开标签加 aria-label＋title）；新增 tests/icon_button_aria_label.test.js；同步修订 tests/canonical_domain.test.js 扫描计数 241→242、960→961 与注释；BACKLOG.md 本轮记录。`git status` 仅此 12 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——9 页 21 处无 aria-label/title 与上表一致；改后 21 处 aria-label＋title 齐备同文含中文、图标/emoji-only 无名按钮普查恰 0、canonical_domain.test.js 全过（tests 242、覆盖 961）；未注释 Path 327、sitemap `<loc>` 329、/tools/postman 仍 404 不变。
+  - 本地实测：自建服务抽查 pet-weight-tracker、json-yaml、shorturl、img-resize、robots-txt-validator 五页 GET 200，DOM 中目标按钮 aria-label/title 与规格表逐个一致；功能抽查——宠物头像点选仍切换、JSON/YAML 转换与交换仍可用、短链接复制仍触发、单位切换仍生效。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 pet-weight-tracker＋json-yaml 两页）：按钮视觉与改前一致（截图对比）、悬停 title 提示出现、控制台报错 0、HTTP≥400 为 0、无横向溢出。
+  - 回退验证：临时去掉任一处新补 aria-label 后新测试须失败；临时把任一处 title 改与 aria-label 不同文后新测试须失败；恢复后全过。
+- **改动文件**：上述 9 个模板／tests/icon_button_aria_label.test.js（新增）／tests/canonical_domain.test.js（扫描计数 241→242、960→961 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（241 个文件基线＋新增 1＝242，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地五页实测与真浏览器两页双宽合规（21 处有名＋功能不变为硬指标）；部署后线上 /tool-web 同标准复核（/tool-web/pet-weight-tracker 与 /tool-web/json-yaml 属性、真浏览器控制台 0 报错）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：21 个图标/emoji-only 按钮 aria-label→本轮交付（40 轮新确立、41/42 轮指定第 43 轮，PM 复核 9 页 21 处逐个构成）／209 个 input autocomplete→第 44 轮候选／185 个 th scope→候选池顺位第 3／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–42 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929，HEAD 8de4eb7，git fetch（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）后与远端 origin/muse/dev-20260929 无落后；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：9 页 21 处逐个位置与内文、宠物头像按钮为静态 HTML 非 JS 生成、21 处均无 aria-label/title、tests/*.test.js 241 个文件、canonical_domain.test.js 扫描计数 241／960 须同步更新）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-18 09:00 · 41 轮交付后复巡轮 · 第 42 轮候选）
 
 ## 已知缺陷清单复核
