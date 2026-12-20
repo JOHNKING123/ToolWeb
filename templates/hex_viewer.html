@@ -115,7 +115,7 @@
         <div class="hv-card" id="hv-tools-card" style="display:none">
             <h3>偏移跳转</h3>
             <div class="hv-row">
-                <label>偏移 <input class="hv-input" id="hv-jump" placeholder="如 1024 / 0x400 / 400h"></label>
+                <label>偏移 <input class="hv-input" id="hv-jump" placeholder="如 1024 / 0x400 / 400h" autocomplete="off"></label>
                 <button class="btn btn-primary" id="hv-jump-btn" type="button">跳转</button>
             </div>
             <h3>字节序列搜索</h3>
@@ -124,7 +124,7 @@
                 <label><input type="radio" name="hv-smode" value="ascii"> ASCII 文本</label>
             </div>
             <div class="hv-row">
-                <input class="hv-input" id="hv-search" style="width:22em" placeholder="HEX：41 42 0x00 ｜ ASCII：直接输入文本">
+                <input class="hv-input" id="hv-search" style="width:22em" placeholder="HEX：41 42 0x00 ｜ ASCII：直接输入文本" autocomplete="off">
                 <button class="btn btn-primary" id="hv-search-btn" type="button">搜索</button>
                 <button class="btn btn-secondary" id="hv-match-prev" type="button">上一处</button>
                 <button class="btn btn-secondary" id="hv-match-next" type="button">下一处</button>

@@ -92,7 +92,7 @@
                         <option value="bin">二进制（bin）</option>
                     </select>
                 </label>
-                <input class="rb-input" id="rb-input" value="0xDEADBEEF" placeholder="例如 0xDEADBEEF / 3735928559 / 0b101" aria-label="寄存器值">
+                <input class="rb-input" id="rb-input" value="0xDEADBEEF" placeholder="例如 0xDEADBEEF / 3735928559 / 0b101" aria-label="寄存器值" autocomplete="off">
             </div>
             <p class="rb-hint" style="margin:.2rem 0 0;">自动识别：0x/0X 开头为十六进制，0b/0B 开头为二进制，含 a–f 为裸十六进制，其余按十进制解析；范围 0–4294967295（32 位）。</p>
             <p class="rb-msg" id="rb-msg"></p>
@@ -136,7 +136,7 @@
         <div class="rb-card">
             <h3>C 宏定义 <span class="rb-hint">（置位位宏降序排列，掩码自动取反）</span></h3>
             <div class="rb-row">
-                <label>宏前缀 <input class="rb-input rb-input-narrow" id="rb-prefix" value="REG" aria-label="宏前缀"></label>
+                <label>宏前缀 <input class="rb-input rb-input-narrow" id="rb-prefix" value="REG" aria-label="宏前缀" autocomplete="off"></label>
                 <span class="rb-hint">只允许字母、数字、下划线，字母或下划线开头</span>
             </div>
             <p class="rb-msg" id="rb-prefix-msg"></p>

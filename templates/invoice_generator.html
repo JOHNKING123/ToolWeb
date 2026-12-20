@@ -139,18 +139,18 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 <div class="inv-panel">
 <h3><i class="material-icons">store</i> 卖方信息</h3>
 <div class="inv-grid2">
-<div class="inv-field"><label for="inv-seller-name">单位名称</label><input id="inv-seller-name" placeholder="例：深圳市某某科技有限公司"></div>
-<div class="inv-field"><label for="inv-seller-tax">纳税人识别号（税号）</label><input id="inv-seller-tax" placeholder="例：91440300XXXXXXXXXX"></div>
+<div class="inv-field"><label for="inv-seller-name">单位名称</label><input id="inv-seller-name" placeholder="例：深圳市某某科技有限公司" autocomplete="off"></div>
+<div class="inv-field"><label for="inv-seller-tax">纳税人识别号（税号）</label><input id="inv-seller-tax" placeholder="例：91440300XXXXXXXXXX" autocomplete="off"></div>
 </div>
-<div class="inv-field"><label for="inv-seller-addr">地址、电话</label><input id="inv-seller-addr" placeholder="地址＋电话"></div>
-<div class="inv-field"><label for="inv-seller-bank">开户行及账号</label><input id="inv-seller-bank" placeholder="开户行＋账号"></div>
-<div class="inv-field"><label for="inv-seller-drawer">开票人</label><input id="inv-seller-drawer" placeholder="开票人姓名"></div>
+<div class="inv-field"><label for="inv-seller-addr">地址、电话</label><input id="inv-seller-addr" placeholder="地址＋电话" autocomplete="off"></div>
+<div class="inv-field"><label for="inv-seller-bank">开户行及账号</label><input id="inv-seller-bank" placeholder="开户行＋账号" autocomplete="off"></div>
+<div class="inv-field"><label for="inv-seller-drawer">开票人</label><input id="inv-seller-drawer" placeholder="开票人姓名" autocomplete="off"></div>
 </div>
 <div class="inv-panel">
 <h3><i class="material-icons">person</i> 买方信息</h3>
 <div class="inv-grid2">
-<div class="inv-field"><label for="inv-buyer-name">名称</label><input id="inv-buyer-name" placeholder="购买方名称"></div>
-<div class="inv-field"><label for="inv-buyer-tax">纳税人识别号（税号，可选）</label><input id="inv-buyer-tax" placeholder="购买方税号"></div>
+<div class="inv-field"><label for="inv-buyer-name">名称</label><input id="inv-buyer-name" placeholder="购买方名称" autocomplete="off"></div>
+<div class="inv-field"><label for="inv-buyer-tax">纳税人识别号（税号，可选）</label><input id="inv-buyer-tax" placeholder="购买方税号" autocomplete="off"></div>
 </div>
 </div>
 <div class="inv-panel">
@@ -166,8 +166,8 @@ transition:all.25s;z-index:9999;max-width:90vw;text-align:center;border:2px soli
 <div class="inv-field"><label for="inv-discount">整单折扣率 %（先行折、后整折）</label><input id="inv-discount" type="number" min="0" max="100" step="any" value="0"></div>
 <div class="inv-field"><label for="inv-date">发票日期</label><input id="inv-date" type="date"></div>
 </div>
-<div class="inv-field"><label for="inv-no">发票编号（可选）</label><input id="inv-no" placeholder="例：20261021001"></div>
-<div class="inv-field"><label for="inv-remark">备注</label><input id="inv-remark" placeholder="备注信息"></div>
+<div class="inv-field"><label for="inv-no">发票编号（可选）</label><input id="inv-no" placeholder="例：20261021001" autocomplete="off"></div>
+<div class="inv-field"><label for="inv-remark">备注</label><input id="inv-remark" placeholder="备注信息" autocomplete="off"></div>
 <div class="inv-caliber">计算口径：先按「行折扣」折出行金额，再按「整单折扣」折出不含税金额，税额 = 不含税金额 × 税率（税额按折后计）；每行金额保留到分、四舍五入。</div>
 </div>
 <div class="inv-panel">

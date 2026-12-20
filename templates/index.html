@@ -131,7 +131,7 @@
                 </button>
                 <div class="tools-dropdown-content" id="toolsDropdownContent">
                     <div class="tools-dropdown-search">
-                        <input type="search" class="tools-dropdown-search-input" placeholder="搜索工具…" aria-label="搜索工具">
+                        <input type="search" class="tools-dropdown-search-input" placeholder="搜索工具…" aria-label="搜索工具" autocomplete="off">
                     </div>
                     <div class="tools-dropdown-status">加载中…</div>
                     <div class="tools-dropdown-list"></div>
@@ -142,7 +142,7 @@
 
             <div class="search-box">
                 <i class="material-icons">search</i>
-                <input type="text" id="toolSearch" placeholder="搜索工具..."{{if .SearchQuery}} value="{{.SearchQuery}}"{{end}}>
+                <input type="text" id="toolSearch" placeholder="搜索工具..."{{if .SearchQuery}} value="{{.SearchQuery}}"{{end}} autocomplete="off">
             </div>
             
            
@@ -162,7 +162,7 @@
             <p itemprop="description">不断更新，添加新工具，改进已有工具，让开发更高效。服务各位宝宝们，欢迎大家使用。有啥建议可以联系我（jonkingzcq@gmail.com）。</p>
             <div class="search-box-large" itemprop="potentialAction" itemscope itemtype="https://schema.org/SearchAction">
                 <i class="material-icons">search</i>
-                <input type="text" id="toolSearchLarge" placeholder="搜索工具，例如：JSON 解析、Base64 编码..." itemprop="query-input"{{if .SearchQuery}} value="{{.SearchQuery}}"{{end}}>
+                <input type="text" id="toolSearchLarge" placeholder="搜索工具，例如：JSON 解析、Base64 编码..." itemprop="query-input"{{if .SearchQuery}} value="{{.SearchQuery}}"{{end}} autocomplete="off">
                 <meta itemprop="target" content="https://www.it-tool.eu.cc/tools/search?q={query-input}">
             </div>
         </div>

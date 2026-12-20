@@ -158,7 +158,7 @@
                     <div>
                         <div class="utc-tip"><b>追加剔除参数：</b>凡是命中就清除（白名单业务参数除外）</div>
                         <div class="utc-rule-row">
-                            <input type="text" id="utc-black-input" placeholder="参数名，多个用逗号或空格分隔，如 ref,aff_id">
+                            <input type="text" id="utc-black-input" placeholder="参数名，多个用逗号或空格分隔，如 ref,aff_id" autocomplete="off">
                             <button type="button" class="utc-mini" id="utc-black-add">追加</button>
                             <button type="button" class="utc-mini" id="utc-black-reset">清空</button>
                         </div>
@@ -167,7 +167,7 @@
                     <div>
                         <div class="utc-tip"><b>追加保留参数：</b>即使命中黑名单也绝不清除（如业务参数）</div>
                         <div class="utc-rule-row">
-                            <input type="text" id="utc-keep-input" placeholder="参数名，多个用逗号或空格分隔，如 token,order_id">
+                            <input type="text" id="utc-keep-input" placeholder="参数名，多个用逗号或空格分隔，如 token,order_id" autocomplete="off">
                             <button type="button" class="utc-mini" id="utc-keep-add">追加</button>
                             <button type="button" class="utc-mini" id="utc-keep-reset">清空</button>
                         </div>

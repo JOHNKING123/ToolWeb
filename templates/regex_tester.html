@@ -322,7 +322,7 @@
                 <div class="form-group">
                     <label for="regexPattern">正则表达式：</label>
                     <div class="input-with-dropdown">
-                        <input type="text" id="regexPattern" name="pattern" placeholder="输入正则表达式，例如：\d+" required>
+                        <input type="text" id="regexPattern" name="pattern" placeholder="输入正则表达式，例如：\d+" required autocomplete="off">
                         <button type="button" id="historyDropdownBtn" class="dropdown-btn" title="选择历史记录">
                             <i class="material-icons">history</i>
                         </button>
@@ -403,7 +403,7 @@
                         <h3>文本替换</h3>
                         <div class="form-group">
                             <label for="replaceTemplate">替换模板：</label>
-                            <input type="text" id="replaceTemplate" placeholder="使用 $1, $2 等引用捕获组，例如：[$1] - $2">
+                            <input type="text" id="replaceTemplate" placeholder="使用 $1, $2 等引用捕获组，例如：[$1] - $2" autocomplete="off">
                             <div class="replace-help">
                                 <small>
                                     使用 $1, $2, $3... 引用捕获组<br>

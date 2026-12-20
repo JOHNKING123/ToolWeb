@@ -116,7 +116,7 @@
                                 <label for="url" class="h5 mb-3">输入长URL</label>
                                 <div class="input-group">
                                     <input type="url" class="form-control url-input" id="url" name="url" 
-                                           placeholder="请输入需要转换的长URL，例如：https://example.com/very/long/url" required>
+                                           placeholder="请输入需要转换的长URL，例如：https://example.com/very/long/url" required autocomplete="off">
                                     <div class="input-group-append">
                                         <button type="submit" class="btn btn-primary px-4">
                                             <i class="material-icons mr-2">link</i>
@@ -136,7 +136,7 @@
                             <div class="form-group">
                                 <label for="shortUrl" class="font-weight-bold">短链接</label>
                                 <div class="input-group">
-                                    <input type="text" id="shortUrl" class="form-control url-input" readonly>
+                                    <input type="text" id="shortUrl" class="form-control url-input" readonly autocomplete="off">
                                     <div class="input-group-append">
                                         <button class="btn btn-outline-secondary copy-btn" type="button" onclick="copyToClipboard('shortUrl')" aria-label="复制短链接" title="复制短链接">
                                             <i class="material-icons">content_copy</i>
@@ -146,7 +146,7 @@
                             </div>
                             <div class="form-group mb-0">
                                 <label for="longUrl" class="font-weight-bold">原始URL</label>
-                                <input type="text" id="longUrl" class="form-control url-input" readonly>
+                                <input type="text" id="longUrl" class="form-control url-input" readonly autocomplete="off">
                             </div>
                         </div>
                     </div>

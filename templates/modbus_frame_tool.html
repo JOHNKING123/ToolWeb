@@ -90,7 +90,7 @@
                 <h3>帧参数 <span class="mb-hint">（功能码 01/02/03/04/05/06/0F/10）</span></h3>
                 <fieldset class="mb-fieldset">
                 <div class="mb-row">
-                    <label>从站地址 <input class="mb-input" id="mb-slave" value="1" inputmode="numeric" aria-label="从站地址 1-247"></label>
+                    <label>从站地址 <input class="mb-input" id="mb-slave" value="1" inputmode="numeric" aria-label="从站地址 1-247" autocomplete="off"></label>
                     <span class="mb-hint">1–247（0 为广播，本工具不生成广播帧）</span>
                 </div>
                 <div class="mb-row">
@@ -108,19 +108,19 @@
                     </label>
                 </div>
                 <div class="mb-row">
-                    <label>寄存器起始地址 <input class="mb-input" id="mb-addr" value="0" inputmode="numeric" aria-label="寄存器起始地址"></label>
+                    <label>寄存器起始地址 <input class="mb-input" id="mb-addr" value="0" inputmode="numeric" aria-label="寄存器起始地址" autocomplete="off"></label>
                     <span class="mb-hint">0–65535（十进制）</span>
                 </div>
                 <div class="mb-row" id="mb-row-qty">
-                    <label>数量 <input class="mb-input" id="mb-qty" value="2" inputmode="numeric" aria-label="数量"></label>
+                    <label>数量 <input class="mb-input" id="mb-qty" value="2" inputmode="numeric" aria-label="数量" autocomplete="off"></label>
                     <span class="mb-hint">01/02：1–2000；03/04：1–125（十进制）</span>
                 </div>
                 <div class="mb-row" id="mb-row-value" style="display:none;">
-                    <label>写入值 <input class="mb-input" id="mb-value" value="FF00" aria-label="写入值十六进制"></label>
+                    <label>写入值 <input class="mb-input" id="mb-value" value="FF00" aria-label="写入值十六进制" autocomplete="off"></label>
                     <span class="mb-hint">十六进制。05：只允许 0000（断开）/ FF00（闭合）；06：0000–FFFF</span>
                 </div>
                 <div class="mb-row" id="mb-row-qty15" style="display:none;">
-                    <label>线圈数量 <input class="mb-input" id="mb-qty15" value="8" inputmode="numeric" aria-label="线圈数量"></label>
+                    <label>线圈数量 <input class="mb-input" id="mb-qty15" value="8" inputmode="numeric" aria-label="线圈数量" autocomplete="off"></label>
                     <span class="mb-hint">1–1968（十进制）</span>
                 </div>
                 <div id="mb-row-data" style="display:none;">

@@ -86,12 +86,12 @@
                 </div>
                 <div class="ccg-field">
                     <label for="ccg-scope">作用域 scope（可选，留空则不生成括号）</label>
-                    <input id="ccg-scope" class="ccg-input" type="text" placeholder="例如：api、auth、ui（只允许小写字母、数字、连字符、下划线）" spellcheck="false">
+                    <input id="ccg-scope" class="ccg-input" type="text" placeholder="例如：api、auth、ui（只允许小写字母、数字、连字符、下划线）" spellcheck="false" autocomplete="off">
                     <p class="ccg-hint">scope 只允许小写字母、数字、连字符（-）和下划线（_）；含空格、大写字母或中文时会有中文提示且不输出误导性结果。</p>
                 </div>
                 <div class="ccg-field">
                     <label for="ccg-description">描述 description（必填，单行，写本次提交做了什么）</label>
-                    <input id="ccg-description" class="ccg-input" type="text" placeholder="例如：重构鉴权接口" spellcheck="false">
+                    <input id="ccg-description" class="ccg-input" type="text" placeholder="例如：重构鉴权接口" spellcheck="false" autocomplete="off">
                     <p class="ccg-hint">描述为空时会有中文提示且不输出；超过 72 字符时仅提示「建议精简」，仍正常生成，不阻塞。</p>
                 </div>
                 <div class="ccg-field">
@@ -104,7 +104,7 @@
                 </div>
                 <div class="ccg-field">
                     <label for="ccg-breaking-desc">破坏性说明（可选，单行；开启 breaking 且有说明时追加 BREAKING CHANGE: 说明 footer）</label>
-                    <input id="ccg-breaking-desc" class="ccg-input" type="text" placeholder="例如：旧鉴权接口不再接受明文 token，请改用 Bearer 方案" spellcheck="false">
+                    <input id="ccg-breaking-desc" class="ccg-input" type="text" placeholder="例如：旧鉴权接口不再接受明文 token，请改用 Bearer 方案" spellcheck="false" autocomplete="off">
                     <p class="ccg-hint">breaking 开启但说明为空时，标题只加 !，不生成空 footer，并提示建议填写破坏性说明；说明里的换行同样转为空格。</p>
                 </div>
                 <div class="ccg-row">

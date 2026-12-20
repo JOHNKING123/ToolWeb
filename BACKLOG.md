@@ -1,3 +1,53 @@
+# 体验巡检（2026-12-20 09:00 · 43 轮交付后复巡轮 · 第 44 轮候选）
+
+## 已知缺陷清单复核
+- 43 轮 21 个图标/emoji-only 按钮 aria-label/title 清零已提交（461ebea，分支 muse/dev-20260929）；本轮复跑 tests/icon_button_aria_label.test.js 全过（152 passed），43 轮闭环。
+- 任务书历史缺陷（音乐可视化器换文件不停旧播放/录制、sitemap.xml 200 空 body、色盲模拟配色区标题 undefined、GPA 文案「F→3」与真限制「F→30」不一致、percentage_calc 首屏红错、Shell --include 分类/释义、GB/T 7714 MLA/Chicago 双句点）沿历轮结论已修复，本轮未复现：公网首页正常渲染（卡片/分类齐全，2026-12-20 抓取）、json-parser 页正常渲染（输入/结果/功能说明/相关工具齐全）。
+- 本轮走查：公网首页、json-parser 文本抓取正常；全仓代码普查复核 autocomplete/th scope 两项并新普查数字输入 inputmode（见下）。子代理无真浏览器，390px 视口与控制台回归以代码普查为准，开发轮 QA 须真浏览器复核（沿历轮惯例）。
+
+## 今日 Top3 候选（不提议新工具）
+1. **209 个文本类 input 无 autocomplete 属性（104 页）：浏览器自动填充下拉干扰工具输入**（43 轮指定第 44 轮候选，本轮复测不变）：活页 text/search/url/email/tel/password 输入共 299 个，其中 209 个／104 页无 autocomplete（text 195、search 7、url 3、email 2、tel 1、password 1，头部 quotation_generator 10、invoice_generator/resume_builder 各 9、enigma_simulator 7）；全站既有口径以 off 为主，即工具输入不应自动填充，只是 209 处漏标——代码/URL/密钥/名单类字段弹历史建议遮挡输入、甚至误填个人信息。影响面：104 页文本输入的填充干扰、误填与跨页一致性。难度小至中（逐个分类：工具数据类补 autocomplete="off"，确属本人信息类补正确 token 如 resume_builder 姓名/手机/邮箱 name/tel/email、login 密码 current-password，不得无脑全加 off＋测试锚点）。
+2. **185 个表格 th 无 scope（36 页）：读屏行列头关联弱**（候选池顺位第 3，本轮复测不变；静态 HTML 170 处／33 页＋JS 模板字符串生成 15 处／3 页，invoice_generator 20、cross_stitch_pattern/quotation_generator 各 14 头部）：thead 列头读屏多可推断，但行头/双向表头无 scope 时单元格播报缺上下文。影响面：36 页结果表/清单表的读屏可理解性。难度小至中（列头补 scope="col"、行头补 scope="row"，动态生成表格在生成处补＋测试锚点；量级 185 处须防机械误标）。
+3. **214 个数字 input 无 inputmode（72 页）：移动端小数输入键盘不友好**（本轮新普查）：type="number" 共 216 个，仅 2 个带 inputmode，214 个／72 页无（cron_generator 15、percentage_calc 14、css_button_generator 12 头部）；其中 step="any" 37 个＋小数 step 37 个共 74 个明确需要小数点，iOS 数字键盘常无小数点键、用户须切键盘或输不进小数，整数类 76 个与无 step 64 个亦无 numeric 键盘提示口径。影响面：72 页数值输入的移动端录入效率，尤其金额/百分比/尺寸等小数场景。难度小至中（按 step 分类：any/小数 step 补 inputmode="decimal"，整数 step 补 inputmode="numeric"，无 step 逐个判定语义后补 decimal/numeric＋测试锚点，不得无脑全加 decimal）。
+
+## 附记
+- 表单控件无可访问名解析器口径 423 处／210 页（input 269、textarea 143、select 11，含隐藏 file 输入与 placeholder 兜底者 196 处），量级过大须先分批定口径，不直接列候选；文本 input 无 autocapitalize/autocorrect 各 284 处／140 页（移动端首字母自动大写可能污染代码/十六进制输入，但姓名/标题类确需大写，须分类定口径）记候选池后排。
+- outline:none 无替代焦点指示、标题层级 h1→h3 跳级（318 页，h3 为全站分区样式口径、改动牵动 CSS 不宜机械替换）、console.log 残留 38 处／4 页（text_diff 32）、href="#" 死链 10 处／7 页沿历轮附记；/tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD 461ebea；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-20 · PM 选定轮，体验打磨第 44 轮）
+
+**选定：209 个文本类 input 无 autocomplete 清零（104 页）——工具/第三方数据类补 autocomplete="off"，确属本人信息 5 处补正确 token** — 本轮唯一任务（非新工具）。
+
+**顺位与口径**：巡检 Top3 中 PM 选定候选 1，兑现顺位链预定（42 轮新确立、43 轮指定第 44 轮候选；43 轮图标按钮 aria-label 清零已交付 461ebea）。方向（停新工具、只做页面编排与体验完善）下合规：只给既有输入框补浏览器自动填充语义，不新增工具、不改 Path 注册。**PM 本轮代码级复核**（HTML 解析器口径）：全仓 templates text/search/url/email/tel/password 输入共 304 个、214 个无 autocomplete／105 页；扣除 postman 死页 5 处（维持留档 404、不动），活页共 299 个、**209 个无 autocomplete／104 页**（text 195、search 7、url 3、email 2、tel 1、password 1；quotation_generator 10、invoice_generator/resume_builder 各 9、enigma_simulator 7），与巡检逐字吻合。既有已标 90 个中 off 85 个（text 72、password 9、search 3、url 1），余 new-password 3、current-password 1、tel 1——全站口径确为「工具输入不自动填充」，本轮补齐漏标。不得无脑全加 off：简历本人信息与登录凭据应让浏览器正确填充/保存密码；也不得见 name/phone 字样就标 token：报价/发票的买卖双方、信封收寄件人、AA 名单、宠物名等是第三方或成对字段，自动填充只会串填。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **① 本人信息 5 处补正确 token**：resume_builder #rb-basic-name→`name`、#rb-basic-phone→`tel`、#rb-basic-email→`email`；login #username→`username`、#password→`current-password`。
+- **② 其余 204 处补 `autocomplete="off"`**：含 quotation/invoice 买卖双方公司/联系人/电话/地址/税号/银行账号、resume 其余 6 处（性别/出生年月/城市/意向职位/意向城市/期望薪资——出生年月非完整日期不标 bday、城市与意向城市易串填）、rss_feed 频道邮箱与链接、envelope 收寄件人、index/nav 工具搜索框及其余 search、shorturl 长链接、enigma 等代码/密钥/名单类。逐个在既有 `<input …>` 开标签内加属性，其余属性与顺序逐字保留；不改 JS 逻辑、文案与样式；既有已标 90 处逐字不动。
+- **新增 tests/input_autocomplete.test.js**（零依赖，循既有 tests 风格）：① 活页普查锚点——排除 postman 后 text/search/url/email/tel/password 共 299 个、无 autocomplete 者恰 0，逐类型计数（活页 text 268、password 14、search 10、url 4、email 2、tel 1）；② token 锚点——上述 5 处 id 与 token 逐个断言，off 恰 289（既有 85＋本轮 204）、new-password 3、current-password 2、tel 2、name/email/username 各 1；③ postman 模板仍 5 处无 autocomplete（防顺手改死页）；④ 未注释 Path 327、sitemap `<loc>` 329 不变。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 242→243、总覆盖 961→962，注释同步述明第 44 轮新增；其余断言逐字不动。
+- **不动**：104 页其余 HTML/JS/文案/样式；既有已标 90 处；number/date/file 等其他 type 输入（inputmode 为候选池后排项）；postman 模板；style.css 与 static/js；Go 代码、Path 注册与 sitemap；th scope（候选池顺位第 2，第 45 轮候选）；数字 input inputmode（本轮新普查，记候选池顺位第 3）；outline:none、h1→h3、autocapitalize 等附记项本轮不并行；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准，sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：185 个 th 无 scope 36 页（**本轮不选，指定第 45 轮候选**：列头读屏多可推断、紧迫度低于本项）／214 个数字 input 无 inputmode 72 页（**本轮不选，记候选池顺位第 3**：新普查项，排在 th scope 之后）／Go 工具链升级（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 104 个模板（templates/<名>.html，仅 209 个 input 开标签加 autocomplete，逐页计数以新测试锚定表为准、头部 quotation_generator 10／invoice_generator、resume_builder 各 9）；新增 tests/input_autocomplete.test.js；同步修订 tests/canonical_domain.test.js 扫描计数 242→243、961→962 与注释；BACKLOG.md 本轮记录。`git status` 仅此 107 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——活页 299 个、漏标 209／104 页、既有 off 85 与上表一致；改后漏标恰 0、off 恰 289、5 处 token 逐 id 正确、postman 仍漏标 5、canonical_domain.test.js 全过（tests 243、覆盖 962）；未注释 Path 327、sitemap `<loc>` 329、/tools/postman 仍 404 不变。
+  - 本地实测：自建服务抽查 quotation-generator、invoice-generator、resume-builder、login、enigma-simulator 五页 GET 200，DOM 中目标 input 的 autocomplete 与规格逐个一致；功能抽查——报价单填写与生成、简历填写与预览、登录表单提交路径不受影响。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 resume-builder＋quotation-generator 两页）：页面视觉与改前一致（截图对比）、工具字段聚焦不再弹历史填充建议、简历姓名/手机/邮箱可被浏览器识别填充、控制台报错 0、HTTP≥400 为 0、无横向溢出。
+  - 回退验证：临时去掉任一处新补 autocomplete 后新测试须失败；临时把 #rb-basic-email 改为 off 后新测试须失败；恢复后全过。
+- **改动文件**：上述 104 个模板／tests/input_autocomplete.test.js（新增）／tests/canonical_domain.test.js（扫描计数 242→243、961→962 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（242 个文件基线＋新增 1＝243，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地五页实测与真浏览器两页双宽合规（漏标归零＋5 处 token 正确＋填写/生成/登录功能不变为硬指标）；部署后线上 /tool-web 同标准复核（/tool-web/resume-builder 与 /tool-web/quotation-generator 属性、真浏览器控制台 0 报错）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：209 个 input autocomplete→本轮交付（42 轮新确立、43 轮指定第 44 轮，PM 复核分类本人信息 token 5／off 204）／185 个 th scope→第 45 轮候选／214 个数字 input inputmode→候选池顺位第 3（本轮新确立）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–43 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929，HEAD 461ebea，git fetch（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）后与远端 origin/muse/dev-20260929 无落后（0/0）；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：活页 299 个漏标 209／104 页逐类型构成、postman 死页 5 处扣除、既有 off 85 构成、resume/login 5 处本人信息字段 id、quotation/invoice 第三方字段构成、tests/*.test.js 242 个文件、canonical_domain.test.js 扫描计数 242／961 须同步更新）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-19 09:00 · 42 轮交付后复巡轮 · 第 43 轮候选）
 
 ## 已知缺陷清单复核

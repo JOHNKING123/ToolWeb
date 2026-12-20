@@ -310,7 +310,7 @@
         <!-- 筛选栏 -->
         <div class="filter-bar">
             <div class="filter-controls">
-                <input type="text" class="search-input" id="search-input" placeholder="搜索应用...">
+                <input type="text" class="search-input" id="search-input" placeholder="搜索应用..." autocomplete="off">
                 <select class="filter-select" id="category-filter">
                     <option value="">所有分类</option>
                     {{range $category, $apps := .AppCategories}}
