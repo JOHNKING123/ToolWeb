@@ -90,18 +90,18 @@
                 <h3>网格尺寸与间距 <span class="cgd-hint">（改动即同步画布、预览与代码）</span></h3>
                 <div class="cgd-row">
                     <label for="cgd-cols">列数（1–12）</label>
-                    <input type="number" id="cgd-cols" min="1" max="12" step="1" value="3">
+                    <input type="number" id="cgd-cols" min="1" max="12" step="1" value="3" inputmode="numeric">
                     <label for="cgd-rows">行数（1–12）</label>
-                    <input type="number" id="cgd-rows" min="1" max="12" step="1" value="3">
+                    <input type="number" id="cgd-rows" min="1" max="12" step="1" value="3" inputmode="numeric">
                     <span class="cgd-hint">列数／行数变化时区域按新尺寸裁剪／补空，裁剪后非矩形区域会红字提示并禁用复制／下载直至修复。</span>
                 </div>
                 <div class="cgd-row">
                     <label for="cgd-col-gap">column-gap（px）</label>
                     <input type="range" id="cgd-col-gap" min="0" max="64" step="1" value="16">
-                    <input type="number" id="cgd-col-gap-num" min="0" max="64" step="1" value="16">
+                    <input type="number" id="cgd-col-gap-num" min="0" max="64" step="1" value="16" inputmode="numeric">
                     <label for="cgd-row-gap">row-gap（px）</label>
                     <input type="range" id="cgd-row-gap" min="0" max="64" step="1" value="16">
-                    <input type="number" id="cgd-row-gap-num" min="0" max="64" step="1" value="16">
+                    <input type="number" id="cgd-row-gap-num" min="0" max="64" step="1" value="16" inputmode="numeric">
                 </div>
                 <p class="cgd-error" id="cgd-error" role="alert"></p>
             </div>

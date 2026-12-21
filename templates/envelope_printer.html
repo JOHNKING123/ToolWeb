@@ -157,11 +157,11 @@
                         <div class="ep-grid">
                             <div class="ep-field">
                                 <label for="ep-cw">自定义宽（80–400mm）</label>
-                                <input class="ep-input" id="ep-cw" type="number" min="80" max="400" step="1" value="121">
+                                <input class="ep-input" id="ep-cw" type="number" min="80" max="400" step="1" value="121" inputmode="numeric">
                             </div>
                             <div class="ep-field">
                                 <label for="ep-ch">自定义高（60–300mm）</label>
-                                <input class="ep-input" id="ep-ch" type="number" min="60" max="300" step="1" value="165">
+                                <input class="ep-input" id="ep-ch" type="number" min="60" max="300" step="1" value="165" inputmode="numeric">
                             </div>
                         </div>
                         <p class="ep-hint">自定义尺寸超出范围会报错；宽小于高时给「竖版信封」提示但不拦截。</p>
@@ -170,19 +170,19 @@
                 <div class="ep-grid" style="margin-top:1rem;">
                     <div class="ep-field">
                         <label for="ep-gx">全局偏移 X（mm，步进 0.5，−20–+20）</label>
-                        <input class="ep-input" id="ep-gx" type="number" min="-20" max="20" step="0.5" value="0">
+                        <input class="ep-input" id="ep-gx" type="number" min="-20" max="20" step="0.5" value="0" inputmode="decimal">
                     </div>
                     <div class="ep-field">
                         <label for="ep-gy">全局偏移 Y（mm，步进 0.5，−20–+20）</label>
-                        <input class="ep-input" id="ep-gy" type="number" min="-20" max="20" step="0.5" value="0">
+                        <input class="ep-input" id="ep-gy" type="number" min="-20" max="20" step="0.5" value="0" inputmode="decimal">
                     </div>
                     <div class="ep-field">
                         <label for="ep-rx">收件人独立偏移 X（mm，步进 0.5，−20–+20）</label>
-                        <input class="ep-input" id="ep-rx" type="number" min="-20" max="20" step="0.5" value="0">
+                        <input class="ep-input" id="ep-rx" type="number" min="-20" max="20" step="0.5" value="0" inputmode="decimal">
                     </div>
                     <div class="ep-field">
                         <label for="ep-ry">收件人独立偏移 Y（mm，步进 0.5，−20–+20）</label>
-                        <input class="ep-input" id="ep-ry" type="number" min="-20" max="20" step="0.5" value="0">
+                        <input class="ep-input" id="ep-ry" type="number" min="-20" max="20" step="0.5" value="0" inputmode="decimal">
                     </div>
                 </div>
                 <p class="ep-hint">全局偏移与收件人独立偏移叠加后同时作用于预览与打印；偏移为 0 时不写多余样式。布局规则：寄件人区左 12mm／上 10mm；收件人区左＝宽×0.45／上＝高×0.50；邮票框右上（右距 10mm／上 10mm／25×20mm 虚线框）；三区超出边界自动收敛并提示。</p>

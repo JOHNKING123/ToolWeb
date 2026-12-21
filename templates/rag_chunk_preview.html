@@ -124,8 +124,8 @@ white-space:pre-wrap;word-break:break-all;background:#fff;max-height:26rem;overf
 <label><input type="radio" name="rcp-strategy" value="sentence"> 按句子 <span class="rcp-dim">（标点启发式，粒度最细）</span></label>
 </div>
 <div class="rcp-params">
-<span class="rcp-field" id="rcp-size-row">块大小 <input type="number" id="rcp-size" value="500" min="1" step="1" aria-label="块大小"> 字符</span>
-<span class="rcp-field" id="rcp-overlap-row">重叠度 <input type="number" id="rcp-overlap" value="50" min="0" step="1" aria-label="重叠度"> 字符 <span class="rcp-dim">（须 &lt; 块大小）</span></span>
+<span class="rcp-field" id="rcp-size-row">块大小 <input type="number" id="rcp-size" value="500" min="1" step="1" aria-label="块大小" inputmode="numeric"> 字符</span>
+<span class="rcp-field" id="rcp-overlap-row">重叠度 <input type="number" id="rcp-overlap" value="50" min="0" step="1" aria-label="重叠度" inputmode="numeric"> 字符 <span class="rcp-dim">（须 &lt; 块大小）</span></span>
 </div>
 <div class="ep-note"><b>重叠滚动：</b>块大小 500、重叠 50 时，相邻两块有 50 字符重叠，步长 450 —— 避免关键句子正好被拦腰切断。按段落/按句子策略不使用块大小与重叠度。</div>
 </div>

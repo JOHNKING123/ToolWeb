@@ -105,13 +105,13 @@
                 </div>
                 <div class="ckf-row">
                     <label for="ckf-duration">时长</label>
-                    <input type="number" id="ckf-duration" min="0.1" max="60" step="0.1" value="1">
+                    <input type="number" id="ckf-duration" min="0.1" max="60" step="0.1" value="1" inputmode="decimal">
                     <input type="range" id="ckf-duration-range" min="0.1" max="10" step="0.1" value="1">
                     <span class="ckf-hint">秒（0.1–60 秒，滑杆 0.1–10 秒，数字框可填到 60 秒）</span>
                 </div>
                 <div class="ckf-row">
                     <label for="ckf-delay">延迟</label>
-                    <input type="number" id="ckf-delay" min="0" max="60" step="0.1" value="0">
+                    <input type="number" id="ckf-delay" min="0" max="60" step="0.1" value="0" inputmode="decimal">
                     <input type="range" id="ckf-delay-range" min="0" max="10" step="0.1" value="0">
                     <span class="ckf-hint">秒（0–60 秒）</span>
                 </div>
@@ -126,15 +126,15 @@
                         <option value="cubic-bezier">cubic-bezier 自定义…</option>
                     </select>
                     <span id="ckf-cubic-wrap" style="display:none">
-                        <label>x1 <input type="number" id="ckf-cubic-x1" data-role="cubic-x1" data-prefix="g" step="0.01" value="0.25"></label>
-                        <label>y1 <input type="number" id="ckf-cubic-y1" data-role="cubic-y1" data-prefix="g" step="0.01" value="0.1"></label>
-                        <label>x2 <input type="number" id="ckf-cubic-x2" data-role="cubic-x2" data-prefix="g" step="0.01" value="0.25"></label>
-                        <label>y2 <input type="number" id="ckf-cubic-y2" data-role="cubic-y2" data-prefix="g" step="0.01" value="1"></label>
+                        <label>x1 <input type="number" id="ckf-cubic-x1" data-role="cubic-x1" data-prefix="g" step="0.01" value="0.25" inputmode="decimal"></label>
+                        <label>y1 <input type="number" id="ckf-cubic-y1" data-role="cubic-y1" data-prefix="g" step="0.01" value="0.1" inputmode="decimal"></label>
+                        <label>x2 <input type="number" id="ckf-cubic-x2" data-role="cubic-x2" data-prefix="g" step="0.01" value="0.25" inputmode="decimal"></label>
+                        <label>y2 <input type="number" id="ckf-cubic-y2" data-role="cubic-y2" data-prefix="g" step="0.01" value="1" inputmode="decimal"></label>
                     </span>
                 </div>
                 <div class="ckf-row">
                     <label for="ckf-iteration">循环次数</label>
-                    <input type="number" id="ckf-iteration" min="1" max="100" step="1" value="1">
+                    <input type="number" id="ckf-iteration" min="1" max="100" step="1" value="1" inputmode="numeric">
                     <label><input type="checkbox" id="ckf-iteration-inf"> 无限循环（infinite）</label>
                 </div>
                 <div class="ckf-row">

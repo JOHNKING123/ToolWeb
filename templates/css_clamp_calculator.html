@@ -107,14 +107,14 @@
                 <h3>输入</h3>
                 <div class="ccc-errors" id="ccc-errors"></div>
                 <div class="ccc-grid">
-                    <div class="ccc-field"><label for="ccc-min-vp">最小视口（px）</label><input class="ccc-input" id="ccc-min-vp" type="number" min="1" step="1" value="320"></div>
-                    <div class="ccc-field"><label for="ccc-max-vp">最大视口（px）</label><input class="ccc-input" id="ccc-max-vp" type="number" min="1" step="1" value="1440"></div>
-                    <div class="ccc-field"><label for="ccc-min-size">最小尺寸</label><input class="ccc-input" id="ccc-min-size" type="number" min="0" step="any" value="16"></div>
-                    <div class="ccc-field"><label for="ccc-max-size">最大尺寸</label><input class="ccc-input" id="ccc-max-size" type="number" min="0" step="any" value="24"></div>
+                    <div class="ccc-field"><label for="ccc-min-vp">最小视口（px）</label><input class="ccc-input" id="ccc-min-vp" type="number" min="1" step="1" value="320" inputmode="numeric"></div>
+                    <div class="ccc-field"><label for="ccc-max-vp">最大视口（px）</label><input class="ccc-input" id="ccc-max-vp" type="number" min="1" step="1" value="1440" inputmode="numeric"></div>
+                    <div class="ccc-field"><label for="ccc-min-size">最小尺寸</label><input class="ccc-input" id="ccc-min-size" type="number" min="0" step="any" value="16" inputmode="decimal"></div>
+                    <div class="ccc-field"><label for="ccc-max-size">最大尺寸</label><input class="ccc-input" id="ccc-max-size" type="number" min="0" step="any" value="24" inputmode="decimal"></div>
                     <div class="ccc-field"><label for="ccc-unit">尺寸单位</label>
                         <select class="ccc-select" id="ccc-unit"><option value="px">px</option><option value="rem">rem</option></select>
                     </div>
-                    <div class="ccc-field"><label for="ccc-root">根字号（px，1rem = ?px，默认 16）</label><input class="ccc-input" id="ccc-root" type="number" min="1" step="any" value="16"></div>
+                    <div class="ccc-field"><label for="ccc-root">根字号（px，1rem = ?px，默认 16）</label><input class="ccc-input" id="ccc-root" type="number" min="1" step="any" value="16" inputmode="decimal"></div>
                 </div>
                 <p class="ccc-hint">校验规则：最大视口须大于最小视口，最大尺寸须大于最小尺寸；非法输入会明确提示，且不输出畸形公式。公式：斜率 vw 系数 = (最大尺寸 − 最小尺寸) / (最大视口 − 最小视口) × 100；截距 = 最小尺寸 − 斜率 × 最小视口 / 100。</p>
             </div>

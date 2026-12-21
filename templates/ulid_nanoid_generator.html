@@ -110,7 +110,7 @@
                 <div id="un-nanoid-opts" style="display:none;">
                     <div class="un-field">
                         <label for="un-length">长度（8–64，默认 21，超范围钳制到边界并提示）：</label>
-                        <input id="un-length" type="number" min="8" max="64" value="21">
+                        <input id="un-length" type="number" min="8" max="64" value="21" inputmode="numeric">
                     </div>
                     <div class="un-field">
                         <span>字母表：</span>
@@ -123,7 +123,7 @@
                 </div>
                 <div class="un-field">
                     <label for="un-count">批量数量（1–100，默认 10，超范围钳制到边界并提示）：</label>
-                    <input id="un-count" type="number" min="1" max="100" value="10">
+                    <input id="un-count" type="number" min="1" max="100" value="10" inputmode="numeric">
                 </div>
                 <div class="un-btn-row">
                     <button type="button" class="un-btn un-btn-primary" id="un-generate">生成</button>

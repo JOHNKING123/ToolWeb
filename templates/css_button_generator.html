@@ -114,7 +114,7 @@
                         <div class="cbg-row">
                             <label for="cbg-bg-opacity">不透明度</label>
                             <input type="range" id="cbg-bg-opacity" min="0" max="100" step="1" value="100">
-                            <input type="number" id="cbg-bg-opacity-num" min="0" max="100" step="1" value="100">
+                            <input type="number" id="cbg-bg-opacity-num" min="0" max="100" step="1" value="100" inputmode="numeric">
                             <span class="cbg-unit">%</span>
                         </div>
                     </div>
@@ -123,7 +123,7 @@
                         <div class="cbg-row">
                             <label for="cbg-border-width">宽度</label>
                             <input type="range" id="cbg-border-width" min="0" max="12" step="1" value="0">
-                            <input type="number" id="cbg-border-width-num" min="0" max="12" step="1" value="0">
+                            <input type="number" id="cbg-border-width-num" min="0" max="12" step="1" value="0" inputmode="numeric">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
@@ -143,7 +143,7 @@
                         <div class="cbg-row">
                             <label for="cbg-radius">圆角半径</label>
                             <input type="range" id="cbg-radius" min="0" max="64" step="1" value="8">
-                            <input type="number" id="cbg-radius-num" min="0" max="64" step="1" value="8">
+                            <input type="number" id="cbg-radius-num" min="0" max="64" step="1" value="8" inputmode="numeric">
                             <span class="cbg-unit">px</span>
                         </div>
                     </div>
@@ -152,13 +152,13 @@
                         <div class="cbg-row">
                             <label for="cbg-pad-y">上下</label>
                             <input type="range" id="cbg-pad-y" min="0" max="40" step="1" value="12">
-                            <input type="number" id="cbg-pad-y-num" min="0" max="40" step="1" value="12">
+                            <input type="number" id="cbg-pad-y-num" min="0" max="40" step="1" value="12" inputmode="numeric">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
                             <label for="cbg-pad-x">左右</label>
                             <input type="range" id="cbg-pad-x" min="0" max="64" step="1" value="24">
-                            <input type="number" id="cbg-pad-x-num" min="0" max="64" step="1" value="24">
+                            <input type="number" id="cbg-pad-x-num" min="0" max="64" step="1" value="24" inputmode="numeric">
                             <span class="cbg-unit">px</span>
                         </div>
                     </div>
@@ -169,7 +169,7 @@
                             <input type="color" id="cbg-font-color" value="#ffffff">
                             <label for="cbg-font-size">字号</label>
                             <input type="range" id="cbg-font-size" min="10" max="32" step="1" value="16">
-                            <input type="number" id="cbg-font-size-num" min="10" max="32" step="1" value="16">
+                            <input type="number" id="cbg-font-size-num" min="10" max="32" step="1" value="16" inputmode="numeric">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
@@ -182,7 +182,7 @@
                             </select>
                             <label for="cbg-letter-spacing">字间距</label>
                             <input type="range" id="cbg-letter-spacing" min="0" max="8" step="1" value="0">
-                            <input type="number" id="cbg-letter-spacing-num" min="0" max="8" step="1" value="0">
+                            <input type="number" id="cbg-letter-spacing-num" min="0" max="8" step="1" value="0" inputmode="numeric">
                             <span class="cbg-unit">px</span>
                         </div>
                     </div>
@@ -191,23 +191,23 @@
                         <div class="cbg-row">
                             <label for="cbg-shadow-x">水平偏移</label>
                             <input type="range" id="cbg-shadow-x" min="-20" max="20" step="1" value="0">
-                            <input type="number" id="cbg-shadow-x-num" min="-20" max="20" step="1" value="0">
+                            <input type="number" id="cbg-shadow-x-num" min="-20" max="20" step="1" value="0" inputmode="decimal">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
                             <label for="cbg-shadow-y">垂直偏移</label>
                             <input type="range" id="cbg-shadow-y" min="-20" max="20" step="1" value="4">
-                            <input type="number" id="cbg-shadow-y-num" min="-20" max="20" step="1" value="4">
+                            <input type="number" id="cbg-shadow-y-num" min="-20" max="20" step="1" value="4" inputmode="decimal">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
                             <label for="cbg-shadow-blur">模糊</label>
                             <input type="range" id="cbg-shadow-blur" min="0" max="40" step="1" value="12">
-                            <input type="number" id="cbg-shadow-blur-num" min="0" max="40" step="1" value="12">
+                            <input type="number" id="cbg-shadow-blur-num" min="0" max="40" step="1" value="12" inputmode="numeric">
                             <span class="cbg-unit">px</span>
                             <label for="cbg-shadow-spread">扩散</label>
                             <input type="range" id="cbg-shadow-spread" min="-10" max="20" step="1" value="0">
-                            <input type="number" id="cbg-shadow-spread-num" min="-10" max="20" step="1" value="0">
+                            <input type="number" id="cbg-shadow-spread-num" min="-10" max="20" step="1" value="0" inputmode="decimal">
                             <span class="cbg-unit">px</span>
                         </div>
                         <div class="cbg-row">
@@ -215,7 +215,7 @@
                             <input type="color" id="cbg-shadow-color" value="#000000">
                             <label for="cbg-shadow-opacity">不透明度</label>
                             <input type="range" id="cbg-shadow-opacity" min="0" max="100" step="1" value="20">
-                            <input type="number" id="cbg-shadow-opacity-num" min="0" max="100" step="1" value="20">
+                            <input type="number" id="cbg-shadow-opacity-num" min="0" max="100" step="1" value="20" inputmode="numeric">
                             <span class="cbg-unit">%</span>
                             <label class="cbg-check"><input type="checkbox" id="cbg-shadow-inset"> inset 内阴影</label>
                         </div>

@@ -1,3 +1,53 @@
+# 体验巡检（2026-12-21 09:00 · 44 轮交付后复巡轮 · 第 45 轮候选）
+
+## 已知缺陷清单复核
+- 44 轮 209 个文本类 input 无 autocomplete 清零已提交（768685a，分支 muse/dev-20260929），本轮 HEAD 即该提交，44 轮闭环。
+- 任务书历史缺陷（音乐可视化器换文件不停旧播放/录制、sitemap.xml 200 空 body、色盲模拟配色区标题 undefined、GPA 文案「F→3」与真限制「F→30」不一致、percentage_calc 首屏红错、Shell --include 分类/释义、GB/T 7714 MLA/Chicago 双句点）沿历轮结论已修复，本轮未复现：公网首页 2026-12-21 抓取正常渲染（工具卡片齐全）。
+- 本轮走查：公网首页文本抓取正常；全仓代码普查（HTML 解析器口径，排除 postman 死页）复核 inputmode/th scope 并新普查 autocapitalize/spellcheck（见下）。子代理无真浏览器，390px 视口与控制台回归以代码普查为准，开发轮 QA 须真浏览器复核（沿历轮惯例）。
+
+## 今日 Top3 候选（不提议新工具）
+1. **214 个数字 input 无 inputmode（72 页）：移动端小数输入键盘不友好**（44 轮巡检候选 3 顺位递进，本轮复测不变）：type="number" 共 216 个，仅 2 个带 inputmode，214 个／72 页无（cron_generator 15、percentage_calc 14、css_button_generator 12 头部）；step="any" 37 个＋小数 step 37 个共 74 个明确需要小数点，iOS 数字键盘常无小数点键、用户须切键盘或输不进小数，整数 step 77 个与无 step 65 个亦无 numeric 键盘提示口径。影响面：72 页数值输入的移动端录入效率，尤其金额/百分比/尺寸等小数场景。难度小至中（按 step 分类：any/小数 step 补 inputmode="decimal"，整数 step 补 inputmode="numeric"，无 step 逐个判定语义后补 decimal/numeric＋测试锚点，不得无脑全加 decimal）。
+2. **185 个表格 th 无 scope（36 页）：读屏行列头关联弱**（候选池顺位递进，本轮复测不变；静态 HTML 170 处／33 页＋JS 模板字符串生成 15 处／3 页，invoice_generator 20、cross_stitch_pattern/quotation_generator 各 14 头部）：thead 列头读屏多可推断，但行头/双向表头无 scope 时单元格播报缺上下文。影响面：36 页结果表/清单表的读屏可理解性。难度小至中（列头补 scope="col"、行头补 scope="row"，动态生成表格在生成处补＋测试锚点；量级 185 处须防机械误标）。
+3. **284 个文本类 input 无 autocapitalize（140 页）：移动端首字母自动大写污染代码/十六进制/密钥输入**（本轮新普查）：text/search/url/email 输入共 284 个，autocapitalize 与 autocorrect 均 0 处标注，221 个／111 页无 spellcheck 标注（mail_signature_generator 11、quotation_generator 10、invoice_generator 9、resume_builder 8、enigma_simulator 7 头部）；移动端键盘默认句首大写+自动纠正，输十六进制、变量名、域名、密钥、接线板字母对时首字母被改大写或被纠正成词、结果悄悄算错，拼写红波浪线亦干扰代码类字段。影响面：140 页文本输入的移动端录入正确性。难度中（须分类：代码/密钥/域名/标识符类补 autocapitalize="off" autocorrect="off" spellcheck="false"，姓名/标题/公司名等自然语言类保留默认或补 words/sentences，不得无脑全关＋测试锚点；量级 284 处为三候选最大）。
+
+## 附记
+- 表单控件无可访问名解析器口径 423 处／210 页（量级过大须先分批定口径，不直接列候选）；outline:none 无替代焦点指示、标题层级 h1→h3 跳级（318 页）、console.log 残留（活页 text_diff 32、rsa 4 等）、href="#" 死链 10 处／7 页沿历轮附记；/tools/postman 404 维持留档；Go 1.26.11 升级待用户定夺（链外）。
+- 本轮状态：分支 muse/dev-20260929，HEAD 768685a；仅 BACKLOG.md 本轮修改，未提交不推送，随开发轮次提交。
+
+## 今日任务（2026-12-21 · PM 选定轮，体验打磨第 45 轮）
+
+**选定：214 个数字 input 无 inputmode 清零（72 页）——小数/可负数补 inputmode="decimal"，整数补 inputmode="numeric"** — 本轮唯一任务（非新工具）。
+
+**顺位与口径**：巡检 Top3 中 PM 选定候选 1（44 轮 autocomplete 清零 768685a 已闭环，本项顺位递进为首选）。方向合规：只给既有数字输入补移动端键盘语义，不新增工具、不改 Path 注册。**PM 本轮代码级复核**（HTML 解析器口径）：全仓 templates type="number" 共 216 个，仅 2 个带 inputmode（img_target_kb #ikb-target、mental_math_quiz #mmq-answer，均 numeric），**214 个／72 页无**（cron_generator 15、percentage_calc 14、css_button_generator 12、running_pace_calc 11、countdown_timer 9 头部），postman 死页无数字 input，与巡检吻合（巡检「整数 step 77＋无 step 65」经复测更正为整数 step 76＋无 step 64）。214 处构成：step="any" 37＋小数 step 37（0.01×18、0.1×13、0.5×6）＝74 处明确需小数点；整数 step 76（1×71、100×2、50/1000/8 各 1）；无 step 64 处逐个核语义均为整数（时/分/秒、页码跳转、数量、尺寸像素、种子等，JS 侧无 parseFloat 直读）。另整数 step 中 4 处 min 为负（css_button_generator #cbg-shadow-x-num/#cbg-shadow-y-num/#cbg-shadow-spread-num、css_flexbox_generator #cfb-order），纯 numeric 键盘部分机型无负号键，须单独归类。不得无脑全加 decimal（整数场景多出小数点键易误触），也不得无脑全加 numeric（74 处小数输不进）。
+
+**PM 终选修法**（开发轮按此执行，不自行另扩）：
+- **① 78 处补 `inputmode="decimal"`**：step="any" 37＋小数 step 37＋上述可负整数 4 处（借 decimal 键盘的负号/小数位，语义以 min/step 为准不变）。
+- **② 136 处补 `inputmode="numeric"`**：其余整数 step 72＋无 step 整数语义 64。
+- 逐个在既有 `<input …>` 开标签内加属性，其余属性与顺序逐字保留；不改 type/step/min/max/value、JS 逻辑、文案与样式；既有已标 2 处逐字不动；text 类既有 inputmode（unit_converter 等 decimal、modbus numeric、pdf 页码 text）不在本轮口径、不动。
+- **新增 tests/number_input_inputmode.test.js**（零依赖，循既有 tests 风格）：① 普查锚点——type="number" 共 216 个、无 inputmode 者恰 0、decimal 恰 78、numeric 恰 138（本轮 136＋既有 2）；② 分类规则锚点——逐个断言 step="any"/小数 step/min<0 者必 decimal、其余必 numeric，4 处可负整数逐 id 断言 decimal；③ 逐页计数表锚定 72 页（头部 cron_generator 15、percentage_calc 14、css_button_generator 12）；④ 未注释 Path 327、sitemap `<loc>` 329 不变。
+- **同步修订 tests/canonical_domain.test.js 零残留扫描计数**：新增 1 个测试文件后 tests 243→244、总覆盖 962→963，注释同步述明第 45 轮新增；其余断言逐字不动。
+- **不动**：72 页其余 HTML/JS/文案/样式；既有已标 2 处与 text 类 inputmode；postman 模板；style.css 与 static/js；Go 代码、Path 注册与 sitemap；th scope（候选池顺位第 2，第 46 轮候选）；autocapitalize（本轮新普查，记候选池顺位第 3，量级 284 处最大、须分类定口径）；outline:none、h1→h3 等附记项本轮不并行；不引入新依赖与外部域名。口径澄清：活工具数以未注释 Path 327 为准，sitemap `<loc>` 329＝327＋首页＋索引，本轮均不变。
+
+**未选说明**：185 个 th 无 scope 36 页（**本轮不选，指定第 46 轮候选**：列头读屏多可推断、紧迫度低于本项移动端录入问题）／284 个文本类 input 无 autocapitalize 140 页（**本轮不选，记候选池顺位第 3**：量级三候选最大且须逐个分代码类/自然语言类，排在 th scope 之后）／Go 工具链升级（**本轮不选，待用户定夺清单首位不变**：安全维护超出纯 UX 方向，PM 不自行扩围）。以上本轮不并行。
+
+**规格**（开发轮按此执行）：
+- **范围（有界）**：改 72 个模板（templates/<名>.html，仅 214 个 number input 开标签加 inputmode，逐页计数以新测试锚定表为准）；新增 tests/number_input_inputmode.test.js；同步修订 tests/canonical_domain.test.js 扫描计数 243→244、962→963 与注释；BACKLOG.md 本轮记录。`git status` 仅此 75 文件。
+- **数值锚点（开发轮逐项记录实测值）**：
+  - 静态一致性：改前基线复测——216 个、漏标 214／72 页、构成 any 37＋小数 step 37＋整数 step 76＋无 step 64 与上表一致；改后漏标恰 0、decimal 恰 78、numeric 恰 138、分类规则逐个成立、canonical_domain.test.js 全过（tests 244、覆盖 963）；未注释 Path 327、sitemap `<loc>` 329、/tools/postman 仍 404 不变。
+  - 本地实测：自建服务抽查 cron-generator、percentage-calc、css-button-generator、countdown-timer、distance-calc 五页 GET 200，DOM 中目标 input 的 inputmode 与规格逐个一致（含 4 处可负整数为 decimal）；功能抽查——百分比小数计算、cron 生成、倒计时填写不受影响。
+  - 真浏览器（390px 与桌面宽各一轮，至少覆盖 percentage-calc＋cron-generator 两页）：页面视觉与改前一致（截图对比）、数字字段聚焦键盘类型符合预期（能模拟则验、不能则以 DOM 属性为准并注明）、控制台报错 0、HTTP≥400 为 0、无横向溢出。
+  - 回退验证：临时去掉任一处新补 inputmode 后新测试须失败；临时把任一小数 step 处改 numeric 后新测试须失败；恢复后全过。
+- **改动文件**：上述 72 个模板／tests/number_input_inputmode.test.js（新增）／tests/canonical_domain.test.js（扫描计数 243→244、962→963 与注释）／BACKLOG.md（本轮记录）。
+- **验收标准**：① 上列锚点全过 ② 全量 tests/*.test.js 全绿（243 个文件基线＋新增 1＝244，按实测更新总数）且 `go test ./...` 通过 ③ go build／go vet 通过 ④ 本地五页实测与真浏览器两页双宽合规（漏标归零＋decimal 78/numeric 138 分类正确＋计算/生成/填写功能不变为硬指标）；部署后线上 /tool-web 同标准复核（/tool-web/percentage-calc 与 /tool-web/cron-generator 属性、真浏览器控制台 0 报错）。
+- **品类归位**：非新工具，无类目注册；未注释 Path 327、sitemap `<loc>` 329 保持不动。
+- **铁律**：只在 muse/dev-20260929 工作、提交、推送；未碰 master；未 force-push。部署授权（/tool-web 经 ~/workspace/deploy/toolweb/deploy.sh）留待测试轮后统一执行。
+
+**顺位递进链更新**：214 个数字 input inputmode→本轮交付（44 轮候选 3 顺位递进，PM 复核分类 decimal 78／numeric 136，含可负整数 4 处归 decimal）／185 个 th scope→第 46 轮候选／284 个文本 input autocapitalize→候选池顺位第 3（本轮新确立）／Go 工具链升级→待用户定夺清单首位不变（链外）；第 1–44 轮已交付项与附记项沿复巡链不变。
+
+**交付核对**：本地当前分支 muse/dev-20260929，HEAD 768685a，git fetch（GIT_SSH_COMMAND 指定密钥＋StrictHostKeyChecking=no）后与远端 origin/muse/dev-20260929 无落后（0/0）；`git status` 仅 BACKLOG.md 被巡检轮修改，未提交不推送，随开发轮次提交，沿用研究轮惯例；PM 独立复核（代码级验真：216 个漏标 214／72 页、step 构成 any 37＋小数 37＋整数 76＋无 step 64、无 step 64 处整数语义与无 parseFloat 直读、可负整数 4 处逐 id、既有已标 2 处、postman 无数字 input、tests/*.test.js 243 个文件、canonical_domain.test.js 扫描计数 243／962 须同步更新）；本轮仅 BACKLOG.md 追加今日任务小节（未提交不推送，随开发轮次提交，沿用研究轮惯例）；铁律重申：只在 muse/dev-20260929 工作、提交、推送，不碰 master，不 force-push；部署授权仅限 /tool-web 经 ~/workspace/deploy/toolweb/deploy.sh。
+
+---
+
 # 体验巡检（2026-12-20 09:00 · 43 轮交付后复巡轮 · 第 44 轮候选）
 
 ## 已知缺陷清单复核

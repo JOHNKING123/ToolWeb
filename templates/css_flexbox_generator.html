@@ -120,7 +120,7 @@
                     </select>
                     <label for="cfb-gap">gap（px）</label>
                     <input type="range" id="cfb-gap" min="0" max="64" step="1" value="16">
-                    <input type="number" id="cfb-gap-num" min="0" max="64" step="1" value="16">
+                    <input type="number" id="cfb-gap-num" min="0" max="64" step="1" value="16" inputmode="numeric">
                 </div>
                 <p class="cfb-hint" id="cfb-axis-hint">当前主轴为水平方向（justify-content 管水平、align-items 管垂直）</p>
                 <p class="cfb-error" id="cfb-error" role="alert"></p>
@@ -130,7 +130,7 @@
                 <h3>条目控件 <span class="cfb-hint">（点击预览中的彩色编号块即可选中该条目编辑）</span></h3>
                 <div class="cfb-row">
                     <label for="cfb-item-count">条目数（1–12）</label>
-                    <input type="number" id="cfb-item-count" min="1" max="12" step="1" value="3">
+                    <input type="number" id="cfb-item-count" min="1" max="12" step="1" value="3" inputmode="numeric">
                     <label for="cfb-item-select">当前条目</label>
                     <select id="cfb-item-select"></select>
                     <span class="cfb-hint">条目数减少时多余条目配置丢弃，新增条目取默认值（grow 0、shrink 1、basis auto、order 0、align-self auto）。</span>
@@ -138,17 +138,17 @@
                 <div class="cfb-row">
                     <label for="cfb-grow">grow（0–10）</label>
                     <input type="range" id="cfb-grow" min="0" max="10" step="1" value="0">
-                    <input type="number" id="cfb-grow-num" min="0" max="10" step="1" value="0">
+                    <input type="number" id="cfb-grow-num" min="0" max="10" step="1" value="0" inputmode="numeric">
                     <label for="cfb-shrink">shrink（0–10）</label>
                     <input type="range" id="cfb-shrink" min="0" max="10" step="1" value="1">
-                    <input type="number" id="cfb-shrink-num" min="0" max="10" step="1" value="1">
+                    <input type="number" id="cfb-shrink-num" min="0" max="10" step="1" value="1" inputmode="numeric">
                 </div>
                 <div class="cfb-row">
                     <label for="cfb-basis">basis</label>
                     <input type="text" id="cfb-basis" value="auto" placeholder="auto / 200px / 30%" autocomplete="off">
                     <span class="cfb-hint">只认 auto、0、数值 px、数值 %（如 auto、200px、30%）；其它单位会被红字提示并拒绝。</span>
                     <label for="cfb-order">order（−10–10）</label>
-                    <input type="number" id="cfb-order" min="-10" max="10" step="1" value="0">
+                    <input type="number" id="cfb-order" min="-10" max="10" step="1" value="0" inputmode="decimal">
                     <label for="cfb-align-self">align-self</label>
                     <select id="cfb-align-self">
                         <option value="auto">auto</option>

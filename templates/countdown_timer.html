@@ -182,9 +182,9 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <div class="ct-panel">
 <h3><i class="material-icons">edit_note</i> 设置时长</h3>
 <div class="ct-row">
-<div class="ct-field"><label for="ct-cd-h">时</label><input type="number" id="ct-cd-h" min="0" max="99" value="0"></div>
-<div class="ct-field"><label for="ct-cd-m">分</label><input type="number" id="ct-cd-m" min="0" max="59" value="5"></div>
-<div class="ct-field"><label for="ct-cd-s">秒</label><input type="number" id="ct-cd-s" min="0" max="59" value="0"></div>
+<div class="ct-field"><label for="ct-cd-h">时</label><input type="number" id="ct-cd-h" min="0" max="99" value="0" inputmode="numeric"></div>
+<div class="ct-field"><label for="ct-cd-m">分</label><input type="number" id="ct-cd-m" min="0" max="59" value="5" inputmode="numeric"></div>
+<div class="ct-field"><label for="ct-cd-s">秒</label><input type="number" id="ct-cd-s" min="0" max="59" value="0" inputmode="numeric"></div>
 </div>
 <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0">
 <button type="button" class="ct-quick" data-min="1">1 分钟</button>
@@ -235,10 +235,10 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <div class="ct-panel">
 <h3><i class="material-icons">tune</i> 番茄参数</h3>
 <div class="ct-row">
-<div class="ct-field"><label for="ct-pomo-focus">专注（分钟）</label><input type="number" id="ct-pomo-focus" min="1" max="180" value="25"></div>
-<div class="ct-field"><label for="ct-pomo-short">短休息（分钟）</label><input type="number" id="ct-pomo-short" min="1" max="120" value="5"></div>
-<div class="ct-field"><label for="ct-pomo-long">长休息（分钟）</label><input type="number" id="ct-pomo-long" min="1" max="120" value="15"></div>
-<div class="ct-field"><label for="ct-pomo-rounds">几轮后长休息</label><input type="number" id="ct-pomo-rounds" min="1" max="12" value="4"></div>
+<div class="ct-field"><label for="ct-pomo-focus">专注（分钟）</label><input type="number" id="ct-pomo-focus" min="1" max="180" value="25" inputmode="numeric"></div>
+<div class="ct-field"><label for="ct-pomo-short">短休息（分钟）</label><input type="number" id="ct-pomo-short" min="1" max="120" value="5" inputmode="numeric"></div>
+<div class="ct-field"><label for="ct-pomo-long">长休息（分钟）</label><input type="number" id="ct-pomo-long" min="1" max="120" value="15" inputmode="numeric"></div>
+<div class="ct-field"><label for="ct-pomo-rounds">几轮后长休息</label><input type="number" id="ct-pomo-rounds" min="1" max="12" value="4" inputmode="numeric"></div>
 </div>
 <div class="ct-actions">
 <button type="button" class="ct-btn ct-btn-primary" id="ct-pomo-start"><i class="material-icons">play_arrow</i>开始专注</button>
@@ -266,8 +266,8 @@ padding:.55rem .8rem;margin-top:.7rem;line-height:1.8}
 <div class="ct-panel">
 <h3><i class="material-icons">alarm</i> 闹钟设定</h3>
 <div class="ct-row">
-<div class="ct-field"><label for="ct-al-hour">时（0–23）</label><input type="number" id="ct-al-hour" min="0" max="23" value="7"></div>
-<div class="ct-field"><label for="ct-al-min">分（0–59）</label><input type="number" id="ct-al-min" min="0" max="59" value="0"></div>
+<div class="ct-field"><label for="ct-al-hour">时（0–23）</label><input type="number" id="ct-al-hour" min="0" max="23" value="7" inputmode="numeric"></div>
+<div class="ct-field"><label for="ct-al-min">分（0–59）</label><input type="number" id="ct-al-min" min="0" max="59" value="0" inputmode="numeric"></div>
 <div class="ct-field"><label for="ct-al-repeat">重复</label><select id="ct-al-repeat">
 <option value="daily">每天</option>
 <option value="weekdays">仅工作日</option>

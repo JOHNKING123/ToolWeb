@@ -95,7 +95,7 @@
                         <h4>距离</h4>
                         <div class="rpc-field">
                             <label for="rpc-dist">距离（公里）</label>
-                            <input id="rpc-dist" type="number" min="0" step="any" placeholder="如 10">
+                            <input id="rpc-dist" type="number" min="0" step="any" placeholder="如 10" inputmode="decimal">
                         </div>
                         <div class="rpc-actions" id="rpc-quicks" style="margin-top:.6rem;"></div>
                     </div>
@@ -104,11 +104,11 @@
                         <div class="rpc-field">
                             <label for="rpc-time-h">时 : 分 : 秒</label>
                             <div class="rpc-hms">
-                                <input id="rpc-time-h" type="number" min="0" placeholder="时" aria-label="小时">
+                                <input id="rpc-time-h" type="number" min="0" placeholder="时" aria-label="小时" inputmode="numeric">
                                 <span>:</span>
-                                <input id="rpc-time-m" type="number" min="0" max="59" placeholder="分" aria-label="分钟">
+                                <input id="rpc-time-m" type="number" min="0" max="59" placeholder="分" aria-label="分钟" inputmode="numeric">
                                 <span>:</span>
-                                <input id="rpc-time-s" type="number" min="0" max="59" step="any" placeholder="秒" aria-label="秒">
+                                <input id="rpc-time-s" type="number" min="0" max="59" step="any" placeholder="秒" aria-label="秒" inputmode="decimal">
                             </div>
                         </div>
                     </div>
@@ -149,11 +149,11 @@
                 <div class="rpc-field" style="max-width:26rem;">
                     <label for="rpc-goal-h">目标完赛时间（时 : 分 : 秒）</label>
                     <div class="rpc-hms">
-                        <input id="rpc-goal-h" type="number" min="0" placeholder="时" aria-label="目标小时">
+                        <input id="rpc-goal-h" type="number" min="0" placeholder="时" aria-label="目标小时" inputmode="numeric">
                         <span>:</span>
-                        <input id="rpc-goal-m" type="number" min="0" max="59" placeholder="分" aria-label="目标分钟">
+                        <input id="rpc-goal-m" type="number" min="0" max="59" placeholder="分" aria-label="目标分钟" inputmode="numeric">
                         <span>:</span>
-                        <input id="rpc-goal-s" type="number" min="0" max="59" step="any" placeholder="秒" aria-label="目标秒">
+                        <input id="rpc-goal-s" type="number" min="0" max="59" step="any" placeholder="秒" aria-label="目标秒" inputmode="decimal">
                     </div>
                 </div>
                 <div class="rpc-actions">
@@ -169,16 +169,16 @@
                     <div class="rpc-field">
                         <label for="rpc-r1-h">近期成绩时间（时 : 分 : 秒）</label>
                         <div class="rpc-hms">
-                            <input id="rpc-r1-h" type="number" min="0" placeholder="时" aria-label="近期成绩小时">
+                            <input id="rpc-r1-h" type="number" min="0" placeholder="时" aria-label="近期成绩小时" inputmode="numeric">
                             <span>:</span>
-                            <input id="rpc-r1-m" type="number" min="0" max="59" placeholder="分" aria-label="近期成绩分钟">
+                            <input id="rpc-r1-m" type="number" min="0" max="59" placeholder="分" aria-label="近期成绩分钟" inputmode="numeric">
                             <span>:</span>
-                            <input id="rpc-r1-s" type="number" min="0" max="59" step="any" placeholder="秒" aria-label="近期成绩秒">
+                            <input id="rpc-r1-s" type="number" min="0" max="59" step="any" placeholder="秒" aria-label="近期成绩秒" inputmode="decimal">
                         </div>
                     </div>
                     <div class="rpc-field">
                         <label for="rpc-rd1">近期成绩距离（公里）</label>
-                        <input id="rpc-rd1" type="number" min="0" step="any" placeholder="如 10">
+                        <input id="rpc-rd1" type="number" min="0" step="any" placeholder="如 10" inputmode="decimal">
                     </div>
                 </div>
                 <div id="rpc-riegel"><div class="rpc-info">填写近期某距离的完赛成绩，即按 Riegel 公式预测 5K / 10K / 半马 / 全马成绩。</div></div>

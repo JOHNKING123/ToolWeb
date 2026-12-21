@@ -106,10 +106,10 @@
                     <textarea id="wc-input" class="wc-input" placeholder="粘贴任意文本（中英文均可），例如一段汇报、读书笔记或文章段落……" spellcheck="false"></textarea>
                     <div class="wc-controls">
                         <label>最大词数（10–200）
-                            <input type="number" id="wc-max" value="50" min="10" max="200">
+                            <input type="number" id="wc-max" value="50" min="10" max="200" inputmode="numeric">
                         </label>
                         <label>最小词频（1–10）
-                            <input type="number" id="wc-min" value="2" min="1" max="10">
+                            <input type="number" id="wc-min" value="2" min="1" max="10" inputmode="numeric">
                         </label>
                         <label>配色方案
                             <select id="wc-palette">
@@ -125,7 +125,7 @@
                             </select>
                         </label>
                         <label>布局种子（同种子同布局）
-                            <input type="number" id="wc-seed" value="42">
+                            <input type="number" id="wc-seed" value="42" inputmode="numeric">
                         </label>
                     </div>
                     <div class="wc-muted">输入或任一控制项变化即实时重算（输入变化防抖 300ms 内）；小屏下画布等比缩放显示，下载仍为所选尺寸。</div>

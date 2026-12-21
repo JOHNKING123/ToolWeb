@@ -87,12 +87,12 @@
                 <div class="pc-grid pc-grid-3">
                     <div class="pc-field">
                         <label for="pc-pct">百分比（%）</label>
-                        <input id="pc-pct" type="number" step="any" placeholder="如 75">
+                        <input id="pc-pct" type="number" step="any" placeholder="如 75" inputmode="decimal">
                     </div>
                     <div class="pc-arrow">⇄</div>
                     <div class="pc-field">
                         <label for="pc-dec">小数</label>
-                        <input id="pc-dec" type="number" step="any" placeholder="如 0.75">
+                        <input id="pc-dec" type="number" step="any" placeholder="如 0.75" inputmode="decimal">
                     </div>
                 </div>
                 <div class="pc-info">任一侧输入，另一侧实时换算（75% ⇄ 0.75）。</div>
@@ -100,12 +100,12 @@
                 <div class="pc-grid pc-grid-3">
                     <div class="pc-field">
                         <label for="pc-frac-a">分子 a</label>
-                        <input id="pc-frac-a" type="number" step="any" placeholder="如 2">
+                        <input id="pc-frac-a" type="number" step="any" placeholder="如 2" inputmode="decimal">
                     </div>
                     <div class="pc-arrow">/</div>
                     <div class="pc-field">
                         <label for="pc-frac-b">分母 b</label>
-                        <input id="pc-frac-b" type="number" step="any" placeholder="如 3">
+                        <input id="pc-frac-b" type="number" step="any" placeholder="如 3" inputmode="decimal">
                     </div>
                 </div>
                 <div class="pc-result">结果：<b id="pc-frac-result">—</b></div>
@@ -118,11 +118,11 @@
                 <div class="pc-grid">
                     <div class="pc-field">
                         <label for="pc-cr-old">原值（基数，须为正数）</label>
-                        <input id="pc-cr-old" type="number" step="any" placeholder="如 120">
+                        <input id="pc-cr-old" type="number" step="any" placeholder="如 120" inputmode="decimal">
                     </div>
                     <div class="pc-field">
                         <label for="pc-cr-new">现值</label>
-                        <input id="pc-cr-new" type="number" step="any" placeholder="如 150">
+                        <input id="pc-cr-new" type="number" step="any" placeholder="如 150" inputmode="decimal">
                     </div>
                 </div>
                 <div class="pc-result" id="pc-cr-result">—</div>
@@ -130,11 +130,11 @@
                 <div class="pc-grid">
                     <div class="pc-field">
                         <label for="pc-ar-base">原值</label>
-                        <input id="pc-ar-base" type="number" step="any" placeholder="如 120">
+                        <input id="pc-ar-base" type="number" step="any" placeholder="如 120" inputmode="decimal">
                     </div>
                     <div class="pc-field">
                         <label for="pc-ar-pct">百分比（%，负数=降价/下跌）</label>
-                        <input id="pc-ar-pct" type="number" step="any" placeholder="如 25">
+                        <input id="pc-ar-pct" type="number" step="any" placeholder="如 25" inputmode="decimal">
                     </div>
                 </div>
                 <div class="pc-result" id="pc-ar-result">—</div>
@@ -147,19 +147,19 @@
                 <div class="pc-grid">
                     <div class="pc-field">
                         <label for="pc-mk-score">得分</label>
-                        <input id="pc-mk-score" type="number" step="any" placeholder="如 86">
+                        <input id="pc-mk-score" type="number" step="any" placeholder="如 86" inputmode="decimal">
                     </div>
                     <div class="pc-field">
                         <label for="pc-mk-total">总分</label>
-                        <input id="pc-mk-total" type="number" step="any" placeholder="如 100">
+                        <input id="pc-mk-total" type="number" step="any" placeholder="如 100" inputmode="decimal">
                     </div>
                 </div>
                 <h4 style="margin:1rem 0 .2rem;">等级段位阈值（可调，含本数）</h4>
                 <div class="pc-band-row">
-                    <div class="pc-field"><label for="pc-band-a">A ≥</label><input id="pc-band-a" type="number" step="any" value="90"></div>
-                    <div class="pc-field"><label for="pc-band-b">B ≥</label><input id="pc-band-b" type="number" step="any" value="80"></div>
-                    <div class="pc-field"><label for="pc-band-c">C ≥</label><input id="pc-band-c" type="number" step="any" value="70"></div>
-                    <div class="pc-field"><label for="pc-band-d">D ≥</label><input id="pc-band-d" type="number" step="any" value="60"></div>
+                    <div class="pc-field"><label for="pc-band-a">A ≥</label><input id="pc-band-a" type="number" step="any" value="90" inputmode="decimal"></div>
+                    <div class="pc-field"><label for="pc-band-b">B ≥</label><input id="pc-band-b" type="number" step="any" value="80" inputmode="decimal"></div>
+                    <div class="pc-field"><label for="pc-band-c">C ≥</label><input id="pc-band-c" type="number" step="any" value="70" inputmode="decimal"></div>
+                    <div class="pc-field"><label for="pc-band-d">D ≥</label><input id="pc-band-d" type="number" step="any" value="60" inputmode="decimal"></div>
                 </div>
                 <div class="pc-info">低于 D 阈值为 F。等级段位各校不同（保研/出国务必按官方核对），这里只是通用默认。</div>
                 <div class="pc-result" id="pc-mk-result"></div>

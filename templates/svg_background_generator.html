@@ -99,8 +99,8 @@
                     <button type="button" class="sbg-btn" data-preset="1920x1080">1920×1080</button>
                     <button type="button" class="sbg-btn" data-preset="1440x900">1440×900</button>
                     <button type="button" class="sbg-btn" data-preset="1200x630">1200×630</button>
-                    <label>宽 <input type="number" id="sbg-width" value="1920" min="200" max="4000" step="1"></label>
-                    <label>高 <input type="number" id="sbg-height" value="1080" min="200" max="4000" step="1"></label>
+                    <label>宽 <input type="number" id="sbg-width" value="1920" min="200" max="4000" step="1" inputmode="numeric"></label>
+                    <label>高 <input type="number" id="sbg-height" value="1080" min="200" max="4000" step="1" inputmode="numeric"></label>
                 </div>
                 <div class="sbg-row">
                     <label>背景色 <input type="color" id="sbg-bg" value="#0f172a"></label>
@@ -133,7 +133,7 @@
                         <label>圆润度 <input type="range" id="sbg-blob-smooth" min="0" max="1" step="0.05" value="0.6"> <span class="sbg-val" id="sbg-blob-smooth-val">0.6</span></label>
                     </div>
                     <div class="sbg-row">
-                        <label>种子 <input type="number" id="sbg-blob-seed" value="42" step="1"></label>
+                        <label>种子 <input type="number" id="sbg-blob-seed" value="42" step="1" inputmode="numeric"></label>
                         <button type="button" class="sbg-btn" id="sbg-blob-random-seed">🎲 换一个种子</button>
                         <span class="sbg-hint">同一参数＋同一种子输出完全一致，可复现。</span>
                     </div>

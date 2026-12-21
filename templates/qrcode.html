@@ -79,7 +79,7 @@
         <div class="section-title">生成二维码</div>
         <div class="row"><label for="qrText">内容</label><input type="text" id="qrText" placeholder="输入文本或链接..." style="width:70%;padding:0.5rem;" autocomplete="off"></div>
         <div class="inline-error" id="inline-error" role="alert" aria-live="polite"></div>
-        <div class="row"><label for="qrSize">大小</label><input type="number" id="qrSize" value="256" min="128" max="1024" step="8" style="width:80px;"> px</div>
+        <div class="row"><label for="qrSize">大小</label><input type="number" id="qrSize" value="256" min="128" max="1024" step="8" style="width:80px;" inputmode="numeric"> px</div>
         <div class="row"><label for="qrFgColor">前景色</label><input type="color" id="qrFgColor" value="#000000"> <label for="qrBgColor">背景色</label><input type="color" id="qrBgColor" value="#ffffff"></div>
         <div class="row"><label for="qrLogo">Logo</label><input type="file" id="qrLogo" accept="image/*"></div>
         <button id="genBtn" class="btn btn-primary"><i class="material-icons">auto_fix_high</i> 生成</button>

@@ -159,11 +159,11 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:.3rem;padding:.05r
 </div>
 <div class="vfe-field" id="vfe-even-count-row">
 <label for="vfe-even-n">抽取帧数 N（均匀分布在全片时长内）</label>
-<input type="number" id="vfe-even-n" value="12" min="1" max="200" step="1">
+<input type="number" id="vfe-even-n" value="12" min="1" max="200" step="1" inputmode="numeric">
 </div>
 <div class="vfe-field" id="vfe-even-interval-row" style="display:none">
 <label for="vfe-every-x">间隔 X（秒）</label>
-<input type="number" id="vfe-every-x" value="5" min="0.5" max="3600" step="0.5">
+<input type="number" id="vfe-every-x" value="5" min="0.5" max="3600" step="0.5" inputmode="decimal">
 </div>
 <div class="vfe-actions">
 <button type="button" class="vfe-btn vfe-btn-primary" id="vfe-run-even" data-vfe-run><i class="material-icons">play_arrow</i> 开始抽帧</button>
@@ -185,11 +185,11 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:.3rem;padding:.05r
 <div class="vfe-row">
 <div class="vfe-field" style="flex:1;min-width:140px">
 <label for="vfe-scan-step">采样间隔（秒）</label>
-<input type="number" id="vfe-scan-step" value="1" min="0.2" max="60" step="0.1">
+<input type="number" id="vfe-scan-step" value="1" min="0.2" max="60" step="0.1" inputmode="decimal">
 </div>
 <div class="vfe-field" style="flex:1;min-width:140px">
 <label for="vfe-scan-k">取差异最大 K 帧</label>
-<input type="number" id="vfe-scan-k" value="12" min="1" max="200" step="1">
+<input type="number" id="vfe-scan-k" value="12" min="1" max="200" step="1" inputmode="numeric">
 </div>
 </div>
 <div class="vfe-hint">按间隔采样全片，计算相邻帧像素差异度，输出差异最大的 K 帧并按差异度降序排列，适合抓取场景切换与精彩画面。超长视频请适当增大采样间隔。</div>
@@ -207,7 +207,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:.3rem;padding:.05r
 </div>
 <div class="vfe-field" id="vfe-quality-row" style="display:none">
 <label for="vfe-quality">JPEG 质量（0.5 - 1）</label>
-<input type="number" id="vfe-quality" value="0.92" min="0.5" max="1" step="0.01">
+<input type="number" id="vfe-quality" value="0.92" min="0.5" max="1" step="0.01" inputmode="decimal">
 </div>
 <div class="vfe-caliber">输出帧最大边 1280px（超则等比缩小）；文件名形如 <kbd>原文件名_frame_01-02-03-456.png</kbd>，时间戳取实际抓帧时刻。</div>
 </div>

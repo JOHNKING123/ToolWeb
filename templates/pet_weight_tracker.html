@@ -146,7 +146,7 @@
                                 <button type="button" aria-label="选择猫头像" title="选择猫头像">🐱</button><button type="button" aria-label="选择狗头像" title="选择狗头像">🐶</button><button type="button" aria-label="选择兔头像" title="选择兔头像">🐰</button><button type="button" aria-label="选择仓鼠头像" title="选择仓鼠头像">🐹</button><button type="button" aria-label="选择猪头像" title="选择猪头像">🐷</button><button type="button" aria-label="选择小鸡头像" title="选择小鸡头像">🐥</button><button type="button" aria-label="选择鹦鹉头像" title="选择鹦鹉头像">🦜</button><button type="button" aria-label="选择乌龟头像" title="选择乌龟头像">🐢</button>
                             </div>
                         </div>
-                        <div class="pwt-field"><span>目标体重（kg，可选）</span><input id="pwt-target" type="number" min="0.1" max="300" step="0.1" placeholder="例如：4.5"></div>
+                        <div class="pwt-field"><span>目标体重（kg，可选）</span><input id="pwt-target" type="number" min="0.1" max="300" step="0.1" placeholder="例如：4.5" inputmode="decimal"></div>
                         <div class="pwt-field"><span>出生日期（可选）</span><input id="pwt-birth" type="date"></div>
                     </div>
                     <div class="pwt-actions">
@@ -178,12 +178,12 @@
                 </div>
                 <div class="pwt-row">
                     <div class="pwt-field"><span>日期</span><input id="pwt-date" type="date"></div>
-                    <div class="pwt-field" id="pwt-direct-wrap"><span>体重（<span class="pwt-u">kg</span>）</span><input id="pwt-weight" type="number" min="0.05" max="500" step="0.01" placeholder="例如：4.35"></div>
+                    <div class="pwt-field" id="pwt-direct-wrap"><span>体重（<span class="pwt-u">kg</span>）</span><input id="pwt-weight" type="number" min="0.05" max="500" step="0.01" placeholder="例如：4.35" inputmode="decimal"></div>
                 </div>
                 <div id="pwt-hold-wrap" style="display:none;">
                     <div class="pwt-row">
-                        <div class="pwt-field"><span>抱宠总重（<span class="pwt-u">kg</span>）</span><input id="pwt-hold-total" type="number" min="0" step="0.01" placeholder="抱着宠物称的读数"></div>
-                        <div class="pwt-field"><span>抱宠者体重（<span class="pwt-u">kg</span>）</span><input id="pwt-hold-self" type="number" min="0" step="0.01" placeholder="自己单独称的体重"></div>
+                        <div class="pwt-field"><span>抱宠总重（<span class="pwt-u">kg</span>）</span><input id="pwt-hold-total" type="number" min="0" step="0.01" placeholder="抱着宠物称的读数" inputmode="decimal"></div>
+                        <div class="pwt-field"><span>抱宠者体重（<span class="pwt-u">kg</span>）</span><input id="pwt-hold-self" type="number" min="0" step="0.01" placeholder="自己单独称的体重" inputmode="decimal"></div>
                     </div>
                     <div class="pwt-holdcalc" id="pwt-hold-result">宠物体重 = 抱宠总重 − 抱宠者体重，请先填写上方两项</div>
                 </div>
